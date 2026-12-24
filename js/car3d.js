@@ -75,11 +75,13 @@ export const createCar = async host => {
     s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec3 vP; uniform float uExp; uniform vec3 uMood;\nvoid main() {').replace('#include <map_fragment>', `
       { vec3 d = normalize(vP); float up = d.y; float soft_ = smoothstep(-.17,-.06,up) * 2.1; // the background falls out of focus
         vec3 c = texture2D(map, vMapUv, soft_).rgb;
+        float open_ = smoothstep(.16,.62, dot(c, vec3(.3,.5,.2))); // open sky, not the trees in front of it
         c = pow(c, vec3(1.32)) * vec3(.150,.205,.345);
         float sky = smoothstep(.0,.05,up);
         c *= mix(1., mix(1.25,.34, smoothstep(.0,.62,up)), sky);
         float glow = exp(-max(up,0.) * 7.5) * sky * pow(max(dot(normalize(d.xz), normalize(vec2(.985,-.19))), 0.), 2.2);
-        c += vec3(1.,.36,.13) * glow * .42 + vec3(.55,.20,.32) * exp(-max(up,0.) * 4.) * sky * .07;
+        glow *= mix(.10, 1., open_);
+        c += vec3(1.,.36,.13) * glow * .62 + vec3(.55,.20,.32) * exp(-max(up,0.) * 4.) * sky * .07 * mix(.3, 1., open_);
         float r = length(vP.xz); float flat_ = 1. - smoothstep(-1.70,-1.3,vP.y);
         c *= mix(1., mix(1.25,.30, smoothstep(1.5,17.,r)), flat_);
         c += uMood * (.10 * exp(-r * .16) * flat_ + .05 * exp(-abs(up) * 9.) * sky);
@@ -220,6 +222,7 @@ export const createCar = async host => {
     G.hood.rotation.z = state.hood * HOOD_OPEN; G.trunklid.rotation.z = -state.trunk * 0.85
     const sh = state.shell; setDial('shell', sh); setDial('hood', Math.max(sh, 0)); setDial('trunklid', sh); setDial('baybits', Math.max(sh * 0.85, state.inn)); LAMPS.forEach(l => setDial(l, sh)); setDial('glass', Math.max(sh, state.cabin * 0.75)); setDial('interior', Math.max(state.inn, sh * 0.8))
     const mine = new Set(parts[active] || [])
+    if (G.p_startbutton) G.p_startbutton.visible = !foot
     for (const id of PARTS) setDial(id, mine.has(id) ? 0 : foot && id === 'steeringwheel' ? 0.93 * state.cabin : /_(FL|FR|RL|RR)$/.test(id) ? state.inn * 0.9 : state.inn)
     for (const t of WH) setDial(`rim_${t}`, mine.has(`tire_${t}`) ? 0 : Math.max(state.rim, state.inn * 0.9))
     uSky.uExp.value = 1 - 0.62 * state.dim; scene.environmentIntensity = 0.9 - 0.42 * state.dim; rim.intensity = 0.9 - 0.5 * state.dim; moon.intensity = 0.75 - 0.35 * state.dim
@@ -279,7 +282,7 @@ export const createCar = async host => {
     apply(); lamps(hz, power)
     if (active) { const t = (now - pulse0) / 1000; glow(active, (['hood', 'trunk', 'tire', 'engine'].includes(active) ? 0.55 : 1) * (calm ? 0.7 : (0.62 + 0.3 * Math.sin(t * 3.2)) * clamp((t - 0.4) / 0.6))); if (!calm && t > 1.2) MOVES[active]?.(t - 1.2) }
     draw(); still--
-    if (active) { center.copy(anchor).project(cam); label.style.transform = `translate(${clamp((center.x + 1) / 2 * w, 80, w - 80)}px,${clamp((1 - center.y) / 2 * h, 70, h - 20)}px)` }
+    if (active) { center.copy(anchor).project(cam); label.style.transform = `translate(${clamp((center.x + 1) / 2 * w, 80, w - 80)}px,${clamp((1 - center.y) / 2 * h, 126, h - 20)}px)` }
     if (!calm || busy || still > 0) kick()
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame) }

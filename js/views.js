@@ -102,7 +102,7 @@ ${can.photo ? `<p>Not here? <a href="#home">Take a photo of it</a> on the first 
 const WHEN = [['start', 'When I start it'], ['brakes', 'When I brake'], ['noise', 'While driving']]
 const listenCard = S => {
   const h = S.hear || {}, top = h.top || []
-  return `<section class="listen" aria-label="Listen to the car"><canvas id="scope" height="150" aria-hidden="true"></canvas>
+  return `<section class="listen" aria-label="Listen to the car"><canvas id="scope" height="150" aria-hidden="true" ${h.state || h.say ? '' : 'hidden'}></canvas>
 ${h.state === 'on' ? `<p class="cue" aria-live="polite">Listening… hold your phone near the noise</p><div class="row"><button class="dark" data-act="hearstop">Stop</button></div>`
     : h.state === 'work' ? `<p class="cue" aria-live="polite">${E(h.say || 'Working it out…')}</p>`
       : `<div class="row when" role="group" aria-label="When do you hear it?">${WHEN.map(([k, t]) => `<button data-act="hearwhen" data-id="${k}" aria-pressed="${(h.when || 'noise') === k}">${t}</button>`).join('')}</div><button class="rec-btn" data-act="hear">${IC.ear}<span>${top.length || h.say ? 'Listen again' : 'Listen for 6 seconds'}</span></button>

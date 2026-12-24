@@ -67,10 +67,12 @@ const refocus = (place, sel) => {
   el.focus({ preventScroll: true })
   if (sel != null) try { el.setSelectionRange(sel, sel) } catch { /* not a text field */ }
 }
+let scopeWas = null
 const draw = ({ top = false, focus = false } = {}) => {
   const was = document.activeElement, inside = was !== panel && panel.contains(was), place = placeOf(was), sel = inside ? was.selectionStart : null, y = panel.scrollTop
   panel.className = S.view === 'emergency' ? 'sosv' : ''
   try { panel.innerHTML = screen() } catch (e) { console.warn('First Look could not show that:', e?.message); set(FRESH); panel.innerHTML = V.home(S, can, store.get()) }
+  if (scopeWas && S.hear.state !== 'on' && $('scope') && !$('scope').hidden) $('scope').replaceWith(scopeWas) // keep the picture of the sound after the recording ends
   document.body.classList.toggle('nocar', !WITH_CAR.includes(S.view) || carFailed)
   document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === `#${S.view}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
   $('mic')?.classList.toggle('on', listening)
@@ -202,7 +204,7 @@ let hearing = null
 const hear = async () => {
   stopSound(); const when = S.hear.when || 'noise'; let mine
   try {
-    mine = hearing = await listenToCar({ seconds: 6, when, scope: () => $('scope'), onState: x => { if (hearing && hearing !== mine && mine) return; set({ hear: { when, ...x } }); if (S.view === 'sounds') draw() } })
+    mine = hearing = await listenToCar({ seconds: 6, when, scope: () => $('scope'), onState: x => { if (hearing && hearing !== mine && mine) return; scopeWas = x.state === 'on' ? null : $('scope') || scopeWas; set({ hear: { when, ...x } }); if (S.view === 'sounds') draw() } })
   } catch (e) { set({ hear: { when, say: e?.name === 'NotAllowedError' ? 'The microphone is off for this page. Turn it on, or match it by ear below.' : "Couldn't use a microphone here. Match it by ear below." } }); if (S.view === 'sounds') draw() }
 }
 const lookup = async () => {
@@ -299,6 +301,7 @@ const wireCar = () => {
   $('zin').onclick = () => car.zoom(0.8); $('zout').onclick = () => car.zoom(1.25); $('whole').onclick = () => { car.reset(); $('hoodbtn').setAttribute('aria-pressed', false) }
 }
 import('./car3d.js').then(m => m.createCar($('stage'))).then(c => { car = c; c ? wireCar() : noCar() }).catch(e => { console.warn('First Look is running without the 3D car:', e?.message || 'it did not load'); noCar() })
+addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > $('stage').clientHeight - 110), { passive: true })
 addEventListener('resize', () => { lastInset = ''; layout() })
 
 // ---- extras that depend on where the page is open
@@ -316,5 +319,5 @@ use('dictation').then(d => {
 })
 store.connect(use)
 warmUp()
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !self.claude) navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode is off:', e?.message))
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('offline')) && !self.claude) navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode is off:', e?.message))
 if (new URLSearchParams(location.search).has('debug')) self.firstLook = { state: () => S, get car() { return car } }

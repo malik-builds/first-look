@@ -125,6 +125,7 @@ P['fueltank'] = [box((-1.02, .02, .335), (.52, .92, .15), TANK, .045), box((-1.0
 # ---- inside the cabin
 I = split(get('Interior')[0]); sel = lambda lo, hi: [o for o in I if near(o, lo, hi)]
 P['brakepedal'] = sel((.84, .30, .3), (.93, .37, .45)); P['shifter'] = sel((.40, -.02, .34), (.56, .09, .66))
+P['brakepedal'] += [box((.948, .335, .465), (.012, .022, .16), BLACK, .003, (0, math.radians(8), 0))] + [box((.872 + i * .009, .335, .345 + i * .0165), (.006, .056, .005), RUBBER, .001, (0, math.radians(-28), 0)) for i in range(5)]
 P['steeringwheel'] = get('Steering_wheel'); P['dashboard'] = get('Dashboard')
 P['startbutton'] = [cyl((.60, .13, .705), (.578, .13, .708), .021, ALU), cyl((.60, .13, .705), (.573, .13, .709), .0155, RED)]
 P['parkingbrake'] = [box((.10, .0, .405), (.24, .05, .05), BLACK, .012), cyl((.04, .0, .425), (.26, .0, .50), .013, BLACK), cyl((.255, .0, .498), (.272, .0, .504), .009, ALU)]

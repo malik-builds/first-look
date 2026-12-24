@@ -12,11 +12,10 @@
   },
   "devDependencies": {
     "@gltf-transform/cli": "latest",
-    "@mediapipe/tasks-audio": "latest",
     "axe-core": "latest",
     "esbuild": "^0.28.2",
     "onnxruntime-web": "^1.31.1",
-    "playwright": "latest",
+    "playwright": "1.64",
     "sharp": "^0.35.6",
     "three": "latest"
   }
