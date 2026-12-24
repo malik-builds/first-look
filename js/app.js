@@ -1,0 +1,268 @@
+// Runs the page: state, routing, clicks, and the Claude features when they are available.
+import { PROBLEMS, LIGHTS, SOUNDS, PARTS, EMERGENCIES } from './know.js'
+import { match, dangerIn, nextQuestion, plan, said, mechanicNote } from './engine.js'
+import { firstMessage, readReply, FORCE, askPrompt, lookupPrompt } from './agent.js'
+import { playSound, stopSound } from './sounds.js'
+import { createStore } from './store.js'
+import { createCar } from './car3d.js'
+import * as V from './views.js'
+
+const $ = id => document.getElementById(id), panel = $('panel'), use = name => self.claude?.use ? self.claude.use(name).catch(() => null) : Promise.resolve(null)
+const WAIT_MS = 70000, PHOTO_PX = 1280, VIEWS = ['home', 'lights', 'sounds', 'parts', 'car', 'emergency', 'sources'], WITH_CAR = ['home', 'parts', 'car']
+const FRESH = { mode: null, problem: null, words: '', draft: '', answers: [], results: {}, at: 0, danger: null, note: '', hist: [], ask: null, reply: null, extra: [], id: null, busy: false, keep: null, look: null, fq: '', ans: '' }
+let S = { ...FRESH, view: 'home', light: null, part: null, sos: '', photo: null }
+let can = {}, api = {}, photo = null, call = null, car = null, carFailed = false, listening = false
+const store = createStore(() => { paint(); set({}); draw() })
+const set = next => { S = { ...S, ...next, power: store.get().car.power } }
+
+// ---- what is on screen right now
+const current = () => {
+  if (S.reply) {
+    const results = S.results, found = new Set(Object.entries(results).filter(([, r]) => r === 'bad').map(([k]) => V.checkOf(S, k)?.part))
+    return { ...S.reply, causes: S.reply.causes.map(c => ({ ...c, rank: found.has(c.part) ? 'found' : c.rank })), sev: Math.max(S.reply.sev, ...Object.entries(results).filter(([, r]) => r === 'bad').map(([k]) => V.checkOf(S, k)?.badSev || 0)) }
+  }
+  if (S.mode !== 'local') return null
+  if (nextQuestion(S.problem, S.answers)) return null
+  const what = said(S.problem, S.answers), p = plan(S.problem, S.answers, S.results, { car: store.get().car, danger: S.danger })
+  return { ...p, title: PROBLEMS[S.problem].n, why: what.length ? `You said: ${what.join('. ').replace(/[.?!]$/, '')}.` : "You weren't sure, so play it safe until the easy checks rule out the bad stuff." }
+}
+const note = p => mechanicNote({ words: S.words, title: p.title, details: S.mode === 'local' ? said(S.problem, S.answers) : [], steps: p.steps.map(id => ({ id, ...V.checkOf(S, id) })), results: S.results, car: store.get().car })
+
+const screen = () => {
+  const st = store.get()
+  if (S.view !== 'home') return { lights: () => V.lights(S, can), sounds: V.sounds, parts: () => V.parts(S, can), car: () => V.garage(S, can, st), emergency: () => V.emergency(S, can), sources: V.sources }[S.view]()
+  if (S.busy) return V.thinking(S)
+  if (S.mode === 'pick') return V.choose(S, S.pick, S.pickTitle)
+  if (S.ask) return V.question(S, S.ask, can)
+  const p = current()
+  if (p) return V.planView(S, p, can, st.car, note(p))
+  if (S.mode === 'local') return V.question(S, nextQuestion(S.problem, S.answers), can)
+  return V.home(S, can, st)
+}
+const aim = () => {
+  if (!car) return
+  $('hint').style.opacity = S.view === 'home' && !S.mode ? 1 : 0
+  if (S.view === 'parts') return S.part ? car.focus(S.part, PARTS[S.part][0]) : car.reset()
+  const p = S.view === 'home' && !S.busy ? current() : null, c = p && V.checkOf(S, p.steps[S.at])
+  c?.part ? car.focus(c.part, PARTS[c.part]?.[0] || 'Hood') : car.reset()
+}
+// Redrawing replaces the buttons, so find the same one again: people using a keyboard or screen reader keep their place.
+const placeOf = el => el === panel || !panel.contains(el) ? null : el.id ? `#${CSS.escape(el.id)}` : el.dataset.act ? `[data-act="${el.dataset.act}"]${['id', 'r', 'i'].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join('')}` : null
+const refocus = (place, sel) => {
+  const el = place && panel.querySelector(place) || panel
+  el.focus({ preventScroll: true })
+  if (sel != null) try { el.setSelectionRange(sel, sel) } catch { /* not a text field */ }
+}
+const draw = ({ top = false, focus = false } = {}) => {
+  const was = document.activeElement, inside = was !== panel && panel.contains(was), place = placeOf(was), sel = inside ? was.selectionStart : null, y = panel.scrollTop
+  panel.className = S.view === 'emergency' ? 'sosv' : ''
+  try { panel.innerHTML = screen() } catch (e) { console.warn('First Look could not show that:', e?.message); set(FRESH); panel.innerHTML = V.home(S, can, store.get()) }
+  document.body.classList.toggle('nocar', !WITH_CAR.includes(S.view) || carFailed)
+  document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === `#${S.view}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
+  $('mic')?.classList.toggle('on', listening)
+  if (top) toTop(); else panel.scrollTop = y
+  if (focus) panel.focus({ preventScroll: true }); else if (inside) refocus(place, sel)
+}
+const phone = () => matchMedia('(max-width:900px)').matches
+const toTop = () => { panel.scrollTop = 0; if (phone()) scrollTo({ top: 0 }) }
+const show = next => { stopSound(); api.tts?.stop?.(); if (listening) api.dictation.stop(); set(next); draw({ top: true, focus: true }); aim() }
+// For answers that arrive late: if they have moved to another tab, keep the result for when they come back instead of pulling them away.
+const land = next => S.view === 'home' ? show(next) : set(next)
+const stopCall = () => { call?.abort(); call = null }
+
+// ---- saving
+const save = () => {
+  const p = current(); if (!p) return
+  if (!S.id) set({ id: `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}` })
+  const done = p.steps.filter(x => S.results[x]).length
+  const { mode, problem, words, answers, results, at, danger, reply, extra, hist, id } = S
+  store.saveCase({ id, at: Date.now(), title: p.title, done, total: p.steps.length, open: done < p.steps.length, s: { mode, problem, words, answers, results, at, danger, reply, extra, hist: hist.slice(-8), id } })
+}
+
+// ---- the built-in questions
+const local = (problem, answers = [], more = {}) => { stopCall(); set({ ...more, mode: 'local', problem, answers, ask: null, reply: null, keep: null, busy: false, results: {}, at: 0 }); if (current()) save(); land({}) }
+const guess = more => {
+  const hits = match(S.words), all = Object.keys(PROBLEMS)
+  if (hits.length) return local(hits[0], [], more)
+  land({ ...more, busy: false, ask: null, mode: 'pick', pick: S.danger && all.includes(S.danger.id) ? [S.danger.id, ...all.filter(x => x !== S.danger.id)] : all, pickTitle: "Which is closest to what's happening?" })
+}
+// An update that failed or was skipped puts back the plan they already had.
+const putBack = note => { const k = S.keep; stopCall(); land({ ...k.was, keep: null, busy: false, ask: null, note }) }
+
+// ---- the agent
+// An updated plan keeps what they already checked: those steps stay first, with their results, and the danger level can't drop.
+const merge = (reply, extra, k) => {
+  const done = k.was.reply.steps.filter(x => k.was.results[x]), all = [...k.was.extra, ...extra]
+  return { reply: { ...reply, steps: [...done, ...reply.steps.filter(x => !done.includes(x))] }, extra: all, results: k.was.results, at: done.length }
+}
+const ask = async hist => {
+  stopCall(); const mine = call = new AbortController(), timer = setTimeout(() => mine.abort('slow'), WAIT_MS)
+  set({ mode: 'ai', hist, ask: null, reply: null, busy: true, note: '' }); show({})
+  try {
+    const turns = hist.filter(m => m.role === 'user').length, last = hist.at(-1)
+    const send = turns > 3 ? [...hist.slice(0, -1), { ...last, content: last.content + FORCE }] : hist
+    const { text } = await api.sample(send, { cache: false, signal: mine.signal, ...(photo && can.photo ? { images: [photo] } : {}) })
+    if (mine !== call) return
+    const r = readReply(text, { danger: S.danger, car: store.get().car, floor: S.keep?.sev, tag: `x${turns}-` }), next = [...hist, { role: 'assistant', content: text.slice(0, 4000) }]
+    if (r.type === 'question') return land({ busy: false, hist: next, ask: r })
+    const { extra, ...reply } = r
+    set({ busy: false, hist: next, keep: null, ...(S.keep ? merge(reply, extra, S.keep) : { reply, extra, results: {}, at: 0 }) }); save(); land({})
+  } catch (e) {
+    if (mine !== call || (mine.signal.aborted && mine.signal.reason !== 'slow')) return
+    if (e?.code === 'not_granted') { api = { ...api, sample: null }; can = { ...can, ai: false, web: false, photo: false } }
+    console.warn('First Look agent:', e?.code || e?.message)
+    if (S.keep) return putBack("The agent couldn't update this just now. Your plan and checks are still here.")
+    guess({ note: e?.code === 'rate_limited' ? 'The agent is busy, so here are the built-in questions.' : "The agent didn't answer, so here are the built-in questions." })
+  } finally { clearTimeout(timer) }
+}
+const begin = words => {
+  set({ ...FRESH, words, danger: dangerIn(words) })
+  if (api.sample) return ask([{ role: 'user', content: firstMessage(words, store.get().car, !!photo) }])
+  guess({})
+}
+const answer = i => {
+  if (S.ask) return ask([...S.hist, { role: 'user', content: i < 0 ? "I'm not sure" : S.ask.options[i] }])
+  const q = nextQuestion(S.problem, S.answers); if (!q) return
+  set({ answers: [...S.answers, { q: q.index, a: i }], note: '' }); if (current()) save(); show({})
+}
+const refine = () => {
+  const p = current(), { reply, results, extra, at, hist } = S
+  set({ keep: { sev: p.sev, was: { reply, results, extra, at, hist } } })
+  const lines = p.steps.filter(x => S.results[x]).map(x => { const c = V.checkOf(S, x); return `${c.t}: ${S.results[x] === 'ok' ? c.good : c.bad}` })
+  ask([...S.hist, { role: 'user', content: `I did some checks.\n${lines.join('\n')}\nUpdate the plan with what this tells you. Leave out checks I already did.` }])
+}
+const restart = () => { stopCall(); photo = null; show({ ...FRESH, view: 'home', photo: null }); if (location.hash && location.hash !== '#home') location.hash = 'home' }
+const back = () => {
+  stopCall()
+  if (S.keep) return putBack('')
+  if (S.mode === 'local' && S.answers.length) return show({ answers: S.answers.slice(0, -1) })
+  const past = S.hist.slice(0, -2) // drop the last answer and the question it led to, then show the question before
+  if (S.mode === 'ai' && past.length > 1) try { const q = readReply(past.at(-1).content); if (q.type === 'question') return show({ hist: past, ask: q }) } catch { /* start over below */ }
+  const words = S.words; show({ ...FRESH, draft: words })
+}
+
+// ---- small helpers for buttons
+const speech = () => {
+  if (S.view === 'emergency') { const e = EMERGENCIES.find(x => x.id === S.sos); return e ? [e.t, ...e.s] : [] }
+  if (S.view === 'lights') { const l = LIGHTS.find(x => x.id === S.light); return l ? [l.n, l.mean, l.do] : [] }
+  if (S.view === 'parts') { const p = PARTS[S.part]; return p ? [p[0], p[2], `Signs it's going bad. ${p[3]}`] : [] }
+  const p = !S.ask && current(), q = S.ask || (S.mode === 'local' && nextQuestion(S.problem, S.answers))
+  if (!p) return q ? [q.t || q.text, ...(q.options || q.o.map(o => o.label))] : []
+  const c = V.checkOf(S, p.steps[S.at]); return c ? [c.t, c.look, `Is it like this: ${c.good}. Or this: ${c.bad}.`, S.results[p.steps[S.at]] === 'bad' ? c.then : ''].filter(Boolean) : []
+}
+const speak = async b => {
+  if (b.classList.contains('on')) return api.tts.stop()
+  b.classList.add('on')
+  try { await api.tts.speak(speech().map(text => ({ text: text.replace(/−/g, 'minus').replace(/\+/g, 'plus') })), { language: 'en' }) } catch (e) { if (e?.code === 'not_granted') { can = { ...can, tts: false }; draw() } } finally { b.classList.remove('on') }
+}
+const copy = async b => {
+  const text = note(current())
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; $('live').textContent = 'Copied' } catch { const r = document.createRange(); r.selectNodeContents(panel.querySelector('.note')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected. Now copy it' }
+}
+const saveFile = async b => {
+  try { await api.downloads.save({ filename: 'first-look-car-notes.txt', data: note(current()) }); b.textContent = 'Saved' } catch (e) { if (e?.code !== 'declined') b.textContent = "Couldn't save. Copy it instead" }
+}
+const lookup = async () => {
+  const c = store.get().car, p = S.view === 'home' && current()
+  if (!c.make || !c.model) { set({ look: { say: 'Add the make and model first.' } }); return draw() }
+  if (S.look?.busy) return
+  const mine = { busy: true, say: 'Searching the web. This can take a minute…' }; set({ look: mine }); draw()
+  const done = look => { if (S.look !== mine) return; set({ look }); if (['home', 'car'].includes(S.view)) draw() }
+  try { const { text, sources } = await api.sample(lookupPrompt(c, p ? p.title : ''), { webSearch: true }); done({ text, sources }) } catch { done({ say: "Couldn't look that up right now. The VIN check above always works." }) }
+}
+const followUp = async () => {
+  const q = S.fq.trim(), id = S.id; if (!q) return
+  const tell = ans => { if (S.id !== id) return; set({ ans }); if ($('ans')) $('ans').textContent = ans }
+  const p = current(), c = V.checkOf(S, p.steps[S.at]); tell('Thinking…')
+  try { const { text } = await api.sample(askPrompt(q, { problem: p.title, danger: ['fine', 'gentle', 'do not drive'][p.sev], causes: p.causes.map(x => x.text), nowChecking: c && `${c.t}. ${c.look}` }, store.get().car), { cache: false, onText: ({ text: t }) => tell(t) }); tell(text) } catch { tell("Couldn't get an answer. Try again in a moment.") }
+}
+const mic = async b => {
+  if (listening) return api.dictation.stop()
+  try { await api.dictation.start() } catch (e) { if (e?.code === 'not_granted') { can = { ...can, mic: false }; draw() } else b.classList.remove('on') }
+}
+const pickPhoto = () => { const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.onchange = () => f.files[0] && loadPhoto(f.files[0]); f.click() }
+const loadPhoto = async file => {
+  try {
+    const img = await createImageBitmap(file), k = Math.min(1, PHOTO_PX / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); photo = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85)); set({ photo: c.toDataURL('image/jpeg', 0.6) })
+  } catch { set({ note: '' }); $('live').textContent = "That photo didn't open." }
+  draw()
+}
+const sound = async (id, b) => {
+  if (b.classList.contains('on')) return stopSound()
+  const cv = panel.querySelector(`canvas[data-wave="${id}"]`); if (cv) cv.hidden = false
+  b.classList.add('on')
+  try { await playSound(id, { canvas: cv, onEnd: () => { b.classList.remove('on'); if (cv) cv.hidden = true } }); b.classList.add('on') } catch { b.classList.remove('on') }
+}
+const paint = () => car?.setPaint(store.get().car.paint || 'white')
+const openCase = id => { const c = store.get().cases.find(x => x.id === id); if (!c) return; stopCall(); photo = null; if (S.view !== 'home') history.replaceState(null, '', '#home'); show({ ...FRESH, ...c.s, view: 'home', photo: null }) }
+
+const ACT = {
+  problem: b => local(b.dataset.id, [], { view: 'home' }), answer: b => answer(+b.dataset.i), back, restart, builtin: () => { stopCall(); S.keep ? putBack('') : guess({}) },
+  result(b) {
+    const p = current(), id = p.steps[S.at], r = b.dataset.r, off = S.results[id] === r, { [id]: _gone, ...rest } = S.results
+    set({ results: off ? rest : { ...S.results, [id]: r } }); save(); draw()
+    if (!off) panel.querySelector('[data-act="next"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  },
+  next() { const p = current(); set({ at: Math.min(S.at + 1, p.steps.length) }); save(); stepTo() }, goto: b => { set({ at: +b.dataset.i }); stepTo() },
+  part: b => { if (b.dataset.id && car) { car.focus(b.dataset.id, PARTS[b.dataset.id][0]); if (phone()) scrollTo({ top: 0, behavior: 'smooth' }) } }, showpart: b => { set({ part: b.dataset.id }); show({}) },
+  light(b) { set({ light: b.dataset.id }); draw(); $('lightinfo')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, fromlight: b => { const l = LIGHTS.find(x => x.id === b.dataset.id); jump('light', l.pick) },
+  sound: b => sound(b.dataset.id, b), fromsound: b => { const s = SOUNDS.find(x => x.id === b.dataset.id); jump(s.p, s.a) },
+  sos: b => show({ sos: b.dataset.id }), copy, save: saveFile, lookup, refine, speak, mic, photo: pickPhoto, nophoto: () => { photo = null; set({ photo: null }); draw() },
+  paint: b => { store.setCar({ ...store.get().car, paint: b.dataset.id }); paint(); draw() }, open: b => openCase(b.dataset.id), drop: b => { store.dropCase(b.dataset.id); draw() }
+}
+const stepTo = () => { draw(); aim(); if (phone()) scrollTo({ top: 0, behavior: 'smooth' }); else panel.querySelector('.dots')?.scrollIntoView({ block: 'start', behavior: 'smooth' }) }
+const jump = (problem, a) => { history.replaceState(null, '', '#home'); set({ ...FRESH, view: 'home' }); local(problem, [{ q: 0, a }]) }
+
+panel.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) ACT[b.dataset.act]?.(b) })
+panel.addEventListener('submit', e => {
+  e.preventDefault()
+  if (e.target.id === 'askform') { const w = $('words').value.trim(); if (!w && !photo) return $('words').focus(); return begin(w) }
+  followUp()
+})
+panel.addEventListener('input', e => { if (e.target.id === 'words') S = { ...S, draft: e.target.value }; if (e.target.id === 'fq') S = { ...S, fq: e.target.value }; if (e.target.dataset.car) { store.setCar({ ...store.get().car, [e.target.dataset.car]: e.target.value }); set({ look: null }) } })
+panel.addEventListener('change', e => { if (e.target.id === 'c-power') draw() })
+panel.addEventListener('keydown', e => { if (e.target.id === 'words' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit() } })
+
+const route = () => { const v = location.hash.slice(1); show({ view: VIEWS.includes(v) ? v : 'home', sos: v === 'emergency' ? S.sos : '' }) }
+addEventListener('hashchange', route)
+document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); restart() })
+$('nav').addEventListener('click', e => { if (e.target.closest('a')?.getAttribute('href') === location.hash) route() })
+
+const boot = saved => {
+  if (saved?.S) { const { busy, keep: _keep, ...x } = saved.S; S = { ...S, ...x, photo: null, busy: false }; if (busy) S = { ...S, ...FRESH, draft: S.words } }
+  const v = location.hash.slice(1); if (VIEWS.includes(v)) set({ view: v })
+  set({}); draw()
+}
+self.claude?.hot?.snapshot?.(() => ({ S: { ...S, photo: null } }))
+self.claude?.hot?.ready ? self.claude.hot.ready(boot) : boot(self.claude?.hot?.data)
+
+// ---- the car comes after the words, so a slow connection never holds up the help
+const THREE_FILE = 'three@0.160.0/build/three.min.js', THREE_HASH = 'sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O'
+const load = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src, integrity: THREE_HASH, crossOrigin: 'anonymous', onload: ok, onerror: no })))
+const noCar = () => { carFailed = true; document.body.classList.add('flat'); $('app').style.gridTemplateColumns = 'minmax(0,1fr)'; $('stage').hidden = true; draw() }
+const wireCar = () => {
+  paint(); aim()
+  car.onPick(id => { $('hint').style.opacity = 0; if (id && PARTS[id]) { if (S.view !== 'parts') { history.pushState(null, '', '#parts'); set({ view: 'parts' }) } show({ part: id }) } })
+  let xr = false; $('xray').onclick = () => { xr = !xr; car.setXray(xr); $('xray').setAttribute('aria-pressed', xr) }
+  $('hoodbtn').onclick = () => { const on = !car.isHoodOpen(); car.openHood(on); $('hoodbtn').setAttribute('aria-pressed', on) }
+  $('zin').onclick = () => car.zoom(0.8); $('zout').onclick = () => car.zoom(1.25); $('whole').onclick = () => { car.reset(); $('hoodbtn').setAttribute('aria-pressed', false) }
+}
+load(`https://unpkg.com/${THREE_FILE}`).catch(() => load(`https://cdn.jsdelivr.net/npm/${THREE_FILE}`))
+  .then(() => { car = createCar($('stage')); car ? wireCar() : noCar() }).catch(e => { console.warn('First Look is running without the 3D car:', e?.message || 'it did not load'); noCar() })
+
+// ---- extras that depend on where the page is open
+const enable = (more, namespaces) => { can = { ...can, ...more }; api = { ...api, ...namespaces }; if (!(S.view === 'home' && S.busy)) draw() }
+use('sample').then(async s => { if (!s) return; const l = await s.limits?.().catch(() => null); enable({ ai: true, photo: !!l?.images, web: !!l?.webSearch }, { sample: s }) })
+use('tts').then(t => t && enable({ tts: true }, { tts: t }))
+use('downloads').then(d => d && enable({ save: true }, { downloads: d }))
+use('dictation').then(d => {
+  if (!d) return
+  let base = ''
+  const write = t => { const w = $('words'); if (w) { w.value = `${base}${base && t ? ' ' : ''}${t}`; S = { ...S, draft: w.value } } }
+  d.onPartial(({ text }) => write(text)); d.onFinal(({ text }) => { write(text); base = $('words')?.value || base })
+  d.onState(({ state }) => { listening = state === 'listening'; if (listening) base = $('words')?.value.trim() || ''; $('mic')?.classList.toggle('on', listening) })
+  enable({ mic: true }, { dictation: d })
+})
+store.connect(use)
+if (new URLSearchParams(location.search).has('debug')) self.firstLook = { state: () => S, get car() { return car } }

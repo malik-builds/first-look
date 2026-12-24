@@ -1,0 +1,457 @@
+[
+ {
+  "id": 1,
+  "verdict": "confirmed",
+  "say": "A flashing check engine light is serious (often a severe misfire): pull over as soon as it is safe, turn the engine off and get a tow. A steady light is less urgent, but get it checked soon.",
+  "sources": [
+   {
+    "title": "KBB: Check engine light FAQ",
+    "url": "https://www.kbb.com/ownership-faq/check-engine-light-questions-answers"
+   },
+   {
+    "title": "AAA: My check engine light is on",
+    "url": "https://www.acg.aaa.com/connect/blogs/4c/auto/my-check-engine-light-is-on-what-do-i-do"
+   },
+   {
+    "title": "TFLcar: Check engine light flashing vs. solid",
+    "url": "https://tflcar.com/2026/11/check-engine-light-what-to-do-next/"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "verdict": "confirmed",
+  "say": "A loose or damaged gas cap can turn on the check engine light. After tightening it, the light may take a few days of normal driving to go off; if it stays on, get the code read.",
+  "sources": [
+   {
+    "title": "Chase: Check engine light",
+    "url": "https://www.chase.com/personal/auto/education/maintenance/what-to-do-if-your-check-engine-light-comes-on"
+   },
+   {
+    "title": "AA1Car: Loose gas cap",
+    "url": "https://www.aa1car.com/library/gas_cap_loose.htm"
+   },
+   {
+    "title": "AAA: My check engine light is on",
+    "url": "https://www.acg.aaa.com/connect/blogs/4c/auto/my-check-engine-light-is-on-what-do-i-do"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "verdict": "confirmed",
+  "say": "AutoZone, Advance and O'Reilly advertise free code reading and battery testing, but it varies by store and car, so call first. A code points to a problem area, not a guaranteed fix.",
+  "sources": [
+   {
+    "title": "Motor1: Free check engine light scans",
+    "url": "https://www.motor1.com/features/805931/free-check-engine-light-scan/"
+   },
+   {
+    "title": "Motor1: Free battery testing",
+    "url": "https://www.motor1.com/features/805577/why-auto-parts-stores-test-batteries-for-free/"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "verdict": "confirmed",
+  "say": "If the oil pressure light comes on, pull over and turn the engine off as soon as it is safe. Do not keep driving if the light stays on or the oil level is not low; have it towed.",
+  "sources": [
+   {
+    "title": "RepairPal: Low oil pressure warning light",
+    "url": "https://repairpal.com/low-oil-pressure-warning-light"
+   },
+   {
+    "title": "AAA: Oil pressure light",
+    "url": "https://mwg.aaa.com/via/car/oil-pressure-light"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "verdict": "corrected",
+  "say": "If it is overheating, pull over and turn the engine off. Only if you cannot stop yet, turn the A/C off and the heater on briefly. Let it cool at least 20 minutes (longer is safer) and until completely cool, and never open the radiator or coolant cap while hot.",
+  "sources": [
+   {
+    "title": "AAA Oregon: Car overheating",
+    "url": "https://info.oregon.aaa.com/what-to-do-if-your-car-is-overheating-and-how-to-prevent-it/"
+   },
+   {
+    "title": "AAA: Car overheating causes",
+    "url": "https://www.aaa.com/autorepair/articles/car-overheating-8-causes-and-solutions"
+   },
+   {
+    "title": "Cars.com: Heater blows cold (cap warning)",
+    "url": "https://www.cars.com/articles/why-does-my-car-heater-blow-cold-air-1420663031512"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "verdict": "corrected",
+  "say": "A squeal when braking can be the pad wear indicator, and grinding can mean metal on metal, so get brakes checked right away. Replace pads by about 3 mm (1/8 inch) of material left.",
+  "sources": [
+   {
+    "title": "Haynes: Check brake pad thickness",
+    "url": "https://us.haynes.com/blogs/tips-tutorials/how-check-thickness-your-brake-pads"
+   },
+   {
+    "title": "AAA: Brake pads need attention",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/signs-that-your-brake-pads-need-attention"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "verdict": "confirmed",
+  "say": "If the brake pedal feels soft or sinks toward the floor, do not drive the car. Have it towed.",
+  "sources": [
+   {
+    "title": "Jiffy Lube: Brake pedal goes to floor",
+    "url": "https://www.jiffylube.com/resource-center/brake-pedal-goes-to-floor"
+   },
+   {
+    "title": "Michelin: Brake problems",
+    "url": "https://www.michelinman.com/auto/auto-tips-and-advice/car-emergencies/brake-problems"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "verdict": "corrected",
+  "say": "If brakes fail: with anti-lock brakes press hard and hold; without them, pump quickly. Shift to a lower gear, apply the parking brake gradually (release if you skid), use hazards and horn, and steer to a safe place; do not drive it again.",
+  "sources": [
+   {
+    "title": "DriversEd: Brake failure",
+    "url": "https://driversed.com/driving-information/defensive-driving/brake-failure"
+   },
+   {
+    "title": "Jiffy Lube: Brake pedal goes to floor",
+    "url": "https://www.jiffylube.com/resource-center/brake-pedal-goes-to-floor"
+   },
+   {
+    "title": "Michelin: Brake problems",
+    "url": "https://www.michelinman.com/auto/auto-tips-and-advice/car-emergencies/brake-problems"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "verdict": "confirmed",
+  "say": "In a blowout, do not slam the brakes. Grip the wheel firmly, keep the car straight, ease off the gas gradually, and once slow, pull off and turn on hazards.",
+  "sources": [
+   {
+    "title": "Travelers (citing NHTSA): Tire blowout",
+    "url": "https://www.travelers.com/resources/auto/safe-driving/tips-for-handling-a-tire-blowout"
+   },
+   {
+    "title": "AAA: Tire blowout (also advises briefly holding speed first)",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/tire-explosion-while-driving"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "verdict": "confirmed",
+  "say": "Pull over, turn off the engine, get everyone out and at least 100 feet away from the car and traffic, and call 911. Never open the hood or trunk or go back for belongings.",
+  "sources": [
+   {
+    "title": "U.S. Fire Administration: Vehicle fires",
+    "url": "https://usfa.fema.gov/prevention/vehicle-fires"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "verdict": "corrected",
+  "say": "Get as far off the road as you can, turn on hazards, and stay buckled in if possible while you call for help. If you must get out, use the side away from traffic, wait well away (40+ feet, beyond any guardrail), and never cross traffic.",
+  "sources": [
+   {
+    "title": "AAA: Staying safe when your car breaks down",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/staying-safe-when-your-car-breaks-down"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "verdict": "confirmed",
+  "say": "If you smell a lot of gas or see it leaking, do not start or drive the car, keep flames and sparks away, move away, and get help. Call the fire department for a significant leak.",
+  "sources": [
+   {
+    "title": "RepairPal: Car smells like gas",
+    "url": "https://repairpal.com/symptoms/car-smells-like-gas"
+   },
+   {
+    "title": "The AA (UK): Car smells of petrol",
+    "url": "https://theaa.com/breakdown-cover/advice/car-smells-of-petrol"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "verdict": "confirmed",
+  "say": "Carbon monoxide has no smell and can cause headache, dizziness, nausea, confusion or fainting. If you suspect it, turn the car off, get into fresh air and call 911; never run a car in an attached garage, even with the door open.",
+  "sources": [
+   {
+    "title": "CDC: Carbon monoxide basics",
+    "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+   },
+   {
+    "title": "CHOP Poison Control: Carbon monoxide",
+    "url": "https://www.chop.edu/centers-programs/poison-control-center/carbon-monoxide-home"
+   },
+   {
+    "title": "RepairPal: CO leak in your car",
+    "url": "https://repairpal.com/blog/carbon-monoxide-leak-in-car"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "verdict": "corrected",
+  "say": "A rotten-egg smell can mean an exhaust or catalytic converter problem (or a leaking battery); a sweet smell often means a coolant leak. Typical colors: coolant green, yellow, orange or pink; oil brown to black; transmission red or brown; brake fluid clear to light brown; A/C water clear and odorless. Color alone is not proof.",
+  "sources": [
+   {
+    "title": "AAA: Why does my car smell?",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/series/the-extra-mile-magazine/why-does-my-car-smell"
+   },
+   {
+    "title": "AAA: How to jump a battery",
+    "url": "https://www.aaa.com/autorepair/articles/how-to-jump-a-battery-and-get-yourself-back-on-the-road"
+   },
+   {
+    "title": "RepairPal: Fluid leak colors",
+    "url": "https://repairpal.com/symptoms/car-fluid-leaks-what-to-do"
+   },
+   {
+    "title": "Jiffy Lube: Fluid leak colors",
+    "url": "https://www.jiffylube.com/resource-center/car-fluid-leak-colors-guide"
+   },
+   {
+    "title": "AAA: Guide to automotive leaks",
+    "url": "https://www.acg.aaa.com/connect/blogs/4c/auto/guide-to-automotive-leaks"
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "verdict": "confirmed",
+  "say": "Set tire pressure to the number on the driver's door sticker, not the maximum on the tire. If a penny (Lincoln's head down) shows all of his head, tread is 2/32 inch or less: replace. A sidewall bulge means do not drive on it; fit the spare or get help.",
+  "sources": [
+   {
+    "title": "Mavis: Tire pressure",
+    "url": "https://www.mavis.com/learning-center/what-you-need-to-know-about-tire-pressure/"
+   },
+   {
+    "title": "AAA: When to replace tires",
+    "url": "https://www.aaa.com/autorepair/articles/when-to-replace-tires-check-your-tread"
+   },
+   {
+    "title": "Michelin: Sidewall problems",
+    "url": "https://www.michelinman.com/auto/auto-tips-and-advice/tire-damage/sidewall-problems"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "verdict": "confirmed",
+  "say": "Shaking that shows up at highway speed is often a tire balance problem; shaking mainly while braking points to the brake rotors. A mechanic should confirm.",
+  "sources": [
+   {
+    "title": "AAA: Steering wheel shakes",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/concerned-if-your-steering-wheel-shakes"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "verdict": "confirmed",
+  "say": "If the key fob battery is dead, many push-button cars will start if you hold the fob against the start button with your foot on the brake. The spot varies, so check the owner's manual.",
+  "sources": [
+   {
+    "title": "Capital One: Dead key fob battery",
+    "url": "https://www.capitalone.com/cars/learn/finding-the-right-car/how-do-you-start-your-car-when-your-key-fob-battery-dies/2167"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "verdict": "confirmed",
+  "say": "Rapid clicking usually means a weak battery. Jump order: red to dead +, red to good +, black to good -, black to bare metal on the dead car; remove in reverse. Never jump a frozen, cracked, bulging or leaking battery.",
+  "sources": [
+   {
+    "title": "AAA: How to jump a battery",
+    "url": "https://www.aaa.com/autorepair/articles/how-to-jump-a-battery-and-get-yourself-back-on-the-road"
+   },
+   {
+    "title": "AAA: How to use jumper cables",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/articles/prepare/car/how-to-use-jumper-cables"
+   },
+   {
+    "title": "Kia owner's manual: frozen battery",
+    "url": "https://ownersmanual.kia.com/full_webhelp/ON/2024/en_US/topics/t00631.html"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "verdict": "corrected",
+  "say": "A single click or clunk can be a dead battery or a bad starter. If the engine cranks but will not start, possible causes include fuel, spark or a sensor.",
+  "sources": [
+   {
+    "title": "Les Schwab: Car clicking when trying to start",
+    "url": "https://www.lesschwab.com/article/batteries/car-clicking-when-trying-to-start.html"
+   },
+   {
+    "title": "RepairPal: Car won't start",
+    "url": "https://repairpal.com/symptoms/car-wont-start"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "verdict": "confirmed",
+  "say": "Common clues: clicking on turns often means a CV joint; clunks over bumps, suspension; a hum that rises with speed, often a wheel bearing (tires can also hum); squeal at startup, the drive belt. These are starting guesses, not a diagnosis.",
+  "sources": [
+   {
+    "title": "AutoGuide: 10 car noises",
+    "url": "https://autoguide.com/10-car-noises-and-what-they-mean"
+   },
+   {
+    "title": "YourMechanic: CV axle symptoms",
+    "url": "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-axle-cv-shaft-assembly"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "verdict": "confirmed",
+  "say": "If power steering fails you can still steer, but it takes much more effort. Pull over safely and have it checked before driving on.",
+  "sources": [
+   {
+    "title": "Mazda owner's manual: Power steering",
+    "url": "https://owners-manual.mazda.com/gen/en/cx-30/cx-30_8hq1ee19i/contents/05080101.html"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "verdict": "confirmed",
+  "say": "On hybrids and EVs, never touch orange or high-voltage-labeled parts. They also have a 12-volt battery that can die; follow the owner's manual to jump it, and never jump the high-voltage battery.",
+  "sources": [
+   {
+    "title": "Kia owner's manual: High voltage system",
+    "url": "https://ownersmanual.kia.com/full_webhelp/SG2/2027/en_US/topics/t00285.html"
+   },
+   {
+    "title": "AAA: Jump-starting an EV",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/jump-starting-an-ev"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "verdict": "confirmed",
+  "say": "A cold heater can mean low coolant (check only with the engine cold); warm A/C is often low refrigerant from a leak; for a musty smell, check the cabin air filter first.",
+  "sources": [
+   {
+    "title": "Cars.com: Heater blows cold",
+    "url": "https://www.cars.com/articles/why-does-my-car-heater-blow-cold-air-1420663031512"
+   },
+   {
+    "title": "KBB: AC blows hot air",
+    "url": "https://www.kbb.com/car-advice/why-air-conditioning-blows-hot-air/"
+   },
+   {
+    "title": "Motor1: Car AC smells bad",
+    "url": "https://www.motor1.com/features/804828/why-my-car-ac-smells-bad/"
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "verdict": "confirmed",
+  "say": "Ask for a written estimate before work and ask for your replaced parts back. Safety recalls are repaired free; check your VIN at NHTSA.gov/recalls.",
+  "sources": [
+   {
+    "title": "FTC: Auto repair basics",
+    "url": "https://consumer.ftc.gov/articles/auto-repair-basics"
+   },
+   {
+    "title": "KBB: Everything about recalls",
+    "url": "https://www.kbb.com/car-advice/everything-you-need-to-know-about-recalls/"
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "verdict": "corrected",
+  "say": "Park level with the engine off and wait at least a few minutes (your manual gives the exact time and whether warm or cold). Pull the dipstick, wipe, reinsert fully, pull again; oil should be between the marks. Some cars have no dipstick.",
+  "sources": [
+   {
+    "title": "AAA: How to check your oil",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/how-to-check-your-oil"
+   },
+   {
+    "title": "AAA: Checking vehicle fluids",
+    "url": "https://www.aaa.com/autorepair/articles/quick-tips-for-checking-vehicle-fluids"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "verdict": "confirmed",
+  "say": "Never get under a car held up only by a jack. Use jack stands on firm, level ground.",
+  "sources": [
+   {
+    "title": "UK HSE: Working under vehicles",
+    "url": "https://hse.gov.uk/mvr/mechanical-repair/under-vehicles.htm"
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "verdict": "corrected",
+  "say": "A wobbling or shaking wheel can mean loose lug nuts: stop and get it checked, since a wheel can come off. After wheel work, have lug nuts rechecked after about 30 miles (50 km), or as your shop or manual says.",
+  "sources": [
+   {
+    "title": "Continental: Retorquing wheels",
+    "url": "https://www.continental-tires.com/tire-knowledge/retorquing-wheels/"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "verdict": "corrected",
+  "say": "If the transmission slips or will not go into gear, do not keep driving; get it diagnosed or towed. Check fluid only as your owner's manual says (often engine idling in Park; many cars have no dipstick).",
+  "sources": [
+   {
+    "title": "YourMechanic: Driving with a slipping transmission",
+    "url": "https://www.yourmechanic.com/article/is-it-safe-to-drive-with-a-slipping-transmission"
+   },
+   {
+    "title": "AAA: Catch transmission problems",
+    "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/catch-transmission-problems-before-they-get-expensive"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "verdict": "confirmed",
+  "say": "If the gas pedal sticks, press the brake firmly and steadily without pumping, shift to neutral, steer off the road, and turn the engine off once stopped.",
+  "sources": [
+   {
+    "title": "State Farm: If your gas pedal sticks",
+    "url": "https://www.statefarm.com/simple-insights/auto-and-vehicles/quick-steps-to-take-if-your-gas-pedal-sticks"
+   },
+   {
+    "title": "NBC News: Stuck throttle",
+    "url": "https://www.nbcnews.com/news/amp/wbna35783011"
+   },
+   {
+    "title": "Edmunds: How to stop a runaway vehicle",
+    "url": "https://www.edmunds.com/car-safety/how-to-stop-a-runaway-vehicle.html"
+   }
+  ]
+ }
+]

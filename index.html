@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First Look car helper</title>
+<meta name="claude:search" content="A car trouble helper for people who know nothing about cars. Describe a problem by typing, talking or photo, answer easy questions, and get checks ordered from free one-minute looks to mechanic jobs, with a clear drive or don't drive answer. A spinnable 3D car lights up the part to look at. Includes a dashboard light guide, car noise matcher, parts guide and roadside emergency steps. Road-sign yellow and black. Also: car symptom checker, car diagnosis agent.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="4" transform="rotate(45 20 20)" fill="#17181a"/><circle cx="18" cy="18.500" r="6.500" fill="none" stroke="#ffd21f" stroke-width="3.200"/><path d="M23 23.500l5.500 5.500" stroke="#ffd21f" stroke-width="3.600" stroke-linecap="round"/></svg>First Look</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">Diagnose</a><a href="#lights">Lights</a><a href="#sounds">Sounds</a><a href="#parts">Parts</a><a href="#car">My car</a>
+  </nav>
+  <a class="sos" href="#emergency">Emergency</a>
+</header>
+<div id="app">
+  <section id="stage" aria-label="3D car">
+    <div id="tools">
+      <button id="xray" aria-pressed="false">X-ray</button><button id="hoodbtn" aria-pressed="false">Hood</button>
+      <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="whole">Whole car</button>
+    </div>
+    <p id="hint">Drag to spin. Tap a part to see what it is.</p>
+  </section>
+  <main id="panel" tabindex="-1"><h1>What's your car doing?</h1><p>Loading First Look…</p></main>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Look car helper</title>
+<meta name="claude:search" content="A car trouble helper for people who know nothing about cars. Describe a symptom or tap part of a drawn car, answer easy questions, and get a plan ordered from free one-minute checks to mechanic jobs, with a clear drive or don't drive answer. Road-sign yellow and black. Also: car symptom checker, car diagnosis agent.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd21f;--ink:#17181a;--white:#fff;--soft:#f3f2ee;--red:#c81e1e;--green:#0b6b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--ink);font:17px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px)}
+header b{font-size:21px;font-weight:900}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.02;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:900;margin:0 0 14px;text-wrap:balance}
+h3{font-size:21px;line-height:1.2;margin:0 0 6px;font-weight:800}p{margin:0 0 10px;max-width:66ch}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer;min-height:48px;border-radius:10px;border:2px solid var(--ink);background:var(--white);padding:9px 16px;font-weight:700;text-align:left;transition:transform .12s,background .12s}
+button:hover{background:var(--ink);color:#fff}button:active{transform:scale(.97)}
+.go{background:var(--ink);color:#fff}.go:hover{background:#3a3c40}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}
+form{display:flex;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px;margin:18px 0 0}
+textarea,input{flex:1;border:0;background:none;padding:10px;resize:none;font-size:17px;outline-offset:-2px}
+.chips,.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.opts button{min-height:60px;font-size:18px}
+#car{display:block;width:100%;max-width:860px;margin:0 auto -1px}
+#car .z{cursor:pointer}#car .z .h{fill:#fff;stroke:var(--ink);stroke-width:3;transition:fill .15s}
+#car .z:hover .h,#car .z.on .h{fill:var(--red)}#car .z:hover text,#car .z.on text{fill:#fff}
+#car text{font:800 15px Overpass,Arial,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+#car .z.on .h{animation:p 1.2s infinite}@keyframes p{50%{stroke-width:9}}
+.road{background:#35373b;height:44px;position:relative}.road i{position:absolute;left:0;right:0;top:20px;height:5px;background:repeating-linear-gradient(90deg,#fff 0 46px,transparent 46px 84px)}
+main{background:#fff}.stop{background:var(--red);color:#fff}.slow{background:var(--ink);color:#fff}.fine{background:var(--green);color:#fff}
+.stop p,.slow p,.fine p{font-size:19px;margin:0}.said{color:#55575c}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li.s{background:var(--soft);border-radius:14px;padding:18px;display:grid;gap:10px}li.s.now{background:var(--y)}li.s.done{opacity:.72}
+.t{font-weight:700;font-size:15px}.gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.gb div{background:#fff;border-radius:10px;padding:10px 12px}.gb b{display:block}.g b{color:var(--green)}.r b{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.note{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px;white-space:pre-wrap;margin-bottom:10px}
+ul{padding-left:20px;margin:0}ul li{margin-bottom:7px}#ans{white-space:pre-wrap}footer{font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><b>First Look</b><button id="again" hidden>Start over</button></header>
+<section class="band" id="hero" style="padding-top:8px"><div class="in">
+<h1>What's your car doing?</h1>
+<p>Say it however you'd say it to a friend. You'll get a few easy questions, then what to look at first.</p>
+<form id="f"><textarea id="q" rows="2" aria-label="Describe the problem" placeholder="It squeaks when I stop at a light"></textarea><button class="go">Help me</button></form>
+<div class="chips" id="chips"></div></div></section>
+<div id="carwrap" style="padding:0 16px"><svg id="car" viewBox="0 0 860 300" role="group" aria-label="Car. Tap the part where the problem seems to be."></svg></div>
+<div class="road"><i></i></div>
+<main id="out" aria-live="polite"></main>
+<footer class="band"><div class="in"><p><b>If you see flames, get everyone away from the car and call 911.</b></p><p>This is a demo that helps you look in the right order. It can be wrong and it can't see your car. If it feels unsafe, don't drive it.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+// ---- car drawing: zones double as buttons and as the "look here" pointer
+const Z={tail:['Back',88,150],under:['Underneath',430,268],dash:['Inside',420,92],hood:['Under the hood',655,132],wheels:['Wheels',655,226]}
+$('car').innerHTML=`<path d="M40 226V160q4-26 40-32l110-14 92-66q14-10 34-10h170q22 0 38 14l74 64 140 18q62 10 72 48l6 44q0 14-14 14H54q-14 0-14-14z" fill="#d8dadd" stroke="#17181a" stroke-width="5"/><path d="M40 190h776l4 36q0 14-14 14H54q-14 0-14-14z" fill="#b3b6bb"/><path d="M222 116l74-54q8-6 20-6h84v60zM418 56h66q14 0 24 9l60 51H418z" fill="#5d6a75"/><path d="M409 56v176M590 124l-14 106" stroke="#17181a" stroke-width="3" fill="none"/><path d="M786 152q26 10 28 30h-34z" fill="#fff" stroke="#17181a" stroke-width="3"/><path d="M42 152h26v28H40z" fill="#c81e1e"/>${[205,655].map(x=>`<circle cx="${x}" cy="230" r="58" fill="#17181a"/><circle cx="${x}" cy="230" r="32" fill="#d8dadd"/>`).join('')}`+
+Object.entries(Z).map(([k,[n,x,y]])=>{const w=n.length*9+28;return `<g class="z" data-z="${k}" tabindex="0" role="button" aria-label="${n}"><rect class="h" x="${x-w/2}" y="${y-21}" width="${w}" height="42" rx="21"/><text x="${x}" y="${y+5}">${n}</text></g>`}).join('')
+const point=z=>document.querySelectorAll('.z').forEach(g=>g.classList.toggle('on',g.dataset.z===z))
+
+// ---- built-in know-how. option:[label,danger 0-2,key]  step:[title,time,zone,look,good,bad,key?]  cause:[text,key?]
+const M='Mechanic'
+const D={
+start:{n:"Won't start",z:'hood dash',re:/(won'?t|wont|not|doesn'?t|can'?t|no) (start|turn on|crank)|dead|click/i,sev:0,q:[["Try to start it. What do you hear?",[["Fast clicking",0,'bat'],["Nothing at all",0,'bat'],["It goes rr-rr-rr but never starts",0,'fuel'],["One loud clunk",0,'str']]]],
+c:[["Weak or dead battery",'bat'],["Loose or crusty battery cable",'bat'],["Out of gas, or gas isn't reaching the engine",'fuel'],["Bad starter, the small motor that spins the engine",'str'],["Dead battery in your key fob",'bat']],
+s:[["Check it's in Park","10 seconds",'dash',"Push the brake down hard, make sure the shifter is in P, and try again. Then try in N with your foot still on the brake.","It starts","Same thing happens"],["Look at the gas gauge","10 seconds",'dash',"Find the little gas pump picture behind the steering wheel.","Above the red or E","At or near E: add gas first",'fuel'],["Turn on the headlights","1 minute",'dash',"Turn them on, then try to start the car while someone watches them.","Bright and steady","Dim, or they fade: the battery is weak"],["Hold the key fob against the start button","1 minute",'dash',"Only for push-button cars. A weak fob often still works up close.","It starts: replace the fob battery","No change",'bat'],["Look at the battery","5 minutes",'hood',"Car off. Open the hood and find the box with two thick cables. Don't touch both metal posts at once.","Clean and tight","White or green crust, or a cable that wiggles"],["Get a jump start","15 minutes",'hood',"Use jumper cables or a jump pack, following the owner's manual order. Never jump a cracked, leaking or frozen battery.","It starts: get the battery tested for free at most parts stores","Still dead"],["Starter, fuel pump and wiring test",M,'hood',"Needs tools.","","" ]]},
+light:{n:"Warning light",z:'dash',re:/light|symbol|dash/i,sev:1,q:[["Which light is it?",[["Engine shape, staying on",1,'eng'],["Engine shape, flashing",2,'fl'],["Red oil can",2,'oil'],["Red battery",1,'chg'],["Thermometer",2,'hot'],["Tire shape or ( ! ) in a horseshoe",1,'tire'],["Red BRAKE or ( ! ) in a circle",2,'brk']]]],
+c:[["Something small like a loose gas cap, or one of many sensors",'eng'],["The engine is misfiring, which can wreck an expensive exhaust part",'fl'],["The engine may have lost oil pressure",'oil'],["The battery isn't being charged",'chg'],["The engine is too hot",'hot'],["A tire is low on air",'tire'],["Parking brake is on, or brake fluid is low",'brk']],
+s:[["Pull over and shut it off","Right now",'dash',"Oil can, thermometer or a flashing engine light means stop as soon as it's safe. Minutes matter.","Engine off","Still running: turn it off",'oil hot fl'],["Tighten the gas cap","1 minute",'tail',"Turn it until it clicks. The light can take a few days of driving to go out.","It was loose","Already tight",'eng'],["Check the parking brake","10 seconds",'dash',"Make sure the lever, pedal or P switch is fully off.","Light goes out","Still on: don't drive it",'brk'],["Look at all four tires","2 minutes",'wheels',"Compare them. Then check air with a gauge against the sticker inside the driver's door.","All match the sticker","One is low or flat",'tire'],["Check the oil","5 minutes",'hood',"Engine off for 10 minutes on flat ground. Pull the dipstick, wipe, dip again.","Between the two marks","Below the low mark or dry",'oil'],["Get the code read for free","15 minutes",'dash',"Many parts stores plug in a reader at no charge. Write down the code, like P0302. It's a clue, not proof of which part is bad.","You have a code","They try to sell a part from the code alone"],["Full diagnosis",M,'hood',"Give them the code.","",""]]},
+brakes:{n:"Brake trouble",z:'wheels dash',re:/brak|stop(ping)?\b|squeak/i,sev:1,q:[["What happens when you brake?",[["High squeak",1,'sq'],["Metal grinding",2,'gr'],["Pedal is soft or sinks down",2,'soft'],["The wheel or pedal shakes",1,'sh']]]],
+c:[["Brake pads getting thin. Many have a metal tab that squeals on purpose",'sq'],["Pads are gone and metal is rubbing metal",'gr'],["Brake fluid leak or air in the lines",'soft'],["Uneven brake rotors, the metal discs the pads squeeze",'sh'],["Just damp or dusty brakes, if it goes away after a few stops",'sq']],
+s:[["Press the pedal while parked","1 minute",'dash',"Engine on, in Park. Push and hold for 10 seconds.","Firm and stays put","Soft or slowly sinks: don't drive, get it towed"],["Look for wet spots by the wheels","2 minutes",'wheels',"Check the ground and the inside of each tire.","Dry","Clear or yellowish slick fluid: don't drive"],["Look through the wheel at the pad","5 minutes",'wheels',"Use your phone light. The pad is the block pressed against the shiny disc. Let it cool first.","Thicker than two stacked quarters","Thinner than that, or deep grooves in the disc"],["Check the brake fluid","5 minutes",'hood',"Small see-through tank near the driver's side. Don't open it.","Between MIN and MAX","Below MIN: a leak or worn pads"],["Pads, rotors and fluid inspection",M,'wheels',"Ask them to show you the pads and give the thickness in mm.","",""]]},
+hot:{n:"Overheating",z:'hood dash',re:/hot\b|heat|steam|temp|boil/i,sev:2,q:[["What do you see right now?",[["Steam from the hood",2,'st'],["Gauge is in the red, no steam",2,'g'],["It was hot, now it's cooled off",2,'c']]]],
+c:[["Low coolant, the liquid that keeps the engine cool"],["Leaking hose or radiator",'st'],["Broken cooling fan, especially if it only happens in traffic",'g'],["Failed water pump or thermostat"]],
+s:[["Pull over and turn it off","Right now",'dash',"If you can't stop yet, turn the A/C off and the heater on full. It pulls heat off the engine.","Engine off","Kept driving: this can ruin an engine"],["Wait at least 30 minutes","30 minutes",'hood',"Don't open the hood while steam is coming out. Never open the radiator cap hot. It can spray and burn you badly.","Hood is cool to touch","Still steaming: stay back"],["Look at the coolant tank","2 minutes",'hood',"Once cold, find the see-through plastic tank with MIN and MAX lines.","Between the lines","Empty or low"],["Look under the car","2 minutes",'under',"Look for a green, orange or pink puddle.","Dry","A puddle: it's leaking, get a tow"],["Pressure test, fan and thermostat check",M,'hood',"Have it towed there.","",""]]},
+shake:{n:"Shaking",z:'wheels hood',re:/shak|vibrat|wobbl|jerk|shudder/i,sev:1,q:[["When does it shake?",[["At highway speed",1,'hw'],["When I brake",1,'br'],["Sitting still",1,'id'],["It started after a pothole",1,'ph'],["Any time, and the engine light is flashing",2,'fl']]]],
+c:[["A tire is out of balance or damaged",'hw'],["Uneven brake rotors",'br'],["The engine is misfiring",'id'],["The engine is misfiring badly",'fl'],["Bent wheel or knocked out of alignment",'ph']],
+s:[["Look at every tire","3 minutes",'wheels',"Look for a bulge in the side, a nail, or one that's lower.","Smooth and even","A bulge: don't drive on it, it can burst"],["Check the lug nuts","3 minutes",'wheels',"The big nuts holding the wheel on. Try each with the wrench from the trunk, especially after recent tire work.","All tight","Any loose: tighten before moving"],["Check tire pressure","5 minutes",'wheels',"Match the sticker inside the driver's door.","Matches","Off by more than a few PSI"],["Get tires balanced","Tire shop",'wheels',"A quick job. Start here before paying for bigger fixes.","Shake is gone","Still shakes"],["Misfire, rotor or suspension check",M,'hood',"Tell them exactly when it shakes.","",""]]},
+leak:{n:"Leak or puddle",z:'under hood',re:/leak|puddle|drip/i,sev:1,q:[["Put cardboard or a paper towel under it. What does it look like?",[["Clear water",0,'w'],["Green, orange or pink",2,'cool'],["Brown or black, slick",1,'oil'],["Red, slick",1,'tr'],["Clear or yellow, slick, near a wheel",2,'bf'],["Smells like gas",2,'gas']]]],
+c:[["Normal water from the A/C",'w'],["Coolant, so the engine can overheat",'cool'],["Engine oil",'oil'],["Transmission or power steering fluid",'tr'],["Brake fluid",'bf'],["Gasoline, a fire risk",'gas']],
+s:[["Move away and don't start it","Right now",'under',"For gas: no smoking, no starting the car, get it out of a closed garage only by pushing or towing. Call for help.","Everyone is clear","Strong smell or a stream: call 911",'gas'],["See where it drips","2 minutes",'under',"Note front, middle, back or by a wheel. Take a photo.","Only water under the passenger side","Slick or colored"],["Check the oil","5 minutes",'hood',"Engine off for 10 minutes. Pull the dipstick, wipe, dip again.","Between the marks","Below the low mark: add oil before driving",'oil'],["Check the coolant tank","2 minutes",'hood',"Only when the engine is cold. Look, don't open.","Between MIN and MAX","Low",'cool'],["Find and fix the leak",M,'under',"Bring the photo and cardboard.","",""]]},
+smell:{n:"Weird smell",z:'dash tail hood',re:/smell|stink|odou?r|fumes/i,sev:1,q:[["What does it smell like?",[["Gas",2,'gas'],["Burning or hot plastic",2,'burn'],["Sweet, like syrup",2,'sw'],["Rotten eggs",1,'egg'],["Exhaust inside the car",2,'ex'],["Musty, like old socks",0,'mu']]]],
+c:[["A fuel leak",'gas'],["Overheated wiring, belt, brakes, or oil on a hot part",'burn'],["Coolant leak",'sw'],["A failing catalytic converter, the part that cleans exhaust",'egg'],["Exhaust leak. The gas you can't smell in it can kill you",'ex'],["Dirty cabin air filter or damp A/C",'mu']],
+s:[["Stop, engine off, get out","Right now",'dash',"For gas, burning or exhaust smells. Open the windows and get into fresh air. Feel sick or dizzy? Call 911.","Everyone is out","Smoke or flames: get far away, call 911",'gas burn ex'],["Check the parking brake","10 seconds",'dash',"Driving with it on makes a burning smell.","It was off","It was on: let the brakes cool, then have them checked",'burn'],["Look underneath","2 minutes",'under',"Look for a puddle or drip.","Dry","Any puddle: go back and pick Leak"],["Change the cabin air filter","10 minutes",'dash',"Usually behind the glove box. Your owner's manual shows where.","Smell is gone","Still musty",'mu'],["Find the source",M,'hood',"Tell them the smell and when it happens.","",""]]},
+noise:{n:"Strange noise",z:'wheels under hood tail',re:/nois|squeal|clunk|hum|rattl|knock|loud|whin|grind/i,sev:1,q:[["Which is closest?",[["Squeal when I start it",1,'be'],["Clunk over bumps",1,'su'],["Hum that gets louder with speed",1,'hu'],["Clicking when I turn",1,'cv'],["Suddenly loud like a race car",1,'ex'],["Deep knocking from the engine",2,'kn']]]],
+c:[["Worn or loose belt",'be'],["Worn suspension part, the bits that soak up bumps",'su'],["Uneven tires or a worn wheel bearing",'hu'],["Worn CV joint, which lets the front wheels turn and drive",'cv'],["Hole in the exhaust",'ex'],["Low oil or damage inside the engine",'kn']],
+s:[["Empty the loose stuff","2 minutes",'tail',"Check the trunk, door pockets and under the seats.","Noise is gone","Still there"],["Check the oil","5 minutes",'hood',"Engine off for 10 minutes. Pull the dipstick, wipe, dip again.","Between the marks","Low: don't run it until it's topped up",'kn'],["Look under for hanging parts","2 minutes",'under',"Look from the side with your phone light. Never crawl under a car on a jack.","Nothing hanging","Pipe or plastic dragging"],["Look at the tire tread","3 minutes",'wheels',"Run your eyes across each tire.","Worn evenly","Patchy or worn on one edge",'hu'],["Record the noise","2 minutes",'dash',"Have a passenger record it on a phone. Mechanics love this.","You got it","It won't do it on command: note when it happens"],["Test drive and lift inspection",M,'under',"Ask to ride along so you both hear it.","",""]]}}
+
+// ---- state
+let S={},sample=null,busy=0,ctl=null
+const RED=[[/fire|flame|smok(e|ing)/i,"Smoke or fire: stop, turn it off, and get everyone well away. Call 911 if you see flames."],[/smell\w*( \w+){0,3} (gas|fuel)\b|gas(oline)? (smell|leak)|(leak\w*|drip\w*) (gas|fuel)/i,"Gas smell: don't start it. Keep flames away and move back from the car."],[/no brakes|brakes? (fail|gone|went out|don'?t work|not working)|pedal.*(soft|floor|sink|spong)|(soft|spong\w+) .*pedal|grind.*brak|brak.*grind/i,"Brakes might not stop you. Don't drive it."],[/overheat|steam|temp\w* (gauge|light)|running hot/i,"Too hot: pull over and turn it off. Don't open the radiator cap."],[/(flash|blink).*(engine|light)|(engine|light).*(flash|blink)/i,"A flashing engine light means stop driving."],[/oil (light|can|pressure)/i,"Oil light: turn the engine off now."],[/exhaust.*(inside|cabin)|fumes inside/i,"Exhaust fumes inside: get out into fresh air."]]
+const flag=t=>RED.find(r=>r[0].test(t))?.[1]||''
+
+const reset=()=>{ctl?.abort();S={};busy=0;$('q').value='';draw();scrollTo({top:0})}
+const local=k=>{S={...S,mode:'local',k,ans:[]};S.ask={text:D[k].q[0][0],opts:D[k].q[0][1].map(o=>o[0])};draw(1)}
+const begin=text=>{S={said:text,flag:flag(text)};if(sample)return agent([{role:'user',content:RULES+'\n\nThe driver says: '+text}]);guess(text)}
+const guess=t=>{const b=Object.entries(D).map(([k,d])=>[k,(t.match(new RegExp(d.re.source,'gi'))||[]).length+(k==='light'?-.5:0)]).sort((a,b)=>b[1]-a[1])[0];b[1]>0?local(b[0]):pick("Which is closest to what's happening?",Object.keys(D))}
+const pick=(text,ks)=>{S={...S,mode:'pick',ks,ask:{text,opts:ks.map(k=>D[k].n)}};draw(1)}
+const finish=o=>{const d=D[S.k],key=o?.[2],has=x=>!x||!key||x.split(' ').includes(key);
+ const c=d.c.filter(x=>x[1]===key&&key).concat(d.c.filter(x=>!x[1]||!key)),sev=S.flag?2:o?o[1]:['brakes','smell','light','leak'].includes(S.k)?2:Math.max(d.sev,1)
+ S.plan={sev,why:o?`You said: ${o[0]}.`:"You weren't sure, so play it safe until the easy checks rule out the dangerous ones.",causes:[...new Set(c.map(x=>x[0]))].slice(0,4),steps:d.s.filter(x=>has(x[6])).map(x=>({title:x[0],time:x[1],zone:x[2],look:x[3],good:x[4],bad:x[5]})),tell:`${S.said?`In my words: "${S.said}"\n`:''}Problem: ${d.n}${o?'. '+o[0]:''}.`}
+ S.ask=null;S.res=[];draw(1)}
+
+// ---- the Claude agent: same screens, its own questions
+const RULES=`You help a driver who knows nothing about cars. Reply with ONE JSON object and nothing else.
+Ask one easy question at a time (max 3 total), only things a beginner can see, hear, smell or feel: {"type":"question","text":"...","options":["2 to 5 short answers"]}
+Skip questions already answered. When ready: {"type":"plan","sev":0|1|2,"why":"one sentence","causes":["likeliest first, max 4, each explained in plain words"],"steps":[{"title":"","time":"1 minute","zone":"hood|dash|wheels|under|tail","look":"exactly where and how","good":"what fine looks like","bad":"what trouble looks like and what to do"}],"tell":"2 sentences the driver can read to a mechanic"}
+sev 0 = fine to drive, 1 = drive gently to get it checked, 2 = do not drive. If unsure pick the higher one. Danger always 2: soft brake pedal, grinding brakes, overheating, fuel smell, burning smell, flashing engine light, oil light, fumes inside.
+4 to 6 steps, strictly easiest and free first, harder later, last step has time "Mechanic". If sev is 2 the first step is making it safe. Never tell them to crawl under a jacked car, open a hot radiator, or take apart brakes, fuel, airbag or hybrid battery parts. No invented prices or percentages. Explain any car word. Short plain sentences, no em dashes. If it isn't about a vehicle, ask what the car is doing.`
+const agent=async h=>{const mine=ctl=new AbortController();S={...S,mode:'ai',h,ask:null,plan:null};busy=1;draw(1)
+ const to=setTimeout(()=>mine.abort('slow'),60000)
+ try{const turns=h.filter(m=>m.role==='user').length
+  const m=turns>3?[...h.slice(0,-1),{role:'user',content:h.at(-1).content+'\n\nGive the plan now.'}]:h
+  const {text}=await sample(m,{cache:false,signal:mine.signal}),j=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1))
+  if(mine!==ctl)return
+  busy=0;S.h=[...h,{role:'assistant',content:JSON.stringify(j)}]
+  if(j.type==='plan'&&Array.isArray(j.steps)&&j.steps.length){S.plan={...j,causes:Array.isArray(j.causes)?j.causes:[],sev:S.flag?2:[0,1,2].includes(+j.sev)?+j.sev:1};S.res=[]}
+  else if(j.text&&Array.isArray(j.options))S.ask={text:j.text,opts:j.options.slice(0,6)}
+  else throw Error('shape')
+  draw(1)
+ }catch(e){if(mine!==ctl||(mine.signal.aborted&&mine.signal.reason!=='slow'))return;busy=0;if(e?.code==='not_granted')sample=null;S.note="The AI agent didn't answer, so these are the built-in questions.";guess(S.said||'')}finally{clearTimeout(to)}}
+
+const answer=i=>{const a=i<0?"I'm not sure":S.ask.opts[i]
+ if(S.mode==='pick')return i<0?local('noise'):local(S.ks[i])
+ if(S.mode==='ai')return agent([...S.h,{role:'user',content:a}])
+ finish(i<0?null:D[S.k].q[0][1][i])}
+
+// ---- screens
+const V=[['fine','OK to drive for now','Still do the checks below.'],['slow','Drive gently, and get it checked soon','Short, slow trips only. Stop if it gets worse.'],['stop',"Don't drive it",'Make it safe first. If the checks don\'t clear it up, get it towed.']]
+const note=()=>{const p=S.plan;return `${p.tell||''}\n\nWhat I checked:\n${p.steps.map((s,i)=>S.res[i]?`- ${s.title}: ${S.res[i]==='ok'?'looked fine':'found a problem'}`:'').filter(Boolean).join('\n')||'- Nothing yet'}\n\nPlease show me the problem before replacing anything, and give me a written price first.`}
+const draw=go=>{const o=$('out'),p=S.plan,on=!!(S.ask||p||busy);$('again').hidden=!on;$('hero').hidden=on;point('')
+ const top=(S.flag&&!p?`<div class="band stop"><div class="in"><h2>Stop first</h2><p>${E(S.flag)}</p></div></div>`:'')
+ if(busy)o.innerHTML=top+`<div class="band"><div class="in"><p class="said">"${E(S.said)}"</p><h2>Thinking it through…</h2></div></div>`
+ else if(S.ask)o.innerHTML=top+`<div class="band"><div class="in">${S.said?`<p class="said">"${E(S.said)}"</p>`:''}${S.note?`<p>${E(S.note)}</p>`:''}<h2>${E(S.ask.text)}</h2><div class="opts">${S.ask.opts.map((x,i)=>`<button data-a="${i}">${E(x)}</button>`).join('')}<button data-a="-1">I'm not sure</button></div></div></div>`
+ else if(p){const v=V[p.sev],now=p.steps.findIndex((_,i)=>!S.res[i]),bad=S.res.findIndex(x=>x==='bad');point((p.steps[now]||{}).zone)
+  o.innerHTML=`<div class="band ${v[0]}"><div class="in"><h2>${v[1]}</h2><p>${E(S.flag||p.why)} ${v[2]}</p></div></div>
+<div class="band"><div class="in"><h2>Look at these in order</h2><p>Easy and free first. Tap what you see. The car above points to where to look.</p><ol>${p.steps.map((s,i)=>{const r=S.res[i],m=/mechanic/i.test(s.time);return `<li class="s ${i===now?'now':r?'done':''}"><div><span class="t">${i+1}. ${E(s.time)}${Z[s.zone]?' · '+Z[s.zone][0]:''}</span><h3>${E(s.title)}</h3><p>${E(s.look)}</p></div>${s.good||s.bad?`<div class="gb"><div class="g"><b>Good</b>${E(s.good)}</div><div class="r"><b>Not good</b>${E(s.bad)}</div></div>`:''}${r?`<div class="row"><b>${r==='ok'?'You said: looks good':'You found something'}</b><button data-u="${i}">Undo</button></div>`:i===now&&!m?`<div class="row"><button data-r="ok" data-i="${i}">Looks good</button><button class="go" data-r="bad" data-i="${i}">Found something</button></div>`:''}</li>`}).join('')}</ol></div></div>
+<div class="band" style="background:var(--soft)"><div class="in two"><div><h2>What it probably is</h2><p>Likeliest first. A guess until someone checks.</p><ul>${p.causes.map(c=>`<li>${E(c)}</li>`).join('')}</ul></div>
+<div><h2>What to tell the mechanic</h2><div class="note" id="note">${E(note())}</div><button class="go" id="copy">Copy this</button>${bad>=0?`<p style="margin-top:10px"><b>You found a clue: ${E(p.steps[bad].title)}.</b> Lead with that.</p>`:''}</div></div></div>
+${sample?`<div class="band"><div class="in"><h2>Stuck on a step? Ask.</h2><form id="fu"><input id="fq" aria-label="Your question" placeholder="Where is the dipstick?"><button class="go">Ask</button></form><p id="ans" style="margin-top:14px"></p></div></div>`:''}`}
+ else o.innerHTML=''
+ if(go)$('carwrap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<700?'center':'start'})}
+
+$('chips').innerHTML=Object.entries(D).map(([k,d])=>`<button data-k="${k}">${d.n}</button>`).join('')
+$('f').onsubmit=e=>{e.preventDefault();const t=$('q').value.trim();t?begin(t.slice(0,800)):$('q').focus()}
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit()}}
+$('again').onclick=reset
+const zone=z=>{if(busy||S.plan)return;S={};pick(`What's wrong ${z==='dash'?'inside':z==='under'?'underneath':z==='tail'?'at the back':z==='hood'?'under the hood':'at the wheels'}?`,Object.keys(D).filter(k=>D[k].z.includes(z)));point(z)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button,.z');if(!b)return;const d=b.dataset
+ if(d.z)zone(d.z);else if(d.k){S={};local(d.k)}else if(d.a)answer(+d.a)
+ else if(d.r){S.res[+d.i]=d.r;draw()}else if(d.u){S.res[+d.u]=null;draw()}
+ else if(b.id==='copy'){try{await navigator.clipboard.writeText(note());b.textContent='Copied'}catch{b.textContent='Press and hold the text to copy'}}})
+document.addEventListener('keydown',e=>{const z=e.target.closest?.('.z');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zone(z.dataset.z)}})
+document.addEventListener('submit',async e=>{if(e.target.id!=='fu')return;e.preventDefault();const q=$('fq').value.trim(),a=$('ans');if(!q)return;a.textContent='Thinking…'
+ try{await sample(`You help a complete beginner with their car. Answer in under 90 words, plain text, define car words, no em dashes. Never suggest anything unsafe. Their plan: ${JSON.stringify(S.plan)}\nQuestion: ${q}`,{cache:false,onText:({text})=>{if(a.isConnected)a.textContent=text}})}catch{a.textContent="Couldn't get an answer. Try again in a moment."}})
+const boot=d=>{if(d?.S){S=d.S;if(S.mode==='ai'&&!S.ask&&!S.plan)S={}}if(d?.q)$('q').value=d.q;draw()}
+self.claude?.hot?.snapshot?.(()=>({S,q:$('q').value}))
+self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data)
+self.claude?.use?.('sample').then(s=>{sample=s}).catch(()=>{})
+}
+</script></body></html>
