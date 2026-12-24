@@ -9,5 +9,13 @@
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser/e2e.cjs chromium 390 844 && node tests/browser/regress.cjs chromium 1440 900",
     "handoff": "node tools/make-handoff.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "latest",
+    "@mediapipe/tasks-audio": "latest",
+    "axe-core": "latest",
+    "esbuild": "^0.28.2",
+    "playwright": "latest",
+    "three": "latest"
   }
 }

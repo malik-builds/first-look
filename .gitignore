@@ -3,3 +3,4 @@ node_modules/
 handoff/
 dist/
 *.log
+tools/src-assets/
