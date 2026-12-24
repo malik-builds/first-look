@@ -22,7 +22,7 @@ button:active,.btn:active{transform:scale(.97)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:22px;text-decoration:none;white-space:nowrap}.brand svg{width:36px}
 #nav{display:flex;gap:2px;margin-left:auto}#nav a{padding:11px 14px 9px;border-radius:10px;text-decoration:none;font-weight:700;color:#e9e6dd}#nav a:hover{background:rgba(255,255,255,.13)}#nav a[aria-current]{background:rgba(255,255,255,.17);color:#fff}
 .sos{background:var(--red);color:#fff;font-weight:800;text-decoration:none;padding:11px 16px 9px;border-radius:10px;white-space:nowrap}.sos:hover{background:#ea3a2f}
-#tools{position:fixed;right:max(18px,2vw);bottom:18px;display:flex;flex-wrap:wrap;gap:7px;z-index:5}#tools button{min-height:44px;min-width:44px;justify-content:center;background:rgba(11,14,20,.66);backdrop-filter:blur(10px)}#tools button:hover{background:rgba(60,66,80,.8)}#tools [aria-pressed=true]{background:var(--y);color:var(--ink);border-color:var(--y)}
+#tools{position:fixed;right:max(18px,2vw);bottom:18px;display:flex;flex-wrap:wrap;gap:7px;z-index:5}#tools button{min-height:44px;min-width:44px;justify-content:center;background:rgba(11,14,20,.66);backdrop-filter:blur(10px)}#tools button:hover{background:rgba(60,66,80,.8)}#tools button[aria-pressed=true]{background:var(--y);color:var(--ink);border-color:var(--y)}
 #hint{position:fixed;right:max(20px,2vw);bottom:74px;font-weight:600;font-size:15px;color:#d8d9de;transition:opacity .5s;z-index:4;pointer-events:none;text-shadow:0 1px 8px #000}
 .flat #tools,.flat #hint{display:none}
 
@@ -36,7 +36,7 @@ button:active,.btn:active{transform:scale(.97)}
 [data-view=home]:not(.busy) #panel{top:auto;bottom:clamp(20px,4.5vh,48px);left:max(20px,3vw);width:min(610px,46vw);background:none;border:0;box-shadow:none;backdrop-filter:none;overflow:visible;padding:0;gap:18px;pointer-events:none}[data-view=home]:not(.busy) #panel>*{pointer-events:auto}[data-view=home]:not(.busy) #panel>.hero{pointer-events:none}
 [data-view=home]:not(.busy) #panel>*{animation:in .9s var(--ease) both}[data-view=home]:not(.busy) #panel>:nth-child(2){animation-delay:.12s}[data-view=home]:not(.busy) #panel>:nth-child(3){animation-delay:.22s}[data-view=home]:not(.busy) #panel>:nth-child(n+4){animation-delay:.32s}
 .redraw #panel,.redraw #panel>*{animation:none!important}
-body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(90% 85% at 0 100%,rgba(5,7,12,.84),rgba(5,7,12,.38) 46%,transparent 68%)}[data-view=home]:not(.busy)::before{opacity:1}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(90% 85% at 0 100%,rgba(5,7,12,.92),rgba(5,7,12,.66) 42%,transparent 66%)}[data-view=home]:not(.busy)::before{opacity:1}
 .hero{display:grid;gap:8px;text-shadow:0 2px 26px rgba(0,0,0,.6)}.hero h1{font-size:clamp(52px,6.4vw,104px);line-height:.9;letter-spacing:-.035em}.kick{font-size:clamp(18px,1.5vw,22px);font-weight:700;color:var(--y)}
 .ask{border-radius:20px;background:var(--tile);color:var(--ink);padding:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;box-shadow:0 18px 60px rgba(0,0,0,.5)}
 .ask:focus-within{outline:3px solid var(--y);outline-offset:3px}.ask textarea,.ask input{border:0;outline:0;resize:none;background:none;padding:15px 14px 11px;font-size:19px;line-height:1.3;width:100%;color:var(--ink);field-sizing:content;max-height:150px}.ask ::placeholder{color:#6d6f75}
@@ -109,7 +109,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   .pin b{font-size:15px}
 }
 @media(max-width:900px) and (min-width:620px){:root{--pad:max(28px,8vw)}[data-view=home]:not(.busy) #panel{padding:0 max(28px,8vw) 24px!important}}
-@media(max-width:360px){#nav a{font-size:13.500px;padding-inline:0}.stopbar,.verdict{grid-template-columns:1fr}.sign{width:80px}}
+@media(max-width:360px){#nav a{font-size:13.500px;padding-inline:0;min-height:46px}.stopbar,.verdict{grid-template-columns:1fr}.sign{width:80px}}
 @media(max-width:480px){.lamps{grid-template-columns:repeat(3,minmax(0,1fr))}.pick button{padding:10px}.sign{width:84px}}
 @media(max-height:560px) and (max-width:900px){#stage{height:60svh}#panel{margin-top:52svh}}
 @media(min-width:901px) and (max-height:700px){.hero h1{font-size:clamp(44px,5vw,72px)}.fine{display:none}}

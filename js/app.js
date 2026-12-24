@@ -49,7 +49,7 @@ const aim = () => {
   $('hint').style.opacity = S.view === 'home' && !S.mode ? 1 : 0
   if (S.view === 'parts') { car.setMood(0); return S.part ? car.focus(S.part, PARTS[S.part][0]) : car.reset() }
   const p = S.view === 'home' && !S.busy ? current() : null, c = p && V.checkOf(S, p.steps[S.at])
-  c?.part ? car.focus(c.part, PARTS[c.part]?.[0] || 'Hood') : car.reset()
+  c?.part && !['stop', 'out', 'tow'].includes(p.steps[S.at]) ? car.focus(c.part, PARTS[c.part]?.[0] || 'Hood') : car.reset()
   car.setMood(S.view === 'emergency' ? 2 : p ? p.sev : S.view === 'home' && S.danger ? 2 : 0)
 }
 // Tell the scene which part of the window is free, so the car sits beside the words and never behind them.

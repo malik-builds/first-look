@@ -1,6 +1,6 @@
 // Builds handoff/FIRST_LOOK_HANDOFF.md (the guide plus every code file in one page). Run: npm run handoff
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
-const FILES = ['package.json', 'index.html', 'css/app.css', ...['app', 'views', 'know', 'words', 'engine', 'agent', 'store', 'car3d', 'art', 'sounds', 'sources'].map(n => `js/${n}.js`), 'tests/engine.test.mjs', 'tests/agent.test.mjs', 'tests/store.test.mjs']
+const FILES = ['package.json', 'index.html', 'css/app.css', ...['app', 'views', 'know', 'words', 'engine', 'agent', 'store', 'car3d', 'art', 'sounds', 'sources', 'understand', 'ears', 'listen', 'records', 'share', 'device'].map(n => `js/${n}.js`), 'tests/engine.test.mjs', 'tests/agent.test.mjs', 'tests/store.test.mjs', 'tests/understand.test.mjs', 'tests/words.test.mjs']
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
 const lang = f => ({ js: 'js', mjs: 'js', css: 'css', html: 'html', json: 'json' })[f.split('.').pop()]
 const code = FILES.map(f => `### ${f}\n\n\`\`\`\`${lang(f)}\n${read(f).trimEnd()}\n\`\`\`\``).join('\n\n')

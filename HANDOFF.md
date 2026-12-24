@@ -19,12 +19,16 @@ Someone who knows nothing about cars types what is happening in their own words 
 **What it has**
 - 14 kinds of problem, 35 checks, most with a good vs bad picture
 - A drive / drive gently / don't drive answer on every plan
-- A 3D car drawn in code: spin, zoom, x-ray, open the hood, tap any of 34 parts for a plain-English card
+- A realistic 3D 1980s sedan at dusk: spin, zoom, x-ray, open the hood, tap any of 34 parts for a plain-English card
 - A dashboard with 12 warning lights, and 12 car noises made in code to match yours against
 - An Emergency screen with 8 roadside cards and a 911 button
 - My car: make, model, gas / hybrid / electric, paint color, past checks you can reopen
 - A note for the mechanic that lists what was already checked
-- An AI agent on the same screens: asks its own questions, reads a photo, answers follow-ups, updates the plan, looks up recalls with links
+- A small AI model of its own that reads messy sentences on the device, with no server and no key
+- Listen: records 6 seconds and shows the closest noises. Nothing is uploaded
+- Real recalls and complaints for the exact car from the US government, and a VIN reader
+- Works with no signal after the first visit, and a link that sends the whole plan to someone
+- Only on claude.ai: a Claude agent on the same screens: asks its own questions, reads a photo, answers follow-ups, updates the plan, looks up recalls with links
 - Talk instead of typing, and read-aloud for when your hands are busy
 - A Sources page. 29 facts, each with links to where they were checked
 
@@ -48,15 +52,11 @@ Browser tests need Playwright (`npm i -D playwright && npx playwright install ch
 npm run test:browser
 ```
 
-## The part that surprises people: the AI only works on claude.ai
+## What needs claude.ai and what doesn't
 
-The live version is a claude.ai artifact. There, the page gets its AI, photo, voice, read-aloud, saving and downloads from `window.claude.use(name)`. **Hosted anywhere else, `window.claude` does not exist.** Those buttons hide themselves and the built-in questions do the whole job. That is on purpose, and it is a good demo of "works with no AI", but a hackathon usually needs a public link with the AI on.
+On a normal web link everything works on the device: the sentence reader, Listen, talking, read-aloud, government records, saving and sharing. No server and no keys. `js/device.js` picks the browser's own version of each feature.
 
-To run the AI on your own site, change `use` near the top of `js/app.js`:
-
-```js
-use = name => self.claude?.use ? self.claude.use(name).catch(() => null) : Promise.resolve(null)
-```
+Opened as a claude.ai artifact, `window.claude.use(name)` also gives it the Claude agent, photo reading and web search. Those buttons hide themselves anywhere else. To run the agent on your own site, add a `sample` entry to `MAKE` in `js/device.js`.
 
 Return an object with the same shape for each name, or `null` to hide that feature:
 
@@ -82,13 +82,19 @@ Add rate limits to that server function, or strangers can spend your credits.
 | `js/words.js` | fixes typos and spots words that mean "stop first" |
 | `js/engine.js` | picks the next question, ranks causes, orders the checks, sets the drive answer |
 | `js/agent.js` | what Claude is told, and how its answer is checked before anyone sees it |
-| `js/car3d.js` | the 3D car, built in code with three.js 0.160. No model files |
+| `js/understand.js` | the sentence reader. `assets/words.bin` is the model, trained by `tools/train_words.py` |
+| `js/ears.js`, `js/listen.js` | measures a noise and finds the closest ones, with YAMNet's help |
+| `js/records.js` | recalls, complaints and VIN details from NHTSA |
+| `js/share.js` | packs a plan into a link |
+| `js/device.js` | the browser's own talking, reading aloud and saving |
+| `js/car3d.js` | the 3D scene. The car is `assets/car.glb`, built by `tools/build_car.py` in Blender |
+| `sw.js` | offline mode. Run `npm run build` after any change, or people keep the old version |
 | `js/art.js` | the good vs bad pictures and dashboard symbols, as SVG |
 | `js/sounds.js` | car noises made with Web Audio. No sound files |
 | `js/store.js` | saving, in the browser and in the private database when there is one |
 | `js/sources.js` | the facts and their links |
 
-**One problem, start to finish:** the sentence goes to `dangerIn()` first, on the page, before any AI. Then Claude gets it, or `match()` picks a problem and `nextQuestion()` asks. `plan()` returns the drive level, causes and ordered checks. Each "Looks good" or "Found something" runs `plan()` again, so causes move up or down and the answer can turn red.
+**One problem, start to finish:** the sentence goes to the fixed danger rules first, on the page, before any AI. The trained model may add a warning but never remove one (`dangerFor()`). Then Claude gets it, or `understand()` picks a problem and `nextQuestion()` asks. `plan()` returns the drive level, causes and ordered checks. Each "Looks good" or "Found something" runs `plan()` again, so causes move up or down and the answer can turn red.
 
 **The agent does not write the checks.** It picks ids from the same checked list, plus at most 2 extra steps of its own. `readReply()` throws away ids that don't exist, sorts easiest first, and can only raise the danger level. If Claude is slow, busy or answers badly, the built-in questions take over.
 
@@ -107,22 +113,23 @@ To add a check: add it to `CHECKS`, name it in a problem's `s` list, and add a s
 
 ## Look and voice
 
-- Road-sign yellow `#ffd21f`, ink `#17181a`, white panel, red only for danger, green only for safe. Overpass, the road-sign font.
+- A real parking lot at dusk, wet ground, hazards blinking. Dark glass panels, road-sign yellow `#ffd21f`, red only for danger, green only for safe. Overpass, the road-sign font.
+- The answer is a road sign: green, yellow diamond or STOP.
 - One thing at a time. Big buttons, short sentences a 12 year old gets, car words explained.
 - No cartoon look, no clutter, no stock photos, no em dashes, nothing that sounds like an AI wrote it.
 - Motion should show you where to look. It turns off for people who ask for less motion.
 
 ## What was tested
 
-Last run December 24, 2026.
+Last run December 24, 2026. The scores are in `tests/SCORE.md`.
 
-- **36 logic tests pass** (`npm test`). They walk every answer path for gas and electric cars, 29 dangerous sentences that must say stop, and 18 harmless ones that must not.
-- **Browser tests pass** at 320, 390, 768, 1024, 1211 and 1440 px wide in Chrome's engine, and 390 px in Safari's. They go from a messy sentence to a finished plan, through all 14 problems, 12 lights, 12 sounds, the emergency cards, keyboard only, saving and reopening, and check that nothing runs off the screen.
-- **Smooth:** 60 frames a second on a Mac with 8 GB, and the same with the processor slowed 4 times.
-- **An independent review** found 20 problems, 5 of them serious safety ones. All 20 were handled, and most have a test.
+- **Logic tests** (`npm test`) walk every answer path for gas and electric cars, plus dangerous and harmless sentences.
+- **Browser tests** (`npm run test:browser`, with the site running) go through all 14 problems, 12 lights, 12 sounds, the emergency cards, keyboard only, saving, live government records, the VIN reader, share links, listening through a pretend microphone, no signal, and accessibility rules. Sizes 320 to 1440 px in Chrome's engine and 390 px in Safari's.
+- **Smooth:** 60 frames a second on a Mac with 8 GB.
 
 **Not tested for real**
-- Live Claude answers, photo reading, talking, read-aloud and the recall lookup. They were tested with stand-ins, because they need a signed-in claude.ai page.
+- Live Claude answers and photo reading. They were tested with stand-ins, because they need a signed-in claude.ai page.
+- Talking to it with a real voice, and Listen next to a real broken car.
 - A real phone. Phone sizes were tested in browsers on a Mac.
 - Nobody who fixes cars for a living has read the advice.
 
@@ -142,23 +149,18 @@ Last run December 24, 2026.
 
 ## Limits to be honest about
 
-- It can't see or hear the car. It is a guess in a sensible order, not a diagnosis.
+- It can't see the car, and Listen only shows closest matches. It is a guess in a sensible order, not a diagnosis.
 - The noises are made in code and only roughly like real ones.
 - US focused: 911, NHTSA recalls, miles. Some sources are UK or second-hand. NHTSA's own pages blocked the fact check, so those facts lean on other sites.
 - English only.
 
 ## Best upgrades, ranked
 
-1. **A public link with the AI on.** One small server function and the `use` swap above. Without it judges only see the built-in half. *Small to medium.*
-2. **A real mechanic checks it.** One hour with one person, then put their name (with permission) and what they changed on the Sources page. No other team will have it. *Small.*
-3. **Prove it works.** Write 50 real messy sentences with the right answer, half dangerous. Score the built-in engine and the agent, and show the table. Judges trust numbers. *Small.*
-4. **Real recalls from a real feed.** NHTSA has public web services for recalls by make, model and year, and for reading a VIN. Check the current docs, and whether a browser may call them directly or your server has to. *Small.*
-5. **Works with no signal.** A service worker, plus the 3D library and font saved in the project. People break down where there is no signal, and turning off Wi-Fi in a demo lands well. *Small to medium.*
-6. **Listen to the car.** Record 5 seconds and compare it with the 12 noises. Hard to do honestly: show the closest matches and never a sure answer. *Large, best "wow".*
-7. **Point the camera at the engine** and have it name the part and light up the same one on the 3D car. Photos already work on claude.ai, so this is a natural next step. *Medium to large.*
-8. **Plug into the car.** Cheap Bluetooth code readers can send the real code to Chrome on Android. Needs the hardware for the demo. *Large.*
-9. **Spanish.** All the words live in `know.js` and `views.js`. Have a fluent person check the safety lines. *Medium.*
-10. **Send it to a parent or friend.** A link that opens the same plan with the findings filled in. *Small.*
+1. **A real mechanic checks it.** One hour with one person, then put their name (with permission) and what they changed on the Sources page. *Small.*
+2. **Try it with 5 students.** Write down where they got stuck and fix it. *Small.*
+3. **Record real car noises** and score Listen on them. *Medium.*
+4. **Spanish.** All the words live in `know.js` and `views.js`. Have a fluent person check the safety lines. *Medium.*
+5. **Point the camera at the engine** and light up the same part on the 3D car. *Large.*
 
 **Leave out:** accounts, price estimates, booking mechanics, and a chat window as the main screen. They add clutter and weaken the one thing it does well.
 

@@ -13,7 +13,7 @@ const RUN = {
     await p.fill('#vin', '1HGCM82633A004352'); await p.locator('#vinform button').click(); await p.waitForFunction(() => /2003 Honda Accord/i.test(document.querySelector('#vinsay').textContent)); ok('VIN fills the car', await p.inputValue('#c-model') === 'Accord')
     await p.locator('.recs').waitFor(); const n = +(await p.locator('.stat b').first().innerText()); ok('owner reports', n > 50, n); ok('recalls', await p.locator('.rec').count() > 0)
     await p.goto(U + '#home'); await p.fill('#words', 'my brakes squeak when i stop'); await p.press('#words', 'Enter'); for (let i = 0; i < 5 && !await p.locator('.verdict').count(); i++) await p.locator('.opt').first().click()
-    ok('plan shows reports for this problem', /reported trouble in this area/.test(await p.locator('.stat').innerText()))
+    ok('plan shows reports for this problem', /about this area/.test(await p.locator('.stat').innerText()))
     // share the plan, open it as someone else
     await c.grantPermissions(['clipboard-read', 'clipboard-write']); await p.locator('.pick button').nth(1).click(); await p.locator('[data-act=share]').click(); const url = await p.evaluate(() => navigator.clipboard.readText()); ok('link made', /#plan=/.test(url) && url.length < 1800, url.length)
     const c2 = await b.newContext(size); await noCar(c2); const q = await c2.newPage(), e2 = watch(q); await q.goto(url); await q.locator('.verdict').waitFor(); ok('link opens the same plan', await q.locator('.verdict h2').innerText() === await p.locator('.verdict h2').innerText() && await q.locator('.dots .bad').count() === 1)
