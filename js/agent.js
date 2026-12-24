@@ -30,6 +30,11 @@ export const carLine = car => {
 export const firstMessage = (words, car, hasPhoto) => `${RULES}\n${carLine(car)}\n\nThe driver says: ${JSON.stringify(words || (hasPhoto ? 'Look at this photo.' : ''))}`
 export const FORCE = '\n\nGive the plan now.'
 
+// Written rules are not enough, so anything with a price, a percentage or a dangerous job in it is cut, one sentence at a time.
+const MADE_UP = /[$£€] ?\d|\d ?(%|percent|dollars|bucks)/i, WARNS = /\b(don't|do not|never|avoid)\b/i
+const UNSAFE = /\b(open|remove|unscrew|twist|loosen|undo|take)\b(?!.*\b(gas|fuel|oil) cap)( \w+){0,5} cap\b|\b(crawl|get|slide|climb|go|lie|reach)( \w+){0,2} (under|underneath|beneath)( \w+){0,2} (car|it|vehicle)|\bjack(ed|ing)?( it| the car)? up\b|\b(remove|unbolt|disassemble|take apart|take off|open|cut|bleed)( \w+){0,3} (brakes?|calipers?|fuel (line|pump|tank)|air ?bags?|orange|high voltage)/i
+const JUMP = /\bjump(er)?[ -]?(start|cable|lead|it|the)|\bjump(ing|ed)?\b/i
+export const cut = (text, car) => String(text || '').split(/(?<=[.!?])\s+/).filter(x => !MADE_UP.test(x) && (WARNS.test(x) || (!UNSAFE.test(x) && !(['ev', 'hybrid'].includes(car?.power) && JUMP.test(x))))).join(' ')
 const str = (x, n) => typeof x === 'string' ? x.replace(/\s*—\s*/g, ', ').trim().slice(0, n) : ''
 export const readJson = text => {
   const a = String(text).indexOf('{'), b = String(text).lastIndexOf('}')
@@ -46,15 +51,16 @@ export const readReply = (text, { danger, car, floor = 0, tag = 'x' } = {}) => {
     return { type: 'question', text: str(j.text, 240), options }
   }
   if (j.type !== 'plan') throw new Error('unknown answer')
-  const ev = car?.power === 'ev', raw = [0, 1, 2].includes(Number(j.sev)) ? Number(j.sev) : 1, sev = danger ? 2 : Math.max(raw, floor)
+  const ev = car?.power === 'ev', raw = [0, 1, 2].includes(j.sev) ? j.sev : 1, sev = danger ? 2 : Math.max(raw, floor)
   const ids = [...new Set((Array.isArray(j.checks) ? j.checks : []).filter(id => Object.hasOwn(CHECKS, id) && !(ev && CHECKS[id].gas)))].slice(0, 8)
   const safe = sev === 2 && !ids.some(id => CHECKS[id].lvl === 0) ? ['stop', ...ids] : ids
-  const all = guard(sev === 2 && !safe.includes('tow') ? [...safe, 'tow'] : safe, danger?.id), fuel = ['gas', 'fire'].includes(danger?.id)
-  const extra = (Array.isArray(j.extra) && !fuel ? j.extra : []).slice(0, 2).map((x, i) => ({ id: `${tag}${i}`, t: str(x?.title, 80), time: str(x?.time, 30) || 'A few minutes', lvl: 1.5, look: str(x?.look, 400), good: str(x?.good, 160), bad: str(x?.bad, 160), then: str(x?.then, 260) || 'Tell your mechanic.' })).filter(x => x.t && x.look && x.good && x.bad)
-  const causes = (Array.isArray(j.causes) ? j.causes : []).slice(0, 4).map((c, i) => ({ text: str(c?.text ?? c, 200), part: Object.hasOwn(PARTS, c?.part) ? c.part : null, rank: i ? 'maybe' : 'top' })).filter(c => c.text)
+  const calm = sev === 2 ? guard(safe, 'maybe') : safe // nothing that needs the engine running on a car they shouldn't drive
+  const all = guard(sev === 2 && !calm.includes('tow') ? [...calm, 'tow'] : calm, danger?.id), fuel = ['gas', 'fire'].includes(danger?.id)
+  const extra = (Array.isArray(j.extra) && !fuel ? j.extra : []).slice(0, 2).map((x, i) => ({ id: `${tag}${i}`, t: str(x?.title, 80), time: str(x?.time, 30) || 'A few minutes', lvl: 1.5, look: str(x?.look, 400), good: str(x?.good, 160), bad: str(x?.bad, 160), then: str(x?.then, 260) || 'Tell your mechanic.' })).filter(x => x.t && x.look && x.good && x.bad && [x.t, x.look, x.good, x.bad, x.then].every(t => cut(t, car) === t))
+  const causes = (Array.isArray(j.causes) ? j.causes : []).slice(0, 4).map((c, i) => ({ text: cut(str(c?.text ?? c, 200), car), part: Object.hasOwn(PARTS, c?.part) ? c.part : null, rank: i ? 'maybe' : 'top' })).filter(c => c.text)
   if (!all.length && !extra.length) throw new Error('empty plan')
   const lvl = id => extra.some(e => e.id === id) ? 1.5 : CHECKS[id].lvl
-  return { type: 'plan', title: str(j.title, 60) || 'Car trouble', sev, starts: j.starts !== false, why: str(j.why, 300), causes, steps: [...all, ...extra.map(e => e.id)].sort((a, b) => lvl(a) - lvl(b)), extra, shop: str(j.shop, 200) || 'Find the cause' }
+  return { type: 'plan', title: cut(str(j.title, 60), car) || 'Car trouble', sev, starts: j.starts !== false, why: cut(str(j.why, 300), car), causes, steps: [...all, ...extra.map(e => e.id)].sort((a, b) => lvl(a) - lvl(b)), extra, shop: cut(str(j.shop, 200), car) || 'Find the cause' }
 }
 
 export const askPrompt = (question, ctx, car) => `You help a complete beginner with their car. Answer in under 90 words, plain text, no lists unless they help, no em dashes. Explain car words. Never suggest anything unsafe, and never say a car is safe to drive if the plan says it is not. No prices or made-up facts about their model.${carLine(car)}\nWhere they are: ${JSON.stringify(ctx).slice(0, 1500)}\nThe driver asks: ${JSON.stringify(question)}`

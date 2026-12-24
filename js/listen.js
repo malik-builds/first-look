@@ -25,8 +25,9 @@ const painter = canvas => {
     for (let y = 0; y < H; y += 3) { const f = 60 * Math.pow(7000 / 60, 1 - y / H), k = Math.round(f * 1024 / RATE), v = Math.min(1, Math.max(0, (Math.log10(spec[k] + 1e-9) + 3.6) / 5)); g.fillStyle = `rgb(${255 * Math.min(1, v * 1.7)},${210 * v ** 1.5},${40 * v ** 4 + 46 * v * (1 - v)})`; g.fillRect(c.width - w, y, w, 3) }
   }
 }
-export const listenToCar = async ({ seconds = 6, when, scope, onState }) => {
+export const listenToCar = async ({ seconds = 6, when, scope, onState, alive = () => true }) => {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+  if (!alive()) { stream.getTracks().forEach(t => t.stop()); return null } // they left while the permission box was up
   wake()
   const ctx = new (self.AudioContext || self.webkitAudioContext)(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 2048; src.connect(an)
   const chunks = [], step = ctx.sampleRate / RATE, buf = new Float32Array(an.fftSize), draw = painter(scope); let last = ctx.currentTime, raf = 0, over = false, timer = 0

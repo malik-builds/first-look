@@ -7,7 +7,7 @@
   "scripts": {
     "start": "python3 -m http.server 8655 --bind 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser/e2e.cjs chromium 390 844 && node tests/browser/regress.cjs chromium 1440 900 && node tests/browser/powers.cjs records && node tests/browser/powers.cjs listen && node tests/browser/powers.cjs offline && node tests/browser/powers.cjs axe",
+    "test:browser": "node tests/browser/powers.cjs safety && node tests/browser/e2e.cjs chromium 390 844 && node tests/browser/regress.cjs chromium 1440 900 && node tests/browser/powers.cjs records && node tests/browser/powers.cjs listen && node tests/browser/powers.cjs offline && node tests/browser/powers.cjs axe",
     "handoff": "node tools/make-handoff.mjs",
     "score": "node tests/score.mjs",
     "build": "node tools/make-sw.mjs"

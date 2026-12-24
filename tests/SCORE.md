@@ -22,6 +22,7 @@ What to know about these numbers:
 - After the sealed test was scored, fixed rules were added for some of the dangerous sentences it missed. Running the script again gives a higher danger number. The table keeps the first run, because that is the honest one.
 - It now warns too often sometimes. That was the choice: a false alarm costs a phone call.
 - Nine dangerous sentences got past the reader. That is why every plan still asks questions, and "not sure" is treated as serious.
+- An outside review then found more gaps, like "my engine won't stop smoking". Each one is fixed and has its own test in `safety.test.mjs`.
 - Both test sets are in English and the sealed one was written by an AI, not by drivers.
 
 **Listen** gets 44 of 48 on the first try and all 48 in its top 3. Those 48 are the app's own 12 computer-made noises, changed in speed, volume and muffling with noise added, and it was tuned on them. It has not been scored on recordings of real broken cars, so it shows its three closest matches and asks you to compare.

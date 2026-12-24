@@ -80,7 +80,7 @@ ${r.recalls?.length ? `<h3>${r.recalls.length} safety recall${r.recalls.length >
 export const planView = (S, p, can, car, noteText) => {
   const n = p.steps.length, at = Math.min(S.at, n), v = p.sev < 2 && (p.problem === 'start' || p.starts === false) ? STUCK : VERDICT[p.sev], name = car && [car.year, car.make, car.model].filter(Boolean).join(' '), any = Object.keys(S.results).length > 0
   return `<div class="bleed first verdict v${p.sev}">${sign(p.sev)}<div><h2>${v[0]}</h2><p>${E(S.danger ? S.danger.text : p.why)} ${v[1]}</p></div></div>
-${S.note ? `<p>${E(S.note)}</p>` : ''}
+${['ev', 'hybrid'].includes(S.power) ? '<p class="orange"><b>Never touch orange cables.</b> They are high voltage.</p>' : ''}${S.note ? `<p>${E(S.note)}</p>` : ''}
 <div class="dots" role="group" aria-label="Checks">${p.steps.map((s, i) => `<button class="${S.results[s] || ''} ${i === at ? 'now' : ''}" data-act="goto" data-i="${i}" aria-label="Check ${i + 1}: ${E(checkOf(S, s).t)}"></button>`).join('')}</div>
 ${at < n ? stepCard(checkOf(S, p.steps[at]), at, n, S.results[p.steps[at]], can) : `<section class="step in"><h2>That's everything you can check yourself</h2><p>${p.causes.some(c => c.rank === 'found') ? 'You found a real clue. Lead with it when you call a shop.' : "Nothing obvious turned up, and that's useful too. It saves the mechanic time."} Next step: ask them to <b>${E(p.shop.charAt(0).toLowerCase() + p.shop.slice(1))}</b>.</p><div class="row"><button data-act="goto" data-i="0">Go through the checks again</button></div></section>`}
 ${S.mode === 'ai' && any && can.ai ? `<button data-act="refine">Update the answer with what I found</button>` : ''}

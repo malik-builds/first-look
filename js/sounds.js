@@ -36,11 +36,13 @@ const master = (ctx, id) => { const c = ctx.createDynamicsCompressor(); c.thresh
 export const renderSound = async id => { const ctx = new OfflineAudioContext(1, 44100 * 4, 44100), m = master(ctx, id); m.output.connect(ctx.destination); const len = MAKE[id](kit(ctx, m.input), 0.02); return { len, data: (await ctx.startRendering()).getChannelData(0) } }
 
 let ctx = null, now = null
-export const stopSound = () => { if (!now) return; const n = now; now = null; clearTimeout(n.timer); cancelAnimationFrame(n.raf); n.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.02); setTimeout(() => n.gain.disconnect(), 150); n.end?.() }
+let asked = 0 // goes up on every play or stop, so a sound still starting knows it was cancelled
+export const stopSound = () => { asked++; if (!now) return; const n = now; now = null; clearTimeout(n.timer); cancelAnimationFrame(n.raf); n.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.02); setTimeout(() => n.gain.disconnect(), 150); n.end?.() }
 export const playSound = async (id, { canvas, onEnd } = {}) => {
-  stopSound()
+  stopSound(); const ticket = asked
   ctx ??= new (window.AudioContext || window.webkitAudioContext)()
   if (ctx.state === 'suspended') await ctx.resume()
+  if (ticket !== asked) return onEnd?.()
   const gain = ctx.createGain(), an = ctx.createAnalyser(), m = master(ctx, id); an.fftSize = 1024; m.output.connect(gain); gain.connect(an); an.connect(ctx.destination)
   const len = MAKE[id](kit(ctx, m.input), ctx.currentTime + 0.04), mine = { gain, end: onEnd }
   now = mine; mine.timer = setTimeout(() => { if (now === mine) stopSound() }, len * 1000 + 80)

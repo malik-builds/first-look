@@ -114,3 +114,5 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 @media(max-height:560px) and (max-width:900px){#stage{height:60svh}#panel{margin-top:52svh}}
 @media(min-width:901px) and (max-height:700px){.hero h1{font-size:clamp(44px,5vw,72px)}.fine{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.orange{border-left:5px solid #ff8a1f;padding:4px 0 2px 12px;color:var(--text)}

@@ -1,7 +1,7 @@
 // Runs the page: state, routing, clicks, and the Claude features when they are available.
 import { PROBLEMS, LIGHTS, SOUNDS, PARTS, EMERGENCIES } from './know.js'
-import { match, nextQuestion, plan, said, mechanicNote } from './engine.js'
-import { firstMessage, readReply, FORCE, askPrompt, lookupPrompt } from './agent.js'
+import { match, nextQuestion as askNext, plan, said, mechanicNote, guard, isGetOut } from './engine.js'
+import { firstMessage, readReply, FORCE, askPrompt, lookupPrompt, cut } from './agent.js'
 import { playSound, stopSound } from './sounds.js'
 import { createStore } from './store.js'
 import { use } from './device.js'
@@ -20,11 +20,14 @@ let can = {}, api = {}, photo = null, call = null, car = null, carFailed = false
 const store = createStore(() => { paint(); set({}); draw() })
 const set = next => { S = { ...S, ...next, power: store.get().car.power } }
 
+// Gas or fire: no questions, just get out.
+const nextQuestion = (problem, answers) => isGetOut(S.danger) ? null : askNext(problem, answers)
+
 // ---- what is on screen right now
 const current = () => {
   if (S.reply) {
     const results = S.results, found = new Set(Object.entries(results).filter(([, r]) => r === 'bad').map(([k]) => V.checkOf(S, k)?.part))
-    return { ...S.reply, causes: S.reply.causes.map(c => ({ ...c, rank: found.has(c.part) ? 'found' : c.rank })), sev: Math.max(S.reply.sev, ...Object.entries(results).filter(([, r]) => r === 'bad').map(([k]) => V.checkOf(S, k)?.badSev || 0)) }
+    return { ...S.reply, steps: isGetOut(S.danger) ? guard([], S.danger.id) : S.reply.steps, causes: S.reply.causes.map(c => ({ ...c, rank: found.has(c.part) ? 'found' : c.rank })), sev: Math.max(S.reply.sev, S.danger ? 2 : 0, ...Object.entries(results).filter(([, r]) => r === 'bad').map(([k]) => V.checkOf(S, k)?.badSev || 0)) }
   }
   if (S.mode !== 'local') return null
   if (nextQuestion(S.problem, S.answers)) return null
@@ -100,6 +103,7 @@ const save = () => {
 const local = (problem, answers = [], more = {}) => { stopCall(); set({ ...more, mode: 'local', problem, answers, ask: null, reply: null, keep: null, busy: false, results: {}, at: 0 }); if (current()) save(); land({}) }
 const guess = more => {
   const read = S.words ? understand(S.words) : null, all = Object.keys(PROBLEMS), first = [...new Set([...(all.includes(S.danger?.id) ? [S.danger.id] : []), ...(read?.ids || match(S.words)), ...all])]
+  if (isGetOut(S.danger)) return local(S.words && read?.sure ? read.ids[0] : 'smell', [], more)
   if (read?.sure) return local(read.ids[0], [], more)
   land({ ...more, busy: false, ask: null, mode: 'pick', pick: first, pickTitle: "Which is closest to what's happening?" })
 }
@@ -136,7 +140,7 @@ const begin = async words => {
   const mine = ++asked
   if (!isReady()) { set({ ...FRESH, words, danger: dangerFor(words), busy: true }); show({}); await ready(); if (mine !== asked || !S.busy) return }
   set({ ...FRESH, words, danger: dangerFor(words) })
-  if (api.sample) return ask([{ role: 'user', content: firstMessage(words, store.get().car, !!photo) }])
+  if (api.sample && !isGetOut(S.danger)) return ask([{ role: 'user', content: firstMessage(words, store.get().car, !!photo) }])
   guess({})
 }
 const answer = i => {
@@ -200,12 +204,14 @@ const share = async b => {
   try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied. Send it to anyone'; $('live').textContent = 'Link copied' } catch { prompt('Copy this link', url) }
 }
 // ---- listen to the car
-let hearing = null
+let hearing = null, turn = 0
+const quiet = () => { turn++; hearing?.stop(true); hearing = null }
 const hear = async () => {
-  stopSound(); const when = S.hear.when || 'noise'; let mine
+  quiet(); const me = ++turn
+  stopSound(); const when = S.hear.when || 'noise'; 
   try {
-    mine = hearing = await listenToCar({ seconds: 6, when, scope: () => $('scope'), onState: x => { if (hearing && hearing !== mine && mine) return; scopeWas = x.state === 'on' ? null : $('scope') || scopeWas; set({ hear: { when, ...x } }); if (S.view === 'sounds') draw() } })
-  } catch (e) { set({ hear: { when, say: e?.name === 'NotAllowedError' ? 'The microphone is off for this page. Turn it on, or match it by ear below.' : "Couldn't use a microphone here. Match it by ear below." } }); if (S.view === 'sounds') draw() }
+    hearing = await listenToCar({ seconds: 6, when, alive: () => me === turn, scope: () => $('scope'), onState: x => { if (me !== turn) return; scopeWas = x.state === 'on' ? null : $('scope') || scopeWas; set({ hear: { when, ...x } }); if (S.view === 'sounds') draw() } })
+  } catch (e) { if (me !== turn) return; set({ hear: { when, say: e?.name === 'NotAllowedError' ? 'The microphone is off for this page. Turn it on, or match it by ear below.' : "Couldn't use a microphone here. Match it by ear below." } }); if (S.view === 'sounds') draw() }
 }
 const lookup = async () => {
   const c = store.get().car, p = S.view === 'home' && current()
@@ -213,17 +219,23 @@ const lookup = async () => {
   if (S.look?.busy) return
   const mine = { busy: true, say: 'Searching the web. This can take a minute…' }; set({ look: mine }); draw()
   const done = look => { if (S.look !== mine) return; set({ look }); if (['home', 'car'].includes(S.view)) draw() }
-  try { const { text, sources } = await api.sample(lookupPrompt(c, p ? p.title : ''), { webSearch: true }); done({ text, sources }) } catch { done({ say: "Couldn't look that up right now. The VIN check above always works." }) }
+  try { const { text, sources } = await api.sample(lookupPrompt(c, p ? p.title : ''), { webSearch: true }); done({ text: cut(text, c) || 'Nothing solid came back.', sources }) } catch { done({ say: "Couldn't look that up right now. The VIN check above always works." }) }
+}
+// New danger words can only make things more serious. True when the whole plan just became "get out".
+const raise = d => {
+  if (!d || isGetOut(S.danger) || (S.danger && !isGetOut(d))) return false
+  set({ danger: d }); save(); draw(); aim(); return isGetOut(d)
 }
 const followUp = async () => {
   const q = S.fq.trim(), id = S.id; if (!q) return
+  if (raise(dangerFor(q))) return show({ at: 0, fq: '' })
   const tell = ans => { if (S.id !== id) return; set({ ans }); if ($('ans')) $('ans').textContent = ans }
   const p = current(), c = V.checkOf(S, p.steps[S.at]); tell('Thinking…')
-  try { const { text } = await api.sample(askPrompt(q, { problem: p.title, danger: ['fine', 'gentle', 'do not drive'][p.sev], causes: p.causes.map(x => x.text), nowChecking: c && `${c.t}. ${c.look}` }, store.get().car), { cache: false, onText: ({ text: t }) => tell(t) }); tell(text) } catch { tell("Couldn't get an answer. Try again in a moment.") }
+  try { const { text } = await api.sample(askPrompt(q, { problem: p.title, danger: ['fine', 'gentle', 'do not drive'][p.sev], causes: p.causes.map(x => x.text), nowChecking: c && `${c.t}. ${c.look}` }, store.get().car), { cache: false, }); tell(cut(text, store.get().car) || "I can't answer that one safely. Ask the shop.") } catch { tell("Couldn't get an answer. Try again in a moment.") }
 }
 const mic = async b => {
   if (listening) return api.dictation.stop()
-  try { await api.dictation.start() } catch (e) { if (e?.code === 'not_granted') { can = { ...can, mic: false }; draw() } else b.classList.remove('on') }
+  try { await api.dictation.start(); if (!$('mic')) api.dictation.stop() } catch (e) { if (e?.code === 'not_granted') { can = { ...can, mic: false }; draw() } else b.classList.remove('on') }
 }
 const pickPhoto = () => { const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.onchange = () => f.files[0] && loadPhoto(f.files[0]); f.click() }
 const loadPhoto = async file => {
@@ -234,16 +246,16 @@ const loadPhoto = async file => {
   draw()
 }
 const sound = async (id, b) => {
-  if (b.classList.contains('on')) return stopSound()
+  if (b.classList.contains('on')) { b.classList.remove('on'); return stopSound() }
   const cv = panel.querySelector(`canvas[data-wave="${id}"]`); if (cv) cv.hidden = false
   b.classList.add('on')
-  try { await playSound(id, { canvas: cv, onEnd: () => { b.classList.remove('on'); if (cv) cv.hidden = true } }); b.classList.add('on') } catch { b.classList.remove('on') }
+  try { await playSound(id, { canvas: cv, onEnd: () => { b.classList.remove('on'); if (cv) cv.hidden = true } }) } catch { b.classList.remove('on') }
 }
 const paint = () => car?.setPaint(store.get().car.paint || 'white')
 const openCase = id => { const c = store.get().cases.find(x => x.id === id); if (!c) return; stopCall(); photo = null; if (S.view !== 'home') history.replaceState(null, '', '#home'); show({ ...FRESH, ...c.s, view: 'home', photo: null }) }
 
 const ACT = {
-  problem: b => local(b.dataset.id, [], { view: 'home' }), answer: b => answer(+b.dataset.i), back, restart, builtin: () => { stopCall(); S.keep ? putBack('') : guess({}) },
+  problem: b => { const words = S.words || S.draft.trim(); local(b.dataset.id, [], { view: 'home', words, danger: S.danger || dangerFor(words) }) }, answer: b => answer(+b.dataset.i), back, restart, builtin: () => { stopCall(); S.keep ? putBack('') : guess({}) },
   result(b) {
     const p = current(), id = p.steps[S.at], r = b.dataset.r, off = S.results[id] === r, { [id]: _gone, ...rest } = S.results
     set({ results: off ? rest : { ...S.results, [id]: r } }); save(); draw()
@@ -274,11 +286,11 @@ panel.addEventListener('keydown', e => { if (e.target.id === 'words' && e.key ==
 const openLink = () => {
   const m = location.hash.match(/^#plan=(.+)$/); if (!m) return false
   const x = unpack(m[1], { problems: PROBLEMS, checks: CHECKS, danger: dangerFor }); history.replaceState(null, '', '#home'); if (!x) return false
-  set({ ...FRESH, view: 'home', words: x.words, danger: x.danger }); local(x.problem, x.answers); set({ results: x.results }); draw(); aim()
-  if (!x.danger) ready().then(() => { const danger = dangerFor(x.words); if (danger && S.words === x.words && !S.danger) { set({ danger }); draw(); aim() } }) // the reader may still be loading; it can only add a warning
+  set({ ...FRESH, view: 'home', words: x.words, danger: x.danger }); local(x.problem, x.answers); set({ results: x.results }); save(); draw(); aim()
+  if (!x.danger) ready().then(() => { const danger = dangerFor(x.words); if (danger && S.words === x.words && !S.danger) { set({ danger }); save(); draw(); aim() } }) // the reader may still be loading; it can only add a warning
   return true
 }
-const route = () => { if (openLink()) return; hearing?.stop(true); const v = location.hash.slice(1); show({ view: VIEWS.includes(v) ? v : 'home', sos: v === 'emergency' ? S.sos : '' }) }
+const route = () => { if (openLink()) return; quiet(); if (S.hear.state) set({ hear: { when: S.hear.when } }); const v = location.hash.slice(1); show({ view: VIEWS.includes(v) ? v : 'home', sos: v === 'emergency' ? S.sos : '' }) }
 addEventListener('hashchange', route)
 document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); restart() })
 $('nav').addEventListener('click', e => { if (e.target.closest('a')?.getAttribute('href') === location.hash) route() })

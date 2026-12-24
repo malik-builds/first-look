@@ -2,14 +2,14 @@
 // Pure functions: nothing here touches the page, and nothing is changed in place.
 import { PROBLEMS, CHECKS } from './know.js'
 import { tidy } from './words.js'
-export { dangerIn } from './words.js'
+export { dangerIn, isGetOut } from './words.js'
 
 const parseStep = s => { const [id, when] = s.split('?'); return { id, when: when ? when.split(',') : null } }
 const isElectric = car => car?.power === 'ev'
 
 // Some dangers rule out whole steps, whoever wrote the plan: no engine and no sparks near fuel, no touching a bad battery.
-export const guard = (ids, danger) => ['gas', 'fire'].includes(danger) ? ['out', 'tow'] : danger === 'battery' ? ids.filter(x => !['jump', 'battery', 'lights'].includes(x)) : ids
 const ENGINE_ON = ['pedal', 'steerturn', 'jump', 'climate']
+export const guard = (ids, danger) => ['gas', 'fire'].includes(danger) ? ['out', 'tow'] : danger === 'battery' ? ids.filter(x => !['jump', 'battery', 'lights'].includes(x)) : ['smell', 'hot', 'maybe'].includes(danger) ? ids.filter(x => !ENGINE_ON.includes(x)) : ids
 
 // Electric and hybrid cars have high voltage inside, and their own way to be jumped.
 const ORANGE = 'Never touch orange cables. They are high voltage. '
@@ -42,7 +42,7 @@ export const plan = (id, answers = [], results = {}, { car, danger } = {}) => {
   const p = PROBLEMS[id], ev = isElectric(car), tags = tagsOf(p, answers), known = tags.length > 0
   const sevs = answers.map(({ q, a }) => a < 0 ? p.unsure : p.q[q].o[a].sev), base = sevs.length ? Math.max(...sevs) : p.unsure
   // Nobody knows what is wrong and it may be serious: leave out anything that needs the engine running.
-  const careful = !known && (danger || base === 2) && !['brakes', 'steer'].includes(id)
+  const careful = !known && (danger || base === 2)
   const risk = tags.includes('fuelleak') ? 'gas' : danger?.id
   const wanted = p.s.map(parseStep).filter(s => !(ev && CHECKS[s.id].gas) && !(careful && ENGINE_ON.includes(s.id)) && (!s.when || !known || s.when.some(t => tags.includes(t))))
   const steps = guard(wanted.map(s => s.id), risk).map(x => ({ id: x }))

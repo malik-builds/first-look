@@ -1,4 +1,4 @@
-// The new powers, end to end. node tests/browser/powers.cjs <records|listen|offline|axe> [width height]
+// The new powers, end to end. node tests/browser/powers.cjs <safety|records|listen|offline|axe> [width height]
 const pw = require('playwright'), fs = require('fs'), os = require('os'), path = require('path')
 const [, , part, W = 1280, H = 800] = process.argv, U = 'http://localhost:8655/index.html?debug'; let bad = 0
 const ok = (n, v, x = '') => { if (!v) { bad++; console.log(part, 'FAIL', n, x) } }
@@ -7,6 +7,20 @@ const watch = p => { const e = []; p.on('pageerror', x => e.push(x.message)); p.
 const noCar = c => c.route('**/car3d.js', r => r.abort())
 
 const RUN = {
+  async safety() { // the paths where a wrong turn could hurt someone
+    const b = await pw.chromium.launch(), c = await b.newContext(size); await noCar(c); const p = await c.newPage(), errs = watch(p); p.setDefaultTimeout(9000); const type = async t => { await p.locator('.brand').click(); await p.fill('#words', t); await p.press('#words', 'Enter') }
+    await p.goto(U); const out = async n => { await p.locator('.v2').waitFor(); ok(n, /fresh air/.test(await p.locator('.step h2').innerText()) && await p.locator('.dots button').count() === 2 && !await p.locator('.opt').count()) }
+    for (const t of ['my car wont start and i smell gas', 'gas is leaking', 'flames from the hood', "my engine won't stop smoking"]) { await type(t); await out(t) }
+    await p.locator('.brand').click(); await p.fill('#words', 'i smell gas'); await p.locator('.chips [data-act=problem]').first().click(); await out('typed words count when a button is tapped')
+    // finish a shared plan with a hazard, reload, and reopen it: still red
+    const code = Buffer.from(JSON.stringify({ v: 1, p: 'shake', w: 'it shakes', a: [[0, 0]], r: { lugs: 'bad' }, d: '' })).toString('base64url'); await p.goto(U + '&3#plan=' + code); await p.locator('.opt,.verdict').first().waitFor(); for (let i = 0; i < 5 && !await p.locator('.verdict').count(); i++) await p.locator('#panel .opt').first().click(); ok('shared hazard is red', await p.locator('.v2').count() === 1); await p.goto(U + '&4#home'); await p.locator('[data-act=open]').first().click(); ok('still red after a reload', await p.locator('.v2').count() === 1)
+    await p.goto(U + '&5#plan=' + Buffer.from('{"v":1,"p":"constructor","a":[]}').toString('base64url')); await p.locator('#words').waitFor(); ok('bad link leaves the app working', await p.evaluate(() => !!window.firstLook))
+    await p.goto(U + '&6#car'); await p.selectOption('#c-power', 'hybrid'); await p.evaluate(() => { location.hash = 'home' }); await p.locator('[data-act=more]').click(); await p.getByRole('button', { name: 'Strange noise' }).click(); for (let i = 0; i < 6 && !await p.locator('.verdict').count(); i++) await p.locator('.unsure').click(); ok('orange cable warning on a hybrid', await p.locator('.orange').count() === 1)
+    ok('console clean', !errs.length, errs.join(' | ')); await b.close()
+    // leave while the microphone question is still up: it must never start recording
+    const b2 = await pw.chromium.launch(), c2 = await b2.newContext(size); await noCar(c2); const q = await c2.newPage(); await q.addInitScript(() => { window.stopped = 0; navigator.mediaDevices.getUserMedia = () => new Promise(r => { window.allow = () => r({ getTracks: () => [{ stop: () => { window.stopped++ } }] }) }) })
+    await q.goto(U + '#sounds'); await q.locator('[data-act=hear]').click(); await q.evaluate(() => { location.hash = 'lights' }); await q.waitForTimeout(150); await q.evaluate(() => window.allow()); await q.waitForTimeout(150); ok('microphone let go after leaving', await q.evaluate(() => window.stopped) === 1); await b2.close()
+  },
   async records() { // real answers from the live government service, then the same screens when it is down
     const b = await pw.chromium.launch(), c = await b.newContext(size); await noCar(c); const p = await c.newPage(), errs = watch(p); p.setDefaultTimeout(20000)
     await p.goto(U + '#car'); await p.fill('#vin', '1HGCM82633A00435O'); await p.locator('#vinform button').click(); ok('bad VIN explained', /never has I, O or Q/.test(await p.locator('#vinsay').innerText()))
