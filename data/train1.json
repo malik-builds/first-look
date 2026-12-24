@@ -1,0 +1,2102 @@
+[
+{
+"t": "car wont start",
+"p": "start",
+"danger": false
+},
+{
+"t": "it just clicks",
+"p": "start",
+"danger": false
+},
+{
+"t": "turn key nothing happens",
+"p": "start",
+"danger": false
+},
+{
+"t": "dead as a rock this morning",
+"p": "start",
+"danger": false
+},
+{
+"t": "bro my car is not waking up",
+"p": "start",
+"danger": false
+},
+{
+"t": "it goes rrr rrr rrr and then gives up",
+"p": "start",
+"danger": false
+},
+{
+"t": "i turn the key and theres just one loud tick",
+"p": "start",
+"danger": false
+},
+{
+"t": "lights come on but the motor dont do anything",
+"p": "start",
+"danger": false
+},
+{
+"t": "absolutely nothing, not even the dash lights",
+"p": "start",
+"danger": false
+},
+{
+"t": "so i was leaving practice right and it just would not turn on",
+"p": "start",
+"danger": false
+},
+{
+"t": "its trying so hard to start but never catches",
+"p": "start",
+"danger": false
+},
+{
+"t": "it started yesterday fine and today its like nah",
+"p": "start",
+"danger": false
+},
+{
+"t": "it starts then dies like 2 seconds later",
+"p": "start",
+"danger": false
+},
+{
+"t": "key wont even turn its stuck",
+"p": "start",
+"danger": false
+},
+{
+"t": "the key spins the thing but no vroom",
+"p": "start",
+"danger": false
+},
+{
+"t": "left my headlights on all night and now its dead",
+"p": "start",
+"danger": false
+},
+{
+"t": "my dome light was on since friday oops",
+"p": "start",
+"danger": false
+},
+{
+"t": "it only starts if i try like five times",
+"p": "start",
+"danger": false
+},
+{
+"t": "starts fine when warm but not in the morning",
+"p": "start",
+"danger": false
+},
+{
+"t": "its freezing out and the car sounds super slow and tired trying to turn on",
+"p": "start",
+"danger": false
+},
+{
+"t": "after i got gas it wont turn back on",
+"p": "start",
+"danger": false
+},
+{
+"t": "i was at the drive thru and it shut off and now it wont go",
+"p": "start",
+"danger": false
+},
+{
+"t": "there is a fast clicking like a machine gun when i try",
+"p": "start",
+"danger": false
+},
+{
+"t": "the whole inside flickers when i turn the key and then goes black",
+"p": "start",
+"danger": false
+},
+{
+"t": "my friend jumped it and it worked then died again later",
+"p": "start",
+"danger": false
+},
+{
+"t": "we tried the cables and still nothing",
+"p": "start",
+"danger": false
+},
+{
+"t": "i think the battery is cooked",
+"p": "start",
+"danger": false
+},
+{
+"t": "it says the key isnt detected and wont start",
+"p": "start",
+"danger": false
+},
+{
+"t": "push button does nothing when i press it",
+"p": "start",
+"danger": false
+},
+{
+"t": "the screen lights up but pressing start just makes a click",
+"p": "start",
+"danger": false
+},
+{
+"t": "it cranks forever and i smell nothing it just wont fire",
+"p": "start",
+"danger": false
+},
+{
+"t": "ran outta gas yesterday put some in and it still wont go",
+"p": "start",
+"danger": false
+},
+{
+"t": "the needle for gas says empty-ish and it wont turn on could that be it",
+"p": "start",
+"danger": false
+},
+{
+"t": "the stick thing wont let the key come out or start unless i wiggle it",
+"p": "start",
+"danger": false
+},
+{
+"t": "it starts only if i jiggle the shifter",
+"p": "start",
+"danger": false
+},
+{
+"t": "pressed the stop pedal and turned it and nothing",
+"p": "start",
+"danger": false
+},
+{
+"t": "my car sat for like a month and now its just dead",
+"p": "start",
+"danger": false
+},
+{
+"t": "it rained all night and now it wont start",
+"p": "start",
+"danger": false
+},
+{
+"t": "theres a whirring noise but the engine doesnt move",
+"p": "start",
+"danger": false
+},
+{
+"t": "a loud grinding sound when i turn the key and it doesnt start",
+"p": "start",
+"danger": false
+},
+{
+"t": "help im gonna be late for school it wont turn on",
+"p": "start",
+"danger": false
+},
+{
+"t": "mom says its the battery but the radio still works",
+"p": "start",
+"danger": false
+},
+{
+"t": "the radio plays but it wont actually go",
+"p": "start",
+"danger": false
+},
+{
+"t": "every light on the dash comes on and then nothing",
+"p": "start",
+"danger": false
+},
+{
+"t": "it sputters and coughs then quits before it even gets going",
+"p": "start",
+"danger": false
+},
+{
+"t": "had to get a jump three times this week",
+"p": "start",
+"danger": false
+},
+{
+"t": "wont start",
+"p": "start",
+"danger": false
+},
+{
+"t": "car ded",
+"p": "start",
+"danger": false
+},
+{
+"t": "no start no nothing pls help",
+"p": "start",
+"danger": false
+},
+{
+"t": "I turned the key this morning and the car made a single click, then silence.",
+"p": "start",
+"danger": false
+},
+{
+"t": "Sometimes it starts right away and other times it does nothing at all.",
+"p": "start",
+"danger": false
+},
+{
+"t": "it started making a weird slow groan when i try and today it finally didnt start",
+"p": "start",
+"danger": false
+},
+{
+"t": "i tried starting it and smoke came out from under the front",
+"p": "start",
+"danger": true
+},
+{
+"t": "it wont start and it reeks like a gas station out here",
+"p": "start",
+"danger": true
+},
+{
+"t": "when i turned the key there was a spark under the front part and now nothing",
+"p": "start",
+"danger": true
+},
+{
+"t": "the battery box thing is all puffed up and fat and it wont start",
+"p": "start",
+"danger": true
+},
+{
+"t": "i kept cranking it and now theres gas dripping underneath and it still wont go",
+"p": "start",
+"danger": true
+},
+{
+"t": "jumped it and the cables got super hot and started smoking",
+"p": "start",
+"danger": true
+},
+{
+"t": "tried to start it and now something smells like burning plastic near the wheel where the key goes",
+"p": "start",
+"danger": true
+},
+{
+"t": "my car just sits there when i try to turn it on",
+"p": "start",
+"danger": false
+},
+{
+"t": "theres an orange engine looking thing lit up",
+"p": "light",
+"danger": false
+},
+{
+"t": "a little yellow submarine picture came on",
+"p": "light",
+"danger": false
+},
+{
+"t": "whats the light that looks like a faucet",
+"p": "light",
+"danger": false
+},
+{
+"t": "the engine light is blinking over and over",
+"p": "light",
+"danger": true
+},
+{
+"t": "its flashing orange and the car feels jumpy",
+"p": "light",
+"danger": true
+},
+{
+"t": "a red genie lamp looking thing popped up",
+"p": "light",
+"danger": true
+},
+{
+"t": "red oil can symbol just came on while driving",
+"p": "light",
+"danger": true
+},
+{
+"t": "theres a red thermometer in water waves on my dash",
+"p": "light",
+"danger": true
+},
+{
+"t": "the little red temperature picture is on",
+"p": "light",
+"danger": true
+},
+{
+"t": "a red battery box light came on and the steering got heavy",
+"p": "light",
+"danger": true
+},
+{
+"t": "red circle with a ! in it and my stop pedal feels weird",
+"p": "light",
+"danger": true
+},
+{
+"t": "the word BRAKE is lit up red and its not the hand lever thing",
+"p": "light",
+"danger": true
+},
+{
+"t": "a bunch of red lights all came on at once and it lost power",
+"p": "light",
+"danger": true
+},
+{
+"t": "a yellow horseshoe with a exclamation point",
+"p": "light",
+"danger": false
+},
+{
+"t": "that tire shaped U thing with the ! is on",
+"p": "light",
+"danger": false
+},
+{
+"t": "a circle with ABS in it wont turn off",
+"p": "light",
+"danger": false
+},
+{
+"t": "theres a picture of a person with a big ball in their lap",
+"p": "light",
+"danger": false
+},
+{
+"t": "the person with the seatbelt one keeps dinging",
+"p": "light",
+"danger": false
+},
+{
+"t": "a car with squiggly lines behind it is flashing",
+"p": "light",
+"danger": false
+},
+{
+"t": "a key symbol is blinking at me",
+"p": "light",
+"danger": false
+},
+{
+"t": "orange engine icon flashing not staying solid",
+"p": "light",
+"danger": true
+},
+{
+"t": "a little green leaf showed up is that bad",
+"p": "light",
+"danger": false
+},
+{
+"t": "blue headlight looking thing on the dash wtf is it",
+"p": "light",
+"danger": false
+},
+{
+"t": "a car with all the doors open picture",
+"p": "light",
+"danger": false
+},
+{
+"t": "a little gas pump light",
+"p": "light",
+"danger": false
+},
+{
+"t": "the windshield with squirt lines light came on",
+"p": "light",
+"danger": false
+},
+{
+"t": "there is a yellow triangle with a ! and idk why",
+"p": "light",
+"danger": false
+},
+{
+"t": "a steering wheel with an exclamation next to it",
+"p": "light",
+"danger": false
+},
+{
+"t": "red steering wheel symbol and now its super hard to turn",
+"p": "light",
+"danger": true
+},
+{
+"t": "so i was driving home and this yellow light that looks like a motor just appeared",
+"p": "light",
+"danger": false
+},
+{
+"t": "check engine light came on after i got gas",
+"p": "light",
+"danger": false
+},
+{
+"t": "theres a light that says maint reqd",
+"p": "light",
+"danger": false
+},
+{
+"t": "a wrench picture lit up",
+"p": "light",
+"danger": false
+},
+{
+"t": "that orange engine thing has been on for like 3 months lol",
+"p": "light",
+"danger": false
+},
+{
+"t": "yellow engine light on and the car is shaking and slow now",
+"p": "light",
+"danger": true
+},
+{
+"t": "weird symbol on my dashboard",
+"p": "light",
+"danger": false
+},
+{
+"t": "what does this light mean",
+"p": "light",
+"danger": false
+},
+{
+"t": "a light came on",
+"p": "light",
+"danger": false
+},
+{
+"t": "it looks like a little lightbulb with a mark through it",
+"p": "light",
+"danger": false
+},
+{
+"t": "theres a yellow snowflake on the screen",
+"p": "light",
+"danger": false
+},
+{
+"t": "a yellow car slipping with the word OFF under it",
+"p": "light",
+"danger": false
+},
+{
+"t": "two arrows in a circle orange one",
+"p": "light",
+"danger": false
+},
+{
+"t": "the battery picture is on and my headlights are getting dim while i drive",
+"p": "light",
+"danger": true
+},
+{
+"t": "the oil drop thing keeps flickering when i stop at lights",
+"p": "light",
+"danger": true
+},
+{
+"t": "it says STOP in red letters on the dash",
+"p": "light",
+"danger": true
+},
+{
+"t": "a red light that looks like a tiny boat on water came on and the needle is way up",
+"p": "light",
+"danger": true
+},
+{
+"t": "A small orange symbol shaped like an engine has been on since yesterday.",
+"p": "light",
+"danger": false
+},
+{
+"t": "The red oil light stays on even after I start the car.",
+"p": "light",
+"danger": true
+},
+{
+"t": "the dash is lit up like a christmas tree but it drives fine i think",
+"p": "light",
+"danger": false
+},
+{
+"t": "my dash has a yellow thing that looks like a cup with waves",
+"p": "light",
+"danger": false
+},
+{
+"t": "red battery light on the dash and a squealing noise up front",
+"p": "light",
+"danger": true
+},
+{
+"t": "there a orange P with a circle",
+"p": "light",
+"danger": false
+},
+{
+"t": "light that says AIR BAG stays on",
+"p": "light",
+"danger": false
+},
+{
+"t": "theres a yellow lightning bolt between two curvy lines",
+"p": "light",
+"danger": false
+},
+{
+"t": "a green arrow thing wont stop blinking and clicking",
+"p": "light",
+"danger": false
+},
+{
+"t": "the thermometer light is blinking and i dont know what it means",
+"p": "light",
+"danger": true
+},
+{
+"t": "a fog lamp looking symbol is on did i press something",
+"p": "light",
+"danger": false
+},
+{
+"t": "a red exclamation point popped up and the pedal went kinda soft",
+"p": "light",
+"danger": true
+},
+{
+"t": "the tire light only comes on when its cold out",
+"p": "light",
+"danger": false
+},
+{
+"t": "mpg screen says change oil soon",
+"p": "light",
+"danger": false
+},
+{
+"t": "the stop pedal goes all the way to the floor",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "i pushed to stop and it barely slowed down",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "my brakes are basically gone",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "it takes forever to stop now like way longer than before",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "pedal feels mushy and sinks when im sitting at the light",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "grinding noise every time i stop, like metal on metal",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "it sounds like rocks in a blender when i slow down",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "i almost hit someone bc the car just kept rolling",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "the pedal is super hard and i cant push it down and it wont stop good",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "i have to pump the pedal a couple times for it to work",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "when i stop the whole car yanks to one side hard",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "theres a loud scraping and the pedal is shaking and its getting worse",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "a red light came on and now stopping feels weird",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "i smell something burning after braking down the big hill",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "smoke came off one of my wheels after i stopped",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "pedal slowly creeps down while im holding it",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "one time it just didnt stop at all then it was fine",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "theres fluid by the wheel and the stop pedal feels squishy",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "crunching sound when stopping and its been squealing for months",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "stopping is kinda broken idk how else to say it",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "the slow down pedal got real low today",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "my foot went almost to the carpet before anything happened",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "the car keeps creeping forward even when im stomping on it",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "brakes grinding",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "cant stop good",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "it made a bang when i hit the stop pedal and now it feels loose",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "i was going down the hill and the pedal stopped doing anything",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "brake fluid thing under the hood is empty and the pedal is soft",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "the parking lever thing wont release and now theres smoke from the back",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "each time i slow down theres a horrible metal screech and it doesnt grab",
+"p": "brakes",
+"danger": true
+},
+{
+"t": "it squeaks when i stop",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "little squeal at stop signs",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "theres a high pitched noise when slowing down but it stops fine",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "squeaky only in the morning then goes away",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "when i stop after it rains it chirps",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "my friends say my car screams at every red light lol",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the steering wheel jiggles a tiny bit when i slow down from the highway",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the pedal does a weird buzzing thing when i stop on ice",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "it went bzzz bzzz under my foot when i braked in snow is that normal",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "theres a clunk when i stop",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "i hear one click from the front when i press the stop pedal the first time",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the car makes a groaning sound right before fully stopping",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "a light scraping noise but only sometimes when backing up",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the pedal feels a bit different than my moms car",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "after washing it the stopping made a scratchy noise once",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "The brakes squeak a little but the car still stops normally.",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "I hear a faint squeal when I slow down in parking lots.",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "i can hear a whistle when i let off the stop pedal",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the pedal squeaks itself like the hinge part not the wheels",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "weird noise when stopping",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "noise when i slow down",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "brakes are loud",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "so my dad just put new stuff on the wheels for stopping and now they squeak",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "my parking brake feels loose and goes up really high",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the back makes a squeak when i stop at the bottom of my driveway",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "theres a rattle that goes away when i press the pedal",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the hand brake light stays on even tho the lever is down",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "it stops fine but theres a whoosh sound when i press down",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the pedal is a lil stiff first thing in the morning before i start it",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "there was a tiny squeak pulling into school today",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "theres smoke looking stuff coming out from under the front",
+"p": "hot",
+"danger": true
+},
+{
+"t": "steam is pouring out the hood",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the temp needle is all the way in the red",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the needle thing with the thermometer went way up",
+"p": "hot",
+"danger": true
+},
+{
+"t": "my car is overheating",
+"p": "hot",
+"danger": true
+},
+{
+"t": "white cloud coming from the front at the red light",
+"p": "hot",
+"danger": true
+},
+{
+"t": "i hear bubbling and hissing under the hood",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the hood is too hot to touch and something smells sweet",
+"p": "hot",
+"danger": true
+},
+{
+"t": "it says engine hot on the screen",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the H needle is pinned",
+"p": "hot",
+"danger": true
+},
+{
+"t": "car boiling over help",
+"p": "hot",
+"danger": true
+},
+{
+"t": "i was stuck in traffic and the gauge started climbing and climbing",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the plastic tank with the colored juice is bubbling like soup",
+"p": "hot",
+"danger": true
+},
+{
+"t": "green stuff is spraying everywhere under the hood and its steaming",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the heater suddenly blows cold and the temp needle is high",
+"p": "hot",
+"danger": true
+},
+{
+"t": "temp goes up every time i idle then back down when i drive",
+"p": "hot",
+"danger": true
+},
+{
+"t": "my car is basically a tea kettle rn",
+"p": "hot",
+"danger": true
+},
+{
+"t": "smoke from the front",
+"p": "hot",
+"danger": true
+},
+{
+"t": "its hot hot",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the needle is like almost at the top is that bad",
+"p": "hot",
+"danger": true
+},
+{
+"t": "pulled over and theres fog coming out the sides of the hood",
+"p": "hot",
+"danger": true
+},
+{
+"t": "a red thermometer showed up and it got all steamy",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the fan up front isnt spinning and the needle keeps rising",
+"p": "hot",
+"danger": true
+},
+{
+"t": "something popped under the hood and now theres steam everywhere",
+"p": "hot",
+"danger": true
+},
+{
+"t": "ran out of that antifreeze stuff and now its super hot",
+"p": "hot",
+"danger": true
+},
+{
+"t": "on the highway with the ac on and the gauge shot up",
+"p": "hot",
+"danger": true
+},
+{
+"t": "it smells like pancake syrup and theres mist off the engine",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the temperature thing keeps jumping to the red and back",
+"p": "hot",
+"danger": true
+},
+{
+"t": "i opened the hood and it hissed at me",
+"p": "hot",
+"danger": true
+},
+{
+"t": "should i take the cap off the radiator its boiling",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the engine got so hot it shut itself off",
+"p": "hot",
+"danger": true
+},
+{
+"t": "drive thru line and my hood started smoking",
+"p": "hot",
+"danger": true
+},
+{
+"t": "theres a puddle and steam and the dial is maxed",
+"p": "hot",
+"danger": true
+},
+{
+"t": "hot light on",
+"p": "hot",
+"danger": true
+},
+{
+"t": "needle past halfway and still going up fast",
+"p": "hot",
+"danger": true
+},
+{
+"t": "i turned on the heater like my grandpa said but the needle is still in the red",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the car feels like an oven up front and theres a ticking and smoke",
+"p": "hot",
+"danger": true
+},
+{
+"t": "my temp gauge never used to move this high and now its way up after ten minutes",
+"p": "hot",
+"danger": true
+},
+{
+"t": "steam",
+"p": "hot",
+"danger": true
+},
+{
+"t": "overheated again third time this week",
+"p": "hot",
+"danger": true
+},
+{
+"t": "it was making a gurgling sound then white stuff came out the hood",
+"p": "hot",
+"danger": true
+},
+{
+"t": "coolant light and the needle climbing",
+"p": "hot",
+"danger": true
+},
+{
+"t": "The temperature gauge is in the red zone and I just pulled into a parking lot.",
+"p": "hot",
+"danger": true
+},
+{
+"t": "There is steam rising from the front of my car after a short drive.",
+"p": "hot",
+"danger": true
+},
+{
+"t": "yo the hood is smoking like a grill",
+"p": "hot",
+"danger": true
+},
+{
+"t": "up a mountain road and now the engine is cooking",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the hot cold needle is on the hot side way more than normal",
+"p": "hot",
+"danger": true
+},
+{
+"t": "vapor stuff leaking out the front grille",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the engine sounds knocky and the temp is through the roof",
+"p": "hot",
+"danger": true
+},
+{
+"t": "my friend says it looks like a fog machine under there",
+"p": "hot",
+"danger": true
+},
+{
+"t": "i think i cooked the engine it was red for like 20 minutes",
+"p": "hot",
+"danger": true
+},
+{
+"t": "smoke coming out the air vents and the needle is high",
+"p": "hot",
+"danger": true
+},
+{
+"t": "hose under the hood split and hot water is squirting out",
+"p": "hot",
+"danger": true
+},
+{
+"t": "it got really hot and now theres a sweet burnt smell",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the gauge went to H while i was just sitting there with the car on",
+"p": "hot",
+"danger": true
+},
+{
+"t": "the needle is a tiny bit higher than usual but not in the red",
+"p": "hot",
+"danger": false
+},
+{
+"t": "the temp needle stays at cold the whole time and the heat barely works",
+"p": "hot",
+"danger": false
+},
+{
+"t": "a little steam off the hood after a car wash is that ok",
+"p": "hot",
+"danger": false
+},
+{
+"t": "my tailpipe makes white puffs when its freezing out but the needle is normal",
+"p": "hot",
+"danger": false
+},
+{
+"t": "how hot is the engine supposed to get the needle sits right in the middle",
+"p": "hot",
+"danger": false
+},
+{
+"t": "my wheel is wobbling so bad i can barely hold it",
+"p": "shake",
+"danger": true
+},
+{
+"t": "it feels like one tire is about to fall off",
+"p": "shake",
+"danger": true
+},
+{
+"t": "theres a clunking wobble from the back left and its getting worse fast",
+"p": "shake",
+"danger": true
+},
+{
+"t": "i just got new tires put on and now one wheel is all loose and wiggly",
+"p": "shake",
+"danger": true
+},
+{
+"t": "the whole car is shaking violently and the engine light is flashing",
+"p": "shake",
+"danger": true
+},
+{
+"t": "the front wheel looks crooked and it wobbles when i go",
+"p": "shake",
+"danger": true
+},
+{
+"t": "steering wheel shaking like crazy and theres a banging under me",
+"p": "shake",
+"danger": true
+},
+{
+"t": "it started wobbling hard after i smashed into a curb",
+"p": "shake",
+"danger": true
+},
+{
+"t": "one of the lug nut things is missing and it shakes",
+"p": "shake",
+"danger": true
+},
+{
+"t": "theres a knocking from the wheel and the car sways side to side",
+"p": "shake",
+"danger": true
+},
+{
+"t": "bumped a huge pothole now it shimmies bad and pulls",
+"p": "shake",
+"danger": true
+},
+{
+"t": "the tire has a big bubble on the side and the car is thumping",
+"p": "shake",
+"danger": true
+},
+{
+"t": "car shaking so hard my drink fell out and something is grinding",
+"p": "shake",
+"danger": true
+},
+{
+"t": "the steering feels loose and floaty and it wobbles like the wheel isnt attached right",
+"p": "shake",
+"danger": true
+},
+{
+"t": "my friend following me said my back wheel is wiggling",
+"p": "shake",
+"danger": true
+},
+{
+"t": "violent shaking and then a burning smell",
+"p": "shake",
+"danger": true
+},
+{
+"t": "it jerks and shakes and smoke comes out the back",
+"p": "shake",
+"danger": true
+},
+{
+"t": "the wheel makes a clacking noise and the whole thing is swaying",
+"p": "shake",
+"danger": true
+},
+{
+"t": "my steering wheel vibrates at like 60",
+"p": "shake",
+"danger": false
+},
+{
+"t": "car shakes on the highway but not in town",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it rumbles when im stopped at a light",
+"p": "shake",
+"danger": false
+},
+{
+"t": "the whole car buzzes when its in drive and im not moving",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it shudders when i first turn it on in the cold",
+"p": "shake",
+"danger": false
+},
+{
+"t": "my seat vibrates more than usual",
+"p": "shake",
+"danger": false
+},
+{
+"t": "theres a thump thump thump that speeds up when i go faster",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it feels bumpy even on smooth road",
+"p": "shake",
+"danger": false
+},
+{
+"t": "the mirrors are jiggling at red lights",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it kinda hiccups when i step on the gas",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it jerks when it switches gears",
+"p": "shake",
+"danger": false
+},
+{
+"t": "theres a shimmy going around 45 and then it stops",
+"p": "shake",
+"danger": false
+},
+{
+"t": "everything rattles when i turn the music up",
+"p": "shake",
+"danger": false
+},
+{
+"t": "the car bounces forever after a speed bump",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it feels like driving on those road ridges all the time",
+"p": "shake",
+"danger": false
+},
+{
+"t": "the dash is making a buzzing rattle",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it wiggles a bit when i speed up",
+"p": "shake",
+"danger": false
+},
+{
+"t": "idles rough like its gonna die",
+"p": "shake",
+"danger": false
+},
+{
+"t": "shaky when i turn the ac on",
+"p": "shake",
+"danger": false
+},
+{
+"t": "my steering wheel is off center and kinda trembles",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it feels like a flat spot on one tire after sitting all week",
+"p": "shake",
+"danger": false
+},
+{
+"t": "the car vibrates when i back out in the morning",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it shakes",
+"p": "shake",
+"danger": false
+},
+{
+"t": "why is my car vibrating",
+"p": "shake",
+"danger": false
+},
+{
+"t": "wobbly on the freeway",
+"p": "shake",
+"danger": false
+},
+{
+"t": "so i was going to work and the car started doing this weird jiggle",
+"p": "shake",
+"danger": false
+},
+{
+"t": "since i filled up it stutters and shakes a little",
+"p": "shake",
+"danger": false
+},
+{
+"t": "The steering wheel shakes slightly when I drive faster than 55.",
+"p": "shake",
+"danger": false
+},
+{
+"t": "I feel a small vibration through the floor when the car is idling.",
+"p": "shake",
+"danger": false
+},
+{
+"t": "theres a humming shake that gets louder the faster i go",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it kinda bucks like a horse going up hills",
+"p": "shake",
+"danger": false
+},
+{
+"t": "pedals are tingling my feet",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it shivers when i shut it off",
+"p": "shake",
+"danger": false
+},
+{
+"t": "after hitting slush theres a vibration that wasnt there before",
+"p": "shake",
+"danger": false
+},
+{
+"t": "feels like the car is chattering when i pull away from a stop",
+"p": "shake",
+"danger": false
+},
+{
+"t": "little shake only when turning left",
+"p": "shake",
+"danger": false
+},
+{
+"t": "the cup holder buzzes nonstop its so annoying",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it lurches a lil when i put it in reverse",
+"p": "shake",
+"danger": false
+},
+{
+"t": "my back window rattles and the whole back feels shaky over bumps",
+"p": "shake",
+"danger": false
+},
+{
+"t": "there is a vibration only when the gas is almost empty",
+"p": "shake",
+"danger": false
+},
+{
+"t": "my whole car be doing the harlem shake at stop signs",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it feels kinda uneven like one tire is low and it wobbles a little",
+"p": "shake",
+"danger": false
+},
+{
+"t": "theres gas dripping under the back of my car",
+"p": "leak",
+"danger": true
+},
+{
+"t": "puddle that smells like gasoline under it",
+"p": "leak",
+"danger": true
+},
+{
+"t": "something is pouring out fast underneath",
+"p": "leak",
+"danger": true
+},
+{
+"t": "clear yellowish oily stuff by the wheel and my pedal is soft",
+"p": "leak",
+"danger": true
+},
+{
+"t": "brake juice leaking i think",
+"p": "leak",
+"danger": true
+},
+{
+"t": "theres liquid on the inside of my tire and stopping feels off",
+"p": "leak",
+"danger": true
+},
+{
+"t": "green puddle and the needle is going up",
+"p": "leak",
+"danger": true
+},
+{
+"t": "drips hitting the hot pipe and smoking",
+"p": "leak",
+"danger": true
+},
+{
+"t": "its leaking and i see smoke",
+"p": "leak",
+"danger": true
+},
+{
+"t": "a huge black puddle appeared and the red oil thing is on",
+"p": "leak",
+"danger": true
+},
+{
+"t": "fuel is leaking out when i fill up its coming from underneath",
+"p": "leak",
+"danger": true
+},
+{
+"t": "the cap tank is empty again and theres bright green everywhere and steam",
+"p": "leak",
+"danger": true
+},
+{
+"t": "theres a trail of drops following me and it smells like gas",
+"p": "leak",
+"danger": true
+},
+{
+"t": "slick stuff on the back of the wheel and it wont stop right",
+"p": "leak",
+"danger": true
+},
+{
+"t": "red liquid gushing and now the steering is really hard and making noise",
+"p": "leak",
+"danger": true
+},
+{
+"t": "the battery is leaking crusty wet stuff and looks swollen",
+"p": "leak",
+"danger": true
+},
+{
+"t": "orange pink stuff pouring out and the temp light came on",
+"p": "leak",
+"danger": true
+},
+{
+"t": "oil all over the driveway like a lot a lot",
+"p": "leak",
+"danger": true
+},
+{
+"t": "my leak is dripping onto something and it smells like its burning",
+"p": "leak",
+"danger": true
+},
+{
+"t": "there a puddle under my car",
+"p": "leak",
+"danger": false
+},
+{
+"t": "drip drip from the bottom after i park",
+"p": "leak",
+"danger": false
+},
+{
+"t": "water under the front on the passenger side after using ac",
+"p": "leak",
+"danger": false
+},
+{
+"t": "clear water dripping in summer is that fine",
+"p": "leak",
+"danger": false
+},
+{
+"t": "theres a few dark spots on the driveway where i park",
+"p": "leak",
+"danger": false
+},
+{
+"t": "brown black drops under the front",
+"p": "leak",
+"danger": false
+},
+{
+"t": "a little green wet spot under the front",
+"p": "leak",
+"danger": false
+},
+{
+"t": "pinkish red liquid near the middle",
+"p": "leak",
+"danger": false
+},
+{
+"t": "my moms mad cuz im staining her driveway",
+"p": "leak",
+"danger": false
+},
+{
+"t": "theres a rainbow looking puddle",
+"p": "leak",
+"danger": false
+},
+{
+"t": "something sticky and sweet on the ground",
+"p": "leak",
+"danger": false
+},
+{
+"t": "water is getting inside the car on the floor",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the passenger carpet is soaking wet",
+"p": "leak",
+"danger": false
+},
+{
+"t": "it leaks from the roof when it rains",
+"p": "leak",
+"danger": false
+},
+{
+"t": "my trunk has a pool of water in it",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the windshield washer stuff disappears super fast and theres blue drips",
+"p": "leak",
+"danger": false
+},
+{
+"t": "blue liquid under the front bumper",
+"p": "leak",
+"danger": false
+},
+{
+"t": "i found a wet spot not sure if its from my car",
+"p": "leak",
+"danger": false
+},
+{
+"t": "theres drips on the snow under my car and theyre kinda brown",
+"p": "leak",
+"danger": false
+},
+{
+"t": "something is leaking",
+"p": "leak",
+"danger": false
+},
+{
+"t": "car is dripping",
+"p": "leak",
+"danger": false
+},
+{
+"t": "leaky",
+"p": "leak",
+"danger": false
+},
+{
+"t": "so i backed out this morning and saw a puddle where i was parked",
+"p": "leak",
+"danger": false
+},
+{
+"t": "there is oil on the bottom of the engine all greasy looking",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the dipstick thing is low and theres spots under it",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the tail pipe drips water when i start it",
+"p": "leak",
+"danger": false
+},
+{
+"t": "one of my tires has a wet greasy look on the inside",
+"p": "leak",
+"danger": false
+},
+{
+"t": "a slow drip like once every few minutes from the middle",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the headlight has water inside it",
+"p": "leak",
+"danger": false
+},
+{
+"t": "theres a red spot the size of a coin after sitting overnight",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the fluid on the ground feels slippery and dark brown",
+"p": "leak",
+"danger": false
+},
+{
+"t": "I noticed a small clear puddle under my car after driving with the air on.",
+"p": "leak",
+"danger": false
+},
+{
+"t": "There are some oil spots on the garage floor under the engine.",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the bottom plastic thing is wet all the time",
+"p": "leak",
+"danger": false
+},
+{
+"t": "my old oil change guy left it dripping from the plug i think",
+"p": "leak",
+"danger": false
+},
+{
+"t": "yellow green drops by the front tire but like barely any",
+"p": "leak",
+"danger": false
+},
+{
+"t": "whats this goo under my car",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the door leaks and my seat gets wet",
+"p": "leak",
+"danger": false
+},
+{
+"t": "theres a damp spot by the back tire when its been raining",
+"p": "leak",
+"danger": false
+},
+{
+"t": "keep having to add oil every couple weeks and see drips",
+"p": "leak",
+"danger": false
+},
+{
+"t": "is it bad that theres a wet mark where i park every night",
+"p": "leak",
+"danger": false
+},
+{
+"t": "it smells like gas inside the car",
+"p": "smell",
+"danger": true
+},
+{
+"t": "strong gasoline smell when i park",
+"p": "smell",
+"danger": true
+},
+{
+"t": "something is burning i can smell it",
+"p": "smell",
+"danger": true
+},
+{
+"t": "smells like burnt rubber and theres smoke",
+"p": "smell",
+"danger": true
+},
+{
+"t": "burning plastic smell from the vents",
+"p": "smell",
+"danger": true
+},
+{
+"t": "electrical fire smell from under the dashboard",
+"p": "smell",
+"danger": true
+},
+{
+"t": "rotten eggs smell and im getting a headache",
+"p": "smell",
+"danger": true
+},
+{
+"t": "it stinks like exhaust inside and i feel dizzy",
+"p": "smell",
+"danger": true
+},
+{
+"t": "car fumes coming in through the vents",
+"p": "smell",
+"danger": true
+},
+{
+"t": "smells like a campfire in here but im not near one",
+"p": "smell",
+"danger": true
+},
+{
+"t": "hot metal stink after driving down the long hill",
+"p": "smell",
+"danger": true
+},
+{
+"t": "sharp burning smell from the wheels",
+"p": "smell",
+"danger": true
+},
+{
+"t": "i smell burnt oil and see a little smoke from the hood",
+"p": "smell",
+"danger": true
+},
+{
+"t": "sweet syrup smell and foggy windows and the needle is high",
+"p": "smell",
+"danger": true
+},
+{
+"t": "smells like a lighter leaking",
+"p": "smell",
+"danger": true
+},
+{
+"t": "me and my sister got sleepy from the smell while idling",
+"p": "smell",
+"danger": true
+},
+{
+"t": "melting wire smell near the radio and the screen flickered",
+"p": "smell",
+"danger": true
+},
+{
+"t": "my car reeks of gas after i try to start it",
+"p": "smell",
+"danger": true
+},
+{
+"t": "something smells like its cooking under the front",
+"p": "smell",
+"danger": true
+},
+{
+"t": "burny smell",
+"p": "smell",
+"danger": true
+},
+{
+"t": "smells like fire",
+"p": "smell",
+"danger": true
+},
+{
+"t": "when i turn the heat on it blows exhaust smell",
+"p": "smell",
+"danger": true
+},
+{
+"t": "rotten egg smell from the front where the battery is and its all bulgy",
+"p": "smell",
+"danger": true
+},
+{
+"t": "there was sparks and now it smells burnt",
+"p": "smell",
+"danger": true
+},
+{
+"t": "i left the hand brake on the whole drive and now it stinks really bad",
+"p": "smell",
+"danger": true
+},
+{
+"t": "smells like burning hair and the lights keep flickering",
+"p": "smell",
+"danger": true
+},
+{
+"t": "a chemical burning stink and the dash light is flashing",
+"p": "smell",
+"danger": true
+},
+{
+"t": "fuel smell so strong my friend wouldnt get in",
+"p": "smell",
+"danger": true
+},
+{
+"t": "garage smells like gas every morning",
+"p": "smell",
+"danger": true
+},
+{
+"t": "smoke and stink coming off the back tire",
+"p": "smell",
+"danger": true
+},
+{
+"t": "it smells like someone lit a shoe on fire while im driving",
+"p": "smell",
+"danger": true
+},
+{
+"t": "there is a burnt toast smell and haze inside the car",
+"p": "smell",
+"danger": true
+},
+{
+"t": "gas smell",
+"p": "smell",
+"danger": true
+},
+{
+"t": "smells like burning oil every time i stop at a light",
+"p": "smell",
+"danger": true
+},
+{
+"t": "The inside of my car smells like gasoline and it is making me nauseous.",
+"p": "smell",
+"danger": true
+},
+{
+"t": "I can smell something burning after about ten minutes of driving.",
+"p": "smell",
+"danger": true
+},
+{
+"t": "my car smells like wet dog",
+"p": "smell",
+"danger": false
+},
+{
+"t": "musty smell when i turn on the air",
+"p": "smell",
+"danger": false
+},
+{
+"t": "it smells like old socks from the vents",
+"p": "smell",
+"danger": false
+},
+{
+"t": "smells moldy after the rain",
+"p": "smell",
+"danger": false
+},
+{
+"t": "something smells rotten like food",
+"p": "smell",
+"danger": false
+},
+{
+"t": "i think a mouse died in my vents",
+"p": "smell",
+"danger": false
+},
+{
+"t": "it smells like pee lol",
+"p": "smell",
+"danger": false
+},
+{
+"t": "vinegar smell when the ac first comes on",
+"p": "smell",
+"danger": false
+},
+{
+"t": "my car just smells weird",
+"p": "smell",
+"danger": false
+},
+{
+"t": "weird smell",
+"p": "smell",
+"danger": false
+},
+{
+"t": "why does it stink in here",
+"p": "smell",
+"danger": false
+},
+{
+"t": "a dusty burny smell the first time i turned the heat on this winter only for a minute",
+"p": "smell",
+"danger": false
+},
+{
+"t": "smells like crayons left in the sun",
+"p": "smell",
+"danger": false
+},
+{
+"t": "the old owner smoked and it still smells",
+"p": "smell",
+"danger": false
+},
+{
+"t": "mildew smell coming from the back floor",
+"p": "smell",
+"danger": false
+},
+{
+"t": "smells like fries bc i eat in here but its been a week",
+"p": "smell",
+"danger": false
+},
+{
+"t": "new air freshener cant cover whatever this funk is",
+"p": "smell",
+"danger": false
+},
+{
+"t": "it smells sour like spilled milk",
+"p": "smell",
+"danger": false
+},
+{
+"t": "theres a sweaty gym bag smell that wont leave",
+"p": "smell",
+"danger": false
+},
+{
+"t": "smells like a basement in my car",
+"p": "smell",
+"danger": false
+},
+{
+"t": "so i opened the door this morning and it smelled super funky",
+"p": "smell",
+"danger": false
+},
+{
+"t": "smells kinda like paint",
+"p": "smell",
+"danger": false
+},
+{
+"t": "there is a damp smell that gets worse when the windows are up",
+"p": "smell",
+"danger": false
+},
+{
+"t": "it smells like something fishy from the trunk",
+"p": "smell",
+"danger": false
+}
+]

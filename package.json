@@ -15,7 +15,9 @@
     "@mediapipe/tasks-audio": "latest",
     "axe-core": "latest",
     "esbuild": "^0.28.2",
+    "onnxruntime-web": "^1.31.1",
     "playwright": "latest",
+    "sharp": "^0.35.6",
     "three": "latest"
   }
 }

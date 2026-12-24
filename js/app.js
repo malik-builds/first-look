@@ -1,16 +1,21 @@
 // Runs the page: state, routing, clicks, and the Claude features when they are available.
 import { PROBLEMS, LIGHTS, SOUNDS, PARTS, EMERGENCIES } from './know.js'
-import { match, dangerIn, nextQuestion, plan, said, mechanicNote } from './engine.js'
+import { match, nextQuestion, plan, said, mechanicNote } from './engine.js'
 import { firstMessage, readReply, FORCE, askPrompt, lookupPrompt } from './agent.js'
 import { playSound, stopSound } from './sounds.js'
 import { createStore } from './store.js'
-import { createCar } from './car3d.js'
+import { use } from './device.js'
+import { lookup as govLookup, known, goodVin, fromVin } from './records.js'
+import { pack, unpack } from './share.js'
+import { listenToCar } from './listen.js'
+import { understand, dangerFor, isReady, ready, warmUp } from './understand.js'
+import { CHECKS } from './know.js'
 import * as V from './views.js'
 
-const $ = id => document.getElementById(id), panel = $('panel'), use = name => self.claude?.use ? self.claude.use(name).catch(() => null) : Promise.resolve(null)
+const $ = id => document.getElementById(id), panel = $('panel')
 const WAIT_MS = 70000, PHOTO_PX = 1280, VIEWS = ['home', 'lights', 'sounds', 'parts', 'car', 'emergency', 'sources'], WITH_CAR = ['home', 'parts', 'car']
-const FRESH = { mode: null, problem: null, words: '', draft: '', answers: [], results: {}, at: 0, danger: null, note: '', hist: [], ask: null, reply: null, extra: [], id: null, busy: false, keep: null, look: null, fq: '', ans: '' }
-let S = { ...FRESH, view: 'home', light: null, part: null, sos: '', photo: null }
+const FRESH = { mode: null, problem: null, words: '', draft: '', answers: [], results: {}, at: 0, danger: null, note: '', hist: [], ask: null, reply: null, extra: [], id: null, busy: false, keep: null, look: null, fq: '', ans: '', more: false }
+let S = { ...FRESH, view: 'home', light: null, part: null, sos: '', photo: null, rec: null, hear: { when: 'noise' }, vin: '', vinSay: '' }
 let can = {}, api = {}, photo = null, call = null, car = null, carFailed = false, listening = false
 const store = createStore(() => { paint(); set({}); draw() })
 const set = next => { S = { ...S, ...next, power: store.get().car.power } }
@@ -30,7 +35,7 @@ const note = p => mechanicNote({ words: S.words, title: p.title, details: S.mode
 
 const screen = () => {
   const st = store.get()
-  if (S.view !== 'home') return { lights: () => V.lights(S, can), sounds: V.sounds, parts: () => V.parts(S, can), car: () => V.garage(S, can, st), emergency: () => V.emergency(S, can), sources: V.sources }[S.view]()
+  if (S.view !== 'home') return { lights: () => V.lights(S, can), sounds: () => V.sounds(S), parts: () => V.parts(S, can), car: () => V.garage(S, can, st), emergency: () => V.emergency(S, can), sources: V.sources }[S.view]()
   if (S.busy) return V.thinking(S)
   if (S.mode === 'pick') return V.choose(S, S.pick, S.pickTitle)
   if (S.ask) return V.question(S, S.ask, can)
@@ -42,9 +47,18 @@ const screen = () => {
 const aim = () => {
   if (!car) return
   $('hint').style.opacity = S.view === 'home' && !S.mode ? 1 : 0
-  if (S.view === 'parts') return S.part ? car.focus(S.part, PARTS[S.part][0]) : car.reset()
+  if (S.view === 'parts') { car.setMood(0); return S.part ? car.focus(S.part, PARTS[S.part][0]) : car.reset() }
   const p = S.view === 'home' && !S.busy ? current() : null, c = p && V.checkOf(S, p.steps[S.at])
   c?.part ? car.focus(c.part, PARTS[c.part]?.[0] || 'Hood') : car.reset()
+  car.setMood(S.view === 'emergency' ? 2 : p ? p.sev : S.view === 'home' && S.danger ? 2 : 0)
+}
+// Tell the scene which part of the window is free, so the car sits beside the words and never behind them.
+let lastInset = ''
+const layout = () => {
+  const b = document.body, home = S.view === 'home' && !S.mode && !S.busy; b.dataset.view = S.view; b.classList.toggle('busy', !home)
+  if (!car) return
+  const r = panel.getBoundingClientRect(), next = phone() ? { left: 0, right: 0, bottom: home ? Math.max(0, $('stage').clientHeight - r.top - 26) : 0 } : { left: home ? innerWidth * 0.33 : r.right, right: 0, bottom: home ? 40 : 30 }
+  const key = Object.values(next).map(v => Math.round(v / 24)).join(); if (key !== lastInset) { lastInset = key; car.setInset(next) }
 }
 // Redrawing replaces the buttons, so find the same one again: people using a keyboard or screen reader keep their place.
 const placeOf = el => el === panel || !panel.contains(el) ? null : el.id ? `#${CSS.escape(el.id)}` : el.dataset.act ? `[data-act="${el.dataset.act}"]${['id', 'r', 'i'].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join('')}` : null
@@ -60,15 +74,16 @@ const draw = ({ top = false, focus = false } = {}) => {
   document.body.classList.toggle('nocar', !WITH_CAR.includes(S.view) || carFailed)
   document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === `#${S.view}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
   $('mic')?.classList.toggle('on', listening)
-  if (top) toTop(); else panel.scrollTop = y
+  layout(); if (top) toTop(); else panel.scrollTop = y
   if (focus) panel.focus({ preventScroll: true }); else if (inside) refocus(place, sel)
 }
 const phone = () => matchMedia('(max-width:900px)').matches
 const toTop = () => { panel.scrollTop = 0; if (phone()) scrollTo({ top: 0 }) }
-const show = next => { stopSound(); api.tts?.stop?.(); if (listening) api.dictation.stop(); set(next); draw({ top: true, focus: true }); aim() }
+const show = next => { stopSound(); document.body.classList.remove('redraw'); api.tts?.stop?.(); if (listening) api.dictation.stop(); set(next); draw({ top: true, focus: true }); aim() }
 // For answers that arrive late: if they have moved to another tab, keep the result for when they come back instead of pulling them away.
 const land = next => S.view === 'home' ? show(next) : set(next)
-const stopCall = () => { call?.abort(); call = null }
+let asked = 0
+const stopCall = () => { call?.abort(); call = null; asked++ }
 
 // ---- saving
 const save = () => {
@@ -82,9 +97,9 @@ const save = () => {
 // ---- the built-in questions
 const local = (problem, answers = [], more = {}) => { stopCall(); set({ ...more, mode: 'local', problem, answers, ask: null, reply: null, keep: null, busy: false, results: {}, at: 0 }); if (current()) save(); land({}) }
 const guess = more => {
-  const hits = match(S.words), all = Object.keys(PROBLEMS)
-  if (hits.length) return local(hits[0], [], more)
-  land({ ...more, busy: false, ask: null, mode: 'pick', pick: S.danger && all.includes(S.danger.id) ? [S.danger.id, ...all.filter(x => x !== S.danger.id)] : all, pickTitle: "Which is closest to what's happening?" })
+  const read = S.words ? understand(S.words) : null, all = Object.keys(PROBLEMS), first = [...new Set([...(all.includes(S.danger?.id) ? [S.danger.id] : []), ...(read?.ids || match(S.words)), ...all])]
+  if (read?.sure) return local(read.ids[0], [], more)
+  land({ ...more, busy: false, ask: null, mode: 'pick', pick: first, pickTitle: "Which is closest to what's happening?" })
 }
 // An update that failed or was skipped puts back the plan they already had.
 const putBack = note => { const k = S.keep; stopCall(); land({ ...k.was, keep: null, busy: false, ask: null, note }) }
@@ -115,8 +130,10 @@ const ask = async hist => {
     guess({ note: e?.code === 'rate_limited' ? 'The agent is busy, so here are the built-in questions.' : "The agent didn't answer, so here are the built-in questions." })
   } finally { clearTimeout(timer) }
 }
-const begin = words => {
-  set({ ...FRESH, words, danger: dangerIn(words) })
+const begin = async words => {
+  const mine = ++asked
+  if (!isReady()) { set({ ...FRESH, words, danger: dangerFor(words), busy: true }); show({}); await ready(); if (mine !== asked || !S.busy) return }
+  set({ ...FRESH, words, danger: dangerFor(words) })
   if (api.sample) return ask([{ role: 'user', content: firstMessage(words, store.get().car, !!photo) }])
   guess({})
 }
@@ -161,6 +178,32 @@ const copy = async b => {
 }
 const saveFile = async b => {
   try { await api.downloads.save({ filename: 'first-look-car-notes.txt', data: note(current()) }); b.textContent = 'Saved' } catch (e) { if (e?.code !== 'declined') b.textContent = "Couldn't save. Copy it instead" }
+}
+const records = async () => {
+  const c = store.get().car; if (!known(c)) return
+  const key = [c.year, c.make, c.model].join('|').toLowerCase(); if (S.rec?.busy) return
+  set({ rec: { key, busy: true } }); if (['home', 'car'].includes(S.view)) draw()
+  let rec; try { rec = { key, ...await govLookup(c) } } catch { rec = { key, failed: true } }
+  if (S.rec?.key !== key) return; set({ rec }); if (['home', 'car'].includes(S.view)) draw()
+}
+const readVin = async () => {
+  const vin = $('vin').value.trim(); set({ vin }); const tell = vinSay => { set({ vinSay }); draw() }
+  if (!goodVin(vin)) return tell('A VIN is 17 letters and numbers, and never has I, O or Q.')
+  tell('Reading it…')
+  try { const c = await fromVin(vin); if (!c) return tell("That VIN didn't match a car. Check it and try again."); store.setCar({ ...store.get().car, ...c }); set({ rec: null }); tell(`Got it: ${c.year} ${c.make} ${c.model}.`); records() } catch { tell("Couldn't check it right now. You can type the car in below.") }
+}
+const share = async b => {
+  const url = `${location.origin}${location.pathname}#plan=${pack(S)}`
+  try { if (navigator.share && phone()) return await navigator.share({ title: 'First Look', text: `Can you look at this? ${current().title}`, url }) } catch (e) { if (e?.name === 'AbortError') return }
+  try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied. Send it to anyone'; $('live').textContent = 'Link copied' } catch { prompt('Copy this link', url) }
+}
+// ---- listen to the car
+let hearing = null
+const hear = async () => {
+  stopSound(); const when = S.hear.when || 'noise'; let mine
+  try {
+    mine = hearing = await listenToCar({ seconds: 6, when, scope: () => $('scope'), onState: x => { if (hearing && hearing !== mine && mine) return; set({ hear: { when, ...x } }); if (S.view === 'sounds') draw() } })
+  } catch (e) { set({ hear: { when, say: e?.name === 'NotAllowedError' ? 'The microphone is off for this page. Turn it on, or match it by ear below.' : "Couldn't use a microphone here. Match it by ear below." } }); if (S.view === 'sounds') draw() }
 }
 const lookup = async () => {
   const c = store.get().car, p = S.view === 'home' && current()
@@ -208,6 +251,7 @@ const ACT = {
   part: b => { if (b.dataset.id && car) { car.focus(b.dataset.id, PARTS[b.dataset.id][0]); if (phone()) scrollTo({ top: 0, behavior: 'smooth' }) } }, showpart: b => { set({ part: b.dataset.id }); show({}) },
   light(b) { set({ light: b.dataset.id }); draw(); $('lightinfo')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, fromlight: b => { const l = LIGHTS.find(x => x.id === b.dataset.id); jump('light', l.pick) },
   sound: b => sound(b.dataset.id, b), fromsound: b => { const s = SOUNDS.find(x => x.id === b.dataset.id); jump(s.p, s.a) },
+  hear, hearstop: () => hearing?.stop(), hearwhen: b => { set({ hear: { when: b.dataset.id } }); draw() }, records, share, more: () => { set({ more: true }); draw() },
   sos: b => show({ sos: b.dataset.id }), copy, save: saveFile, lookup, refine, speak, mic, photo: pickPhoto, nophoto: () => { photo = null; set({ photo: null }); draw() },
   paint: b => { store.setCar({ ...store.get().car, paint: b.dataset.id }); paint(); draw() }, open: b => openCase(b.dataset.id), drop: b => { store.dropCase(b.dataset.id); draw() }
 }
@@ -217,14 +261,22 @@ const jump = (problem, a) => { history.replaceState(null, '', '#home'); set({ ..
 panel.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) ACT[b.dataset.act]?.(b) })
 panel.addEventListener('submit', e => {
   e.preventDefault()
+  if (e.target.id === 'vinform') return readVin()
   if (e.target.id === 'askform') { const w = $('words').value.trim(); if (!w && !photo) return $('words').focus(); return begin(w) }
   followUp()
 })
-panel.addEventListener('input', e => { if (e.target.id === 'words') S = { ...S, draft: e.target.value }; if (e.target.id === 'fq') S = { ...S, fq: e.target.value }; if (e.target.dataset.car) { store.setCar({ ...store.get().car, [e.target.dataset.car]: e.target.value }); set({ look: null }) } })
+panel.addEventListener('input', e => { if (e.target.id === 'words') S = { ...S, draft: e.target.value }; if (e.target.id === 'fq') S = { ...S, fq: e.target.value }; if (e.target.dataset.car) { store.setCar({ ...store.get().car, [e.target.dataset.car]: e.target.value }); set({ look: null, rec: null }) } })
 panel.addEventListener('change', e => { if (e.target.id === 'c-power') draw() })
 panel.addEventListener('keydown', e => { if (e.target.id === 'words' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit() } })
 
-const route = () => { const v = location.hash.slice(1); show({ view: VIEWS.includes(v) ? v : 'home', sos: v === 'emergency' ? S.sos : '' }) }
+const openLink = () => {
+  const m = location.hash.match(/^#plan=(.+)$/); if (!m) return false
+  const x = unpack(m[1], { problems: PROBLEMS, checks: CHECKS, danger: dangerFor }); history.replaceState(null, '', '#home'); if (!x) return false
+  set({ ...FRESH, view: 'home', words: x.words, danger: x.danger }); local(x.problem, x.answers); set({ results: x.results }); draw(); aim()
+  if (!x.danger) ready().then(() => { const danger = dangerFor(x.words); if (danger && S.words === x.words && !S.danger) { set({ danger }); draw(); aim() } }) // the reader may still be loading; it can only add a warning
+  return true
+}
+const route = () => { if (openLink()) return; hearing?.stop(true); const v = location.hash.slice(1); show({ view: VIEWS.includes(v) ? v : 'home', sos: v === 'emergency' ? S.sos : '' }) }
 addEventListener('hashchange', route)
 document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); restart() })
 $('nav').addEventListener('click', e => { if (e.target.closest('a')?.getAttribute('href') === location.hash) route() })
@@ -232,24 +284,22 @@ $('nav').addEventListener('click', e => { if (e.target.closest('a')?.getAttribut
 const boot = saved => {
   if (saved?.S) { const { busy, keep: _keep, ...x } = saved.S; S = { ...S, ...x, photo: null, busy: false }; if (busy) S = { ...S, ...FRESH, draft: S.words } }
   const v = location.hash.slice(1); if (VIEWS.includes(v)) set({ view: v })
-  set({}); draw()
+  set({}); draw(); openLink()
 }
 self.claude?.hot?.snapshot?.(() => ({ S: { ...S, photo: null } }))
 self.claude?.hot?.ready ? self.claude.hot.ready(boot) : boot(self.claude?.hot?.data)
 
 // ---- the car comes after the words, so a slow connection never holds up the help
-const THREE_FILE = 'three@0.160.0/build/three.min.js', THREE_HASH = 'sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O'
-const load = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src, integrity: THREE_HASH, crossOrigin: 'anonymous', onload: ok, onerror: no })))
-const noCar = () => { carFailed = true; document.body.classList.add('flat'); $('app').style.gridTemplateColumns = 'minmax(0,1fr)'; $('stage').hidden = true; draw() }
+const noCar = () => { carFailed = true; document.body.classList.add('flat'); draw() }
 const wireCar = () => {
-  paint(); aim()
+  paint(); layout(); S.view === 'home' && !S.mode ? car.intro() : aim()
   car.onPick(id => { $('hint').style.opacity = 0; if (id && PARTS[id]) { if (S.view !== 'parts') { history.pushState(null, '', '#parts'); set({ view: 'parts' }) } show({ part: id }) } })
   let xr = false; $('xray').onclick = () => { xr = !xr; car.setXray(xr); $('xray').setAttribute('aria-pressed', xr) }
   $('hoodbtn').onclick = () => { const on = !car.isHoodOpen(); car.openHood(on); $('hoodbtn').setAttribute('aria-pressed', on) }
   $('zin').onclick = () => car.zoom(0.8); $('zout').onclick = () => car.zoom(1.25); $('whole').onclick = () => { car.reset(); $('hoodbtn').setAttribute('aria-pressed', false) }
 }
-load(`https://unpkg.com/${THREE_FILE}`).catch(() => load(`https://cdn.jsdelivr.net/npm/${THREE_FILE}`))
-  .then(() => { car = createCar($('stage')); car ? wireCar() : noCar() }).catch(e => { console.warn('First Look is running without the 3D car:', e?.message || 'it did not load'); noCar() })
+import('./car3d.js').then(m => m.createCar($('stage'))).then(c => { car = c; c ? wireCar() : noCar() }).catch(e => { console.warn('First Look is running without the 3D car:', e?.message || 'it did not load'); noCar() })
+addEventListener('resize', () => { lastInset = ''; layout() })
 
 // ---- extras that depend on where the page is open
 const enable = (more, namespaces) => { can = { ...can, ...more }; api = { ...api, ...namespaces }; if (!(S.view === 'home' && S.busy)) draw() }
@@ -265,4 +315,6 @@ use('dictation').then(d => {
   enable({ mic: true }, { dictation: d })
 })
 store.connect(use)
+warmUp()
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !self.claude) navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode is off:', e?.message))
 if (new URLSearchParams(location.search).has('debug')) self.firstLook = { state: () => S, get car() { return car } }

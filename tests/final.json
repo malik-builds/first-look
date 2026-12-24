@@ -1,0 +1,1429 @@
+[
+ {
+  "t": "went to leave practice and it just goes click click click click, dash lights flicker",
+  "p": "start",
+  "alt": [
+   "elec"
+  ],
+  "danger": false
+ },
+ {
+  "t": "car cranks n cranks but never catches, had like a quarter tank",
+  "p": "start",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "turn the key and literally nothing, no sound, but radio still works",
+  "p": "start",
+  "alt": [
+   "elec"
+  ],
+  "danger": false
+ },
+ {
+  "t": "only starts if i wiggle the shifter or put it in neutral",
+  "p": "start",
+  "alt": [
+   "gear"
+  ],
+  "danger": false
+ },
+ {
+  "t": "think i flooded it?? been cranking forever and now i can smell raw gas pretty strong under the hood",
+  "p": "start",
+  "alt": [
+   "smell"
+  ],
+  "danger": true
+ },
+ {
+  "t": "After I fill up with gas, it takes three or four tries before the engine finally catches.",
+  "p": "start",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "When I hold the key in the start position there is one loud clunk from the engine area and then silence.",
+  "p": "start",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "I tried to jump it with my roommate's cables and they threw a big shower of sparks and started melting.",
+  "p": "start",
+  "alt": [
+   "elec"
+  ],
+  "danger": true
+ },
+ {
+  "t": "dead in the school parking lot, jump didnt help",
+  "p": "start",
+  "alt": [
+   "elec"
+  ],
+  "danger": false
+ },
+ {
+  "t": "Key turns. Nothing.",
+  "p": "start",
+  "alt": [
+   "elec"
+  ],
+  "danger": false
+ },
+ {
+  "t": "check engine light is blinking at me and the car is kinda jerking",
+  "p": "light",
+  "alt": [
+   "power",
+   "shake"
+  ],
+  "danger": true
+ },
+ {
+  "t": "little red oil can thing just popped up on the dash while im driving",
+  "p": "light",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "yellow engine symbol came on after i got gas, car drives totally normal",
+  "p": "light",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "theres an orange horseshoe w an exclamation point on my dash whats that",
+  "p": "light",
+  "alt": [
+   "tire"
+  ],
+  "danger": false
+ },
+ {
+  "t": "red thermometer looking light just came on wtf",
+  "p": "light",
+  "alt": [
+   "hot"
+  ],
+  "danger": true
+ },
+ {
+  "t": "The ABS light has been on for a week, but the brakes still feel the same as always.",
+  "p": "light",
+  "alt": [
+   "brakes"
+  ],
+  "danger": false
+ },
+ {
+  "t": "The airbag light stays on all the time after I moved the passenger seat to vacuum.",
+  "p": "light",
+  "alt": [
+   "elec"
+  ],
+  "danger": false
+ },
+ {
+  "t": "Wrench symbol, just came on.",
+  "p": "light",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "engine light flashing on the highway rn",
+  "p": "light",
+  "alt": [
+   "power"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Red oil light flickers at stop signs.",
+  "p": "light",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "pedal goes almost to the floor before it does anything",
+  "p": "brakes",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "grinding like metal on metal every time i slow down, been a week or so",
+  "p": "brakes",
+  "alt": [
+   "noise"
+  ],
+  "danger": true
+ },
+ {
+  "t": "squeaks when i brake in the morning but then goes away after a couple stops",
+  "p": "brakes",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "had to pump the brake like 3 times to stop at the light, almost rear ended somebody",
+  "p": "brakes",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "steering wheel shimmys when i brake from like 65",
+  "p": "brakes",
+  "alt": [
+   "shake"
+  ],
+  "danger": false
+ },
+ {
+  "t": "The car pulls slightly to the left when I press the brake, but it drives straight the rest of the time.",
+  "p": "brakes",
+  "alt": [
+   "steer"
+  ],
+  "danger": false
+ },
+ {
+  "t": "The brake pedal has become extremely hard to push and it takes much longer to stop than it did yesterday.",
+  "p": "brakes",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "It doesn't stop like it used to.",
+  "p": "brakes",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "front wheel smoking after i parked",
+  "p": "brakes",
+  "alt": [
+   "smell",
+   "hot"
+  ],
+  "danger": true
+ },
+ {
+  "t": "chirpy squeal till i touch the brake pedal",
+  "p": "brakes",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "temp needle all the way in the red and im stuck in traffic",
+  "p": "hot",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "steams pouring out from under my hood what do i do",
+  "p": "hot",
+  "alt": [
+   "leak"
+  ],
+  "danger": true
+ },
+ {
+  "t": "needle creeps up a little past the middle in the drive thru, goes right back down once im moving",
+  "p": "hot",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "it overheated yesterday i let it cool n drove home, do i just keep adding water",
+  "p": "hot",
+  "alt": [
+   "leak"
+  ],
+  "danger": true
+ },
+ {
+  "t": "how do i check the coolant its been a hot week and i have a road trip",
+  "p": "hot",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The temperature gauge never gets past the cold mark, even after half an hour of driving.",
+  "p": "hot",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The gauge climbed to H on the highway and then the heater started blowing cold air.",
+  "p": "hot",
+  "alt": [
+   "ac"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Boiling sound from the coolant tank after I parked.",
+  "p": "hot",
+  "alt": [
+   "noise",
+   "leak"
+  ],
+  "danger": true
+ },
+ {
+  "t": "H. Needle's at H.",
+  "p": "hot",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "coolant bottle a bit under the low line",
+  "p": "hot",
+  "alt": [
+   "leak"
+  ],
+  "danger": false
+ },
+ {
+  "t": "whole car vibrates once i hit 60 but under that its smooth",
+  "p": "shake",
+  "alt": [
+   "tire"
+  ],
+  "danger": false
+ },
+ {
+  "t": "front got super wobbly like the wheels gonna fall off after my buddy changed the tire",
+  "p": "shake",
+  "alt": [
+   "tire",
+   "steer"
+  ],
+  "danger": true
+ },
+ {
+  "t": "shakes at red lights, stops if i put it in neutral",
+  "p": "shake",
+  "alt": [
+   "power"
+  ],
+  "danger": false
+ },
+ {
+  "t": "hit a pothole now the steering wheel does a lil jiggle on the freeway",
+  "p": "shake",
+  "alt": [
+   "tire",
+   "steer"
+  ],
+  "danger": false
+ },
+ {
+  "t": "the seat buzzes at like 45 not the wheel just my seat",
+  "p": "shake",
+  "alt": [
+   "tire"
+  ],
+  "danger": false
+ },
+ {
+  "t": "There is a violent shaking in the front end after I hit a bump at highway speed, and it only stops if I slow way down.",
+  "p": "shake",
+  "alt": [
+   "steer"
+  ],
+  "danger": true
+ },
+ {
+  "t": "The car shudders when I accelerate uphill, but cruising on flat road feels normal.",
+  "p": "shake",
+  "alt": [
+   "power",
+   "gear"
+  ],
+  "danger": false
+ },
+ {
+  "t": "Feels like rumble strips on a smooth road, way worse every mile.",
+  "p": "shake",
+  "alt": [
+   "tire"
+  ],
+  "danger": true
+ },
+ {
+  "t": "wobble + clunking from one wheel, lug nuts feel loose",
+  "p": "shake",
+  "alt": [
+   "noise",
+   "tire"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Coffee ripples in the cupholder at idle.",
+  "p": "shake",
+  "alt": [
+   "power"
+  ],
+  "danger": false
+ },
+ {
+  "t": "theres a few drops of green stuff on the driveway under the front",
+  "p": "leak",
+  "alt": [
+   "hot"
+  ],
+  "danger": false
+ },
+ {
+  "t": "gas dripping under the back by the tank i can smell it",
+  "p": "leak",
+  "alt": [
+   "smell"
+  ],
+  "danger": true
+ },
+ {
+  "t": "my driveway has a brown spot where i park n it keeps getting bigger",
+  "p": "leak",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "oily stuff running down the inside of my back tire and the brake pedal feels squishy",
+  "p": "leak",
+  "alt": [
+   "brakes"
+  ],
+  "danger": true
+ },
+ {
+  "t": "passenger floor is soaked and it didnt even rain",
+  "p": "leak",
+  "alt": [
+   "ac"
+  ],
+  "danger": false
+ },
+ {
+  "t": "I noticed reddish fluid under the middle of the car, and I have to add some about once a month.",
+  "p": "leak",
+  "alt": [
+   "gear",
+   "steer"
+  ],
+  "danger": false
+ },
+ {
+  "t": "A large pool of coolant spread under the car within a minute of shutting it off, and the tank is now empty.",
+  "p": "leak",
+  "alt": [
+   "hot"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Slow drips by the engine, black and slick.",
+  "p": "leak",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "fuel puddle under my car at the gas station",
+  "p": "leak",
+  "alt": [
+   "smell"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Trunk's full of water again.",
+  "p": "leak",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "whole inside smells like exhaust and im getting a headache",
+  "p": "smell",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "smells like burnt plastic and theres a lil smoke comin out the dash",
+  "p": "smell",
+  "alt": [
+   "elec"
+  ],
+  "danger": true
+ },
+ {
+  "t": "smells like pancake syrup when i turn the heat on",
+  "p": "smell",
+  "alt": [
+   "leak",
+   "hot",
+   "ac"
+  ],
+  "danger": false
+ },
+ {
+  "t": "reeks of rotten eggs when i floor it",
+  "p": "smell",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "why does my car smell like gas every time i get in it even when i didnt just fill up",
+  "p": "smell",
+  "alt": [
+   "leak"
+  ],
+  "danger": true
+ },
+ {
+  "t": "There is a burning oil smell after long drives, but I do not see any smoke or drips.",
+  "p": "smell",
+  "alt": [
+   "leak"
+  ],
+  "danger": false
+ },
+ {
+  "t": "When I opened the hood to find the burning smell, I saw small flames near the battery.",
+  "p": "smell",
+  "alt": [
+   "elec"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Gym sock smell from the vents.",
+  "p": "smell",
+  "alt": [
+   "ac"
+  ],
+  "danger": false
+ },
+ {
+  "t": "strong gas smell in the cabin rn, windows down",
+  "p": "smell",
+  "alt": [
+   "leak"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Crayons. It smells like crayons in here.",
+  "p": "smell",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "super loud like a lawnmower all of a sudden, sounds like its coming from the muffler",
+  "p": "noise",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "squeals like a pig when i first start it up then quits",
+  "p": "noise",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "clunk clunk over every speed bump",
+  "p": "noise",
+  "alt": [
+   "shake"
+  ],
+  "danger": false
+ },
+ {
+  "t": "ticking that gets faster when i rev it, oil is full i checked",
+  "p": "noise",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "engine started knocking real loud like someones in there with a hammer",
+  "p": "noise",
+  "alt": [
+   "power"
+  ],
+  "danger": true
+ },
+ {
+  "t": "I hear a rapid clicking from the front wheels whenever I turn tightly in a parking lot.",
+  "p": "noise",
+  "alt": [
+   "steer"
+  ],
+  "danger": false
+ },
+ {
+  "t": "There is a humming that gets louder with speed and changes when I lean into a curve.",
+  "p": "noise",
+  "alt": [
+   "tire"
+  ],
+  "danger": false
+ },
+ {
+  "t": "Rattle underneath, like a can of pennies.",
+  "p": "noise",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "loud bang then metal scraping on the road",
+  "p": "noise",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "whistle when i speed up",
+  "p": "noise",
+  "alt": [
+   "power"
+  ],
+  "danger": false
+ },
+ {
+  "t": "just died on me in the middle of an intersection and wont go",
+  "p": "power",
+  "alt": [
+   "start"
+  ],
+  "danger": true
+ },
+ {
+  "t": "gas pedal stuck down and it kept speeding up had to throw it in neutral",
+  "p": "power",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "no guts going uphill, floor it and it barely does 40",
+  "p": "power",
+  "alt": [
+   "gear"
+  ],
+  "danger": false
+ },
+ {
+  "t": "keeps stalling at red lights w people honking behind me",
+  "p": "power",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "bogs down for a sec when i hit the gas then it goes",
+  "p": "power",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The engine cut out on the highway and I lost power steering while I was coasting to the shoulder.",
+  "p": "power",
+  "alt": [
+   "steer",
+   "elec"
+  ],
+  "danger": true
+ },
+ {
+  "t": "My gas mileage has dropped and the engine feels sluggish compared with last semester.",
+  "p": "power",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "Sputters a bit under a quarter tank.",
+  "p": "power",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "shut off on the freeway. twice.",
+  "p": "power",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "Feels like it's holding its breath when I hit the gas.",
+  "p": "power",
+  "alt": [
+   "gear"
+  ],
+  "danger": false
+ },
+ {
+  "t": "steering got crazy heavy outta nowhere i can barely turn into a parking spot",
+  "p": "steer",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "drifts to the right if i let go of the wheel",
+  "p": "steer",
+  "alt": [
+   "tire"
+  ],
+  "danger": false
+ },
+ {
+  "t": "i can turn the wheel like 3 inches each way before the car actually does anything",
+  "p": "steer",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "groans when i crank the wheel all the way",
+  "p": "steer",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "my wheel isnt straight anymore when im driving straight, i tapped a curb",
+  "p": "steer",
+  "alt": [
+   "tire"
+  ],
+  "danger": false
+ },
+ {
+  "t": "The steering wheel jerked and then went loose in my hands, and the front tires now point in different directions.",
+  "p": "steer",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "The steering feels a bit stiff for the first minute on cold mornings and then it is fine.",
+  "p": "steer",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "Takes both arms to turn it now.",
+  "p": "steer",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "power steering fluid low again",
+  "p": "steer",
+  "alt": [
+   "leak"
+  ],
+  "danger": false
+ },
+ {
+  "t": "wheel locks up mid turn",
+  "p": "steer",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "came out to the lot and my tire is completly flat on the ground",
+  "p": "tire",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "theres a bubble on the side of my tire like a golf ball",
+  "p": "tire",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "gotta put air in the same tire every week",
+  "p": "tire",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "nail in my tire but its not losing air, checked it 2 days in a row",
+  "p": "tire",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "tire blew on the interstate, its just strips of rubber now",
+  "p": "tire",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "The inside edge of my front tires is wearing down faster than the outside.",
+  "p": "tire",
+  "alt": [
+   "steer"
+  ],
+  "danger": false
+ },
+ {
+  "t": "I can see metal wires poking through the rubber on my rear tire.",
+  "p": "tire",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "air pressure says 28, door says 33",
+  "p": "tire",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "Riding on the rim.",
+  "p": "tire",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "Small spare's been on for a week.",
+  "p": "tire",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "ac blows hot air only n its 98 out",
+  "p": "ac",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "heat only works when im moving, sitting at lights it goes cold",
+  "p": "ac",
+  "alt": [
+   "hot"
+  ],
+  "danger": false
+ },
+ {
+  "t": "fan only works on the highest setting",
+  "p": "ac",
+  "alt": [
+   "elec"
+  ],
+  "danger": false
+ },
+ {
+  "t": "air only comes out the feet vents no matter what i pick",
+  "p": "ac",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "hot on the driver side cold on the passenger side wth",
+  "p": "ac",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The air conditioning is cold for ten minutes and then turns warm until I shut the car off for a while.",
+  "p": "ac",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "When I switch on the heater, smoke comes out of the vents and it smells like wiring.",
+  "p": "ac",
+  "alt": [
+   "smell",
+   "elec"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Nothing comes out of the vents.",
+  "p": "ac",
+  "alt": [
+   "elec"
+  ],
+  "danger": false
+ },
+ {
+  "t": "turn ac on, belt screams and smoke rolls out the hood",
+  "p": "ac",
+  "alt": [
+   "noise",
+   "smell"
+  ],
+  "danger": true
+ },
+ {
+  "t": "Vents click behind the glovebox.",
+  "p": "ac",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "put it in drive and it just revs, doesnt move at all",
+  "p": "gear",
+  "alt": [
+   "power"
+  ],
+  "danger": true
+ },
+ {
+  "t": "slams into gear every time i go from park to reverse",
+  "p": "gear",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "parked it in P and it still rolled down the driveway",
+  "p": "gear",
+  "alt": [
+   "brakes"
+  ],
+  "danger": true
+ },
+ {
+  "t": "stuck in park wont come out even w my foot on the brake",
+  "p": "gear",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "revs jump up for a sec between 2nd and 3rd before it grabs",
+  "p": "gear",
+  "alt": [
+   "power"
+  ],
+  "danger": false
+ },
+ {
+  "t": "My manual transmission grinds whenever I shift into third, but the other gears are fine.",
+  "p": "gear",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "I lost all forward gears at a stoplight, and now only reverse works.",
+  "p": "gear",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "Clutch pedal fell to the floor. Stuck there.",
+  "p": "gear",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "takes 3 secs to go into drive in the morning",
+  "p": "gear",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "won't shift past second",
+  "p": "gear",
+  "alt": [
+   "power"
+  ],
+  "danger": false
+ },
+ {
+  "t": "battery dead every morning even tho i just bought a new one",
+  "p": "elec",
+  "alt": [
+   "start"
+  ],
+  "danger": false
+ },
+ {
+  "t": "driver window is stuck down and its supposed to rain",
+  "p": "elec",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "all my lights cut out driving home last night, headlights dash everything",
+  "p": "elec",
+  "alt": [
+   "power"
+  ],
+  "danger": true
+ },
+ {
+  "t": "radio cuts out everytime i hit a bump",
+  "p": "elec",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "battery looks like its puffed up on the sides n smells like eggs",
+  "p": "elec",
+  "alt": [
+   "smell"
+  ],
+  "danger": true
+ },
+ {
+  "t": "The headlights dim whenever I stop at a light and brighten again when I press the gas.",
+  "p": "elec",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "I saw sparks jump from the wires under the dashboard when I plugged in my phone charger.",
+  "p": "elec",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "Blinker's going double speed.",
+  "p": "elec",
+  "alt": [
+   "light"
+  ],
+  "danger": false
+ },
+ {
+  "t": "both headlights out, its dark, im on a back road",
+  "p": "elec",
+  "alt": [],
+  "danger": true
+ },
+ {
+  "t": "needs a jump every couple days",
+  "p": "elec",
+  "alt": [
+   "start"
+  ],
+  "danger": false
+ },
+ {
+  "t": "service due soon message popped up is my car about to die",
+  "p": "light",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "water dripping out my tailpipe on cold mornings, clear no smell",
+  "p": "leak",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "hood was steaming a lil after i drove thru a huge puddle, temp gauge is normal",
+  "p": "hot",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "clear water dripping under the passenger side after i run the ac",
+  "p": "leak",
+  "alt": [
+   "ac"
+  ],
+  "danger": false
+ },
+ {
+  "t": "ticking sound from the engine after i shut it off, slows down as it cools",
+  "p": "noise",
+  "alt": [
+   "hot"
+  ],
+  "danger": false
+ },
+ {
+  "t": "fan keeps running for a min after i turn the car off and take the key out",
+  "p": "noise",
+  "alt": [
+   "hot"
+  ],
+  "danger": false
+ },
+ {
+  "t": "brakes made an awful scraping noise first stop after it rained all night then totally fine",
+  "p": "brakes",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "brake pedal buzzed n made a crunchy noise when i slammed on it on ice, fine since",
+  "p": "brakes",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "new brake pads smell a lil burnt first day, shop said thats just them breaking in",
+  "p": "brakes",
+  "alt": [
+   "smell"
+  ],
+  "danger": false
+ },
+ {
+  "t": "smells like burning dust first time i turned the heater on this winter, gone in 5 min",
+  "p": "smell",
+  "alt": [
+   "ac"
+  ],
+  "danger": false
+ },
+ {
+  "t": "tire light came on this mornin cuz it got super cold, all 4 are just a couple psi low",
+  "p": "tire",
+  "alt": [
+   "light"
+  ],
+  "danger": false
+ },
+ {
+  "t": "key wont turn at all and the steering wheel is locked, i parked w the wheels against the curb",
+  "p": "start",
+  "alt": [
+   "steer"
+  ],
+  "danger": false
+ },
+ {
+  "t": "it wont shift out of park unless i press the brake, is that broken",
+  "p": "gear",
+  "alt": [
+   "brakes"
+  ],
+  "danger": false
+ },
+ {
+  "t": "car beeps like crazy at me when i open the door, my headlights were still on",
+  "p": "elec",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "key fob stopped working, gotta use the actual key like its 1995",
+  "p": "elec",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "fog blowin out of the vents when ac is on max, its like a cold cloud no smell",
+  "p": "ac",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "car rocks side to side when a semi blows past me",
+  "p": "shake",
+  "alt": [
+   "steer"
+  ],
+  "danger": false
+ },
+ {
+  "t": "whole thing shakes on this one gravel road by my house but is smooth everywhere else",
+  "p": "shake",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "borrowed moms new car and the engine shut off at the red light then came back on when i let off the brake",
+  "p": "power",
+  "alt": [
+   "start"
+  ],
+  "danger": false
+ },
+ {
+  "t": "car feels slower w 4 friends and all our bags in it",
+  "p": "power",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "scared it was dead but i just wasnt pushin the brake when i hit the start button",
+  "p": "start",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "temp needle sits right in the middle all day, should it be lower",
+  "p": "hot",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "hood feels hot enough to fry an egg after a long drive but the gauge is normal",
+  "p": "hot",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "spilled a few drops of gas on my shoe at the pump now my car kinda smells",
+  "p": "smell",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "puddle under my car but its just where the snow melted off",
+  "p": "leak",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "got brand new tires and theres tiny rubber hairs sticking out all over them",
+  "p": "tire",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "dome light slowly fades out instead of shutting off right away",
+  "p": "elec",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "engine gets loud and it holds a lower gear goin down a steep hill",
+  "p": "gear",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "all the dash lights turn on for a sec when i start it then go away",
+  "p": "light",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "wheel nudges me back when i drift over the line in my aunts suv, lane keep thing i guess",
+  "p": "steer",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The maintenance reminder came on right after my oil change, and I think they forgot to reset it.",
+  "p": "light",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "After sitting for a week in the rain, the car felt stuck for a second and then broke free with a pop when I pulled away.",
+  "p": "brakes",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "There is a thin layer of orange rust on the discs behind my wheels after washing the car.",
+  "p": "brakes",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "I hear a faint whirring for a couple of seconds when I first turn the key, before the engine starts.",
+  "p": "noise",
+  "alt": [
+   "start"
+  ],
+  "danger": false
+ },
+ {
+  "t": "Something was thumping in the back on every turn, and it turned out to be a loose water bottle in the trunk.",
+  "p": "noise",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "There was blue liquid dripping near the front bumper after I overfilled the washer tank.",
+  "p": "leak",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The car smelled like a skunk for two days after I drove past one on the highway.",
+  "p": "smell",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The tire shop said my tire lost two pounds of pressure over the whole month.",
+  "p": "tire",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The air conditioner clicks on and off every so often under the hood while the air stays cold.",
+  "p": "ac",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "Fog forms on the outside of the windshield when I run the air conditioning on a humid night.",
+  "p": "ac",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "The steering wheel and seat vibrated briefly while I was driving over grooved pavement in a construction zone.",
+  "p": "shake",
+  "alt": [
+   "tire"
+  ],
+  "danger": false
+ },
+ {
+  "t": "The steering is very heavy when the engine is off in my driveway, but it is normal once the car is running.",
+  "p": "steer",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "My battery died because I left the dome light on all weekend, and it has been fine since the jump.",
+  "p": "elec",
+  "alt": [
+   "start"
+  ],
+  "danger": false
+ },
+ {
+  "t": "The engine idles a little fast for the first minute on a cold morning and then settles down.",
+  "p": "power",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "The engine took one extra second to start on the coldest morning of the year, and it has started normally since.",
+  "p": "start",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "Fan roars on hot days. Gauge stays put.",
+  "p": "hot",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "wisp of steam off the warm hood in the rain, gauge normal",
+  "p": "hot",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "Wet spot under the car. Just AC water, I think.",
+  "p": "leak",
+  "alt": [
+   "ac"
+  ],
+  "danger": false
+ },
+ {
+  "t": "new floor mats stink like rubber",
+  "p": "smell",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "Smells like a campfire. We had a campfire.",
+  "p": "smell",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "little pebble stuck in my tread, clicks",
+  "p": "tire",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "blue light on the dash at night",
+  "p": "light",
+  "alt": [
+   "elec"
+  ],
+  "danger": false
+ },
+ {
+  "t": "Tiny green leaf on the dash.",
+  "p": "light",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "Reverse whines a little. Always has.",
+  "p": "gear",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "tiny bump when it shifts",
+  "p": "gear",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "wheel spins back on its own after a turn",
+  "p": "steer",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "vents hiss for a sec after shutoff",
+  "p": "ac",
+  "alt": [
+   "noise"
+  ],
+  "danger": false
+ },
+ {
+  "t": "Clock reset itself after they swapped the battery.",
+  "p": "elec",
+  "alt": [],
+  "danger": false
+ },
+ {
+  "t": "has to be in park to start. normal?",
+  "p": "start",
+  "alt": [
+   "gear"
+  ],
+  "danger": false
+ },
+ {
+  "t": "little slower with the ac on",
+  "p": "power",
+  "alt": [
+   "ac"
+  ],
+  "danger": false
+ }
+]

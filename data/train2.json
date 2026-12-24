@@ -1,0 +1,2602 @@
+[
+{
+"t": "it screams like a dying cat every time i first turn it on",
+"p": "noise",
+"danger": false
+},
+{
+"t": "squeeeeel when i start it in the morning then it stops",
+"p": "noise",
+"danger": false
+},
+{
+"t": "theres a humming that gets louder the faster i go",
+"p": "noise",
+"danger": false
+},
+{
+"t": "whole cabin goes wub wub wub on the highway",
+"p": "noise",
+"danger": false
+},
+{
+"t": "something clunks every time i go over a speed bump",
+"p": "noise",
+"danger": false
+},
+{
+"t": "front end sounds like a loose toolbox on bumpy roads",
+"p": "noise",
+"danger": false
+},
+{
+"t": "clicky clicky when i turn all the way into a parking spot",
+"p": "noise",
+"danger": false
+},
+{
+"t": "tik tik tik only when im turning left",
+"p": "noise",
+"danger": false
+},
+{
+"t": "it got way louder overnight like a monster truck",
+"p": "noise",
+"danger": false
+},
+{
+"t": "why does my car sound like a lawnmower now",
+"p": "noise",
+"danger": false
+},
+{
+"t": "theres a super deep knocking from under the hood and it gets faster when i press the pedal",
+"p": "noise",
+"danger": true
+},
+{
+"t": "bang bang bang from the engine like someone inside w a hammer",
+"p": "noise",
+"danger": true
+},
+{
+"t": "something rattles when im just sitting at a red light",
+"p": "noise",
+"danger": false
+},
+{
+"t": "tinny rattle underneath like a can of rocks",
+"p": "noise",
+"danger": false
+},
+{
+"t": "horrible metal on metal grinding from the front even when im just coasting",
+"p": "noise",
+"danger": true
+},
+{
+"t": "sounds like im dragging a shovel down the street and sparks flew once",
+"p": "noise",
+"danger": true
+},
+{
+"t": "chirping like a bird under the hood",
+"p": "noise",
+"danger": false
+},
+{
+"t": "theres a whistle when i get up to like 50",
+"p": "noise",
+"danger": false
+},
+{
+"t": "ok so i was driving to practice and heard this flapping noise under me",
+"p": "noise",
+"danger": false
+},
+{
+"t": "something is scraping the ground when i pull out the driveway",
+"p": "noise",
+"danger": false
+},
+{
+"t": "high pitched whine that follows how hard i push the gas",
+"p": "noise",
+"danger": false
+},
+{
+"t": "a single loud thunk when i take off from a stop sign",
+"p": "noise",
+"danger": false
+},
+{
+"t": "creaky like an old bed when i get in",
+"p": "noise",
+"danger": false
+},
+{
+"t": "squeaks every bump like a mattress",
+"p": "noise",
+"danger": false
+},
+{
+"t": "popping sound from the back end sometimes",
+"p": "noise",
+"danger": false
+},
+{
+"t": "it backfired n scared the whole parking lot",
+"p": "noise",
+"danger": false
+},
+{
+"t": "hissing after i turn it off",
+"p": "noise",
+"danger": false
+},
+{
+"t": "tick tick tick after i park, is that normal",
+"p": "noise",
+"danger": false
+},
+{
+"t": "gurgling noise behind the dashboard when i start it",
+"p": "noise",
+"danger": false
+},
+{
+"t": "loud knock from deep down and now it sounds like its gonna throw up its guts",
+"p": "noise",
+"danger": true
+},
+{
+"t": "noise?? like a marble rolling around in my door",
+"p": "noise",
+"danger": false
+},
+{
+"t": "buzzing by my feet at certain speeds",
+"p": "noise",
+"danger": false
+},
+{
+"t": "a kinda growl from one side that changes when i curve on the highway",
+"p": "noise",
+"danger": false
+},
+{
+"t": "the muffler is SO loud my neighbor yelled at me",
+"p": "noise",
+"danger": false
+},
+{
+"t": "dragging sound under the back since i hit that curb",
+"p": "noise",
+"danger": false
+},
+{
+"t": "whirring when the key is off for a minute after",
+"p": "noise",
+"danger": false
+},
+{
+"t": "squealing when it rains n i first pull out",
+"p": "noise",
+"danger": false
+},
+{
+"t": "sum keeps going thump thump from the trunk area over potholes",
+"p": "noise",
+"danger": false
+},
+{
+"t": "knock knock when i back out n turn the wheel",
+"p": "noise",
+"danger": false
+},
+{
+"t": "my friend said it sounds like a helicopter at 40",
+"p": "noise",
+"danger": false
+},
+{
+"t": "rumbly like a harley all of a sudden",
+"p": "noise",
+"danger": false
+},
+{
+"t": "awful crunching grinding under the hood and it wont quit",
+"p": "noise",
+"danger": true
+},
+{
+"t": "clunk when i go from backing up to going forward",
+"p": "noise",
+"danger": false
+},
+{
+"t": "idk how to explain it its like a zzzzzt noise",
+"p": "noise",
+"danger": false
+},
+{
+"t": "jingling like keys somewhere under the car",
+"p": "noise",
+"danger": false
+},
+{
+"t": "it squeals for like 10 seconds after a cold start",
+"p": "noise",
+"danger": false
+},
+{
+"t": "weird moaning when i turn the wheel while parked",
+"p": "noise",
+"danger": false
+},
+{
+"t": "pinging sound going uphill",
+"p": "noise",
+"danger": false
+},
+{
+"t": "the noise goes away when i turn the radio up lol but for real what is it",
+"p": "noise",
+"danger": false
+},
+{
+"t": "fan sounds like a jet engine under the hood after i park",
+"p": "noise",
+"danger": false
+},
+{
+"t": "there was a huge bang then loud metal clanking from the engine every second",
+"p": "noise",
+"danger": true
+},
+{
+"t": "loose plasticy rattle by the windshield",
+"p": "noise",
+"danger": false
+},
+{
+"t": "snapping noise when i hit the dip by my school",
+"p": "noise",
+"danger": false
+},
+{
+"t": "something smacks the underside when its windy on the freeway",
+"p": "noise",
+"danger": false
+},
+{
+"t": "new droning sound ever since we got back from the trip",
+"p": "noise",
+"danger": false
+},
+{
+"t": "clicks like a playing card in bike spokes and speeds up w me",
+"p": "noise",
+"danger": false
+},
+{
+"t": "nonstop knocking from the motor and its way worse than yesterday like really heavy",
+"p": "noise",
+"danger": true
+},
+{
+"t": "ghost noise, only happens when my mom isnt in the car",
+"p": "noise",
+"danger": false
+},
+{
+"t": "squeaky when i bounce on the back bumper",
+"p": "noise",
+"danger": false
+},
+{
+"t": "my car makes a weird noise",
+"p": "noise",
+"danger": false
+},
+{
+"t": "it just died in the middle of the intersection",
+"p": "power",
+"danger": true
+},
+{
+"t": "i was driving and everything went quiet and i was just rolling",
+"p": "power",
+"danger": true
+},
+{
+"t": "car turned off at a green light and people were honking",
+"p": "power",
+"danger": true
+},
+{
+"t": "shut off going 45 on the main road, happened twice now",
+"p": "power",
+"danger": true
+},
+{
+"t": "i press the pedal all the way and it barely crawls up the hill, cars flying past",
+"p": "power",
+"danger": true
+},
+{
+"t": "the gas pedal stayed down and it kept going even when i lifted my foot",
+"p": "power",
+"danger": true
+},
+{
+"t": "pedal got stuck to the floor for a sec i was freaking out",
+"p": "power",
+"danger": true
+},
+{
+"t": "speed just drops to nothing on the highway even tho my foot is down",
+"p": "power",
+"danger": true
+},
+{
+"t": "it cuts out every time i slow down for a turn",
+"p": "power",
+"danger": true
+},
+{
+"t": "engine just gave up on the on ramp",
+"p": "power",
+"danger": true
+},
+{
+"t": "it dies right after i start it",
+"p": "power",
+"danger": false
+},
+{
+"t": "stalls when its cold n i have to restart it like 3 times",
+"p": "power",
+"danger": false
+},
+{
+"t": "feels super weak going uphill lately",
+"p": "power",
+"danger": false
+},
+{
+"t": "its so slow now like it forgot how to be a car",
+"p": "power",
+"danger": false
+},
+{
+"t": "jerks forward and back while im driving like its got hiccups",
+"p": "power",
+"danger": false
+},
+{
+"t": "bucking like a horse when i give it gas",
+"p": "power",
+"danger": false
+},
+{
+"t": "it hesitates before it goes when the light turns green",
+"p": "power",
+"danger": false
+},
+{
+"t": "rpm thingy bounces up and down when im sitting still",
+"p": "power",
+"danger": false
+},
+{
+"t": "feels like its gonna die at red lights but doesnt",
+"p": "power",
+"danger": false
+},
+{
+"t": "shaky and lazy when i try to speed up",
+"p": "power",
+"danger": false
+},
+{
+"t": "went totally dead while i was merging",
+"p": "power",
+"danger": true
+},
+{
+"t": "all of a sudden it wouldnt go faster than 10 and trucks were behind me",
+"p": "power",
+"danger": true
+},
+{
+"t": "revving by itself super high while im stopped and it wants to lunge",
+"p": "power",
+"danger": true
+},
+{
+"t": "it keeps speeding up and im not even pressing anything",
+"p": "power",
+"danger": true
+},
+{
+"t": "sputters for a sec then its fine",
+"p": "power",
+"danger": false
+},
+{
+"t": "idles rough like its shivering",
+"p": "power",
+"danger": false
+},
+{
+"t": "takes forever to get to 30",
+"p": "power",
+"danger": false
+},
+{
+"t": "surges a lil on the highway like cruise control has a mind of its own",
+"p": "power",
+"danger": false
+},
+{
+"t": "middle of the road, engine quit, dash lit up like a christmas tree",
+"p": "power",
+"danger": true
+},
+{
+"t": "it shuts off randomly while im moving and i cant predict it",
+"p": "power",
+"danger": true
+},
+{
+"t": "lost all my go on the freeway and had to coast to the shoulder",
+"p": "power",
+"danger": true
+},
+{
+"t": "my car keeps turning itself off while im driving to work",
+"p": "power",
+"danger": true
+},
+{
+"t": "foot to the floor and nothing happens, we're basically walking speed",
+"p": "power",
+"danger": true
+},
+{
+"t": "my acceleration feels mushy",
+"p": "power",
+"danger": false
+},
+{
+"t": "it kinda chokes when i floor it",
+"p": "power",
+"danger": false
+},
+{
+"t": "when i hit the gas theres a delay like its thinking about it",
+"p": "power",
+"danger": false
+},
+{
+"t": "stalled once in the drive thru, started right back up",
+"p": "power",
+"danger": false
+},
+{
+"t": "stalled while turning left in front of traffic",
+"p": "power",
+"danger": true
+},
+{
+"t": "it conked out going down the road n the wheel got weird too",
+"p": "power",
+"danger": true
+},
+{
+"t": "slower since i got gas at that sketchy station",
+"p": "power",
+"danger": false
+},
+{
+"t": "pedal wont come back up and the engine is screaming",
+"p": "power",
+"danger": true
+},
+{
+"t": "i took my foot off and it did NOT slow down it kept revving",
+"p": "power",
+"danger": true
+},
+{
+"t": "it coughs and sputters when the tank is low",
+"p": "power",
+"danger": false
+},
+{
+"t": "feels like im towing a house",
+"p": "power",
+"danger": false
+},
+{
+"t": "drove over a puddle and it died right there in the lane",
+"p": "power",
+"danger": true
+},
+{
+"t": "every few mins it completely loses power then comes back, on the highway",
+"p": "power",
+"danger": true
+},
+{
+"t": "shudders and almost quits when i turn the ac on",
+"p": "power",
+"danger": false
+},
+{
+"t": "it died and now im stuck in the left turn lane",
+"p": "power",
+"danger": true
+},
+{
+"t": "getting worse gas mileage n feels sluggish",
+"p": "power",
+"danger": false
+},
+{
+"t": "kinda stumbles when i first leave the house",
+"p": "power",
+"danger": false
+},
+{
+"t": "power just vanished while passing someone",
+"p": "power",
+"danger": true
+},
+{
+"t": "the car stopped pulling and the engine shut off at 50",
+"p": "power",
+"danger": true
+},
+{
+"t": "it wont rev past a certain point, not scary just annoying",
+"p": "power",
+"danger": false
+},
+{
+"t": "floor mat grabbed the gas pedal and it wouldnt let up",
+"p": "power",
+"danger": true
+},
+{
+"t": "shut down on the bridge",
+"p": "power",
+"danger": true
+},
+{
+"t": "little jerk every so often at steady speed",
+"p": "power",
+"danger": false
+},
+{
+"t": "keeps dying at every stop and then wont restart for like 10 min, i got stranded in traffic",
+"p": "power",
+"danger": true
+},
+{
+"t": "idle is so low i think its about to fall asleep",
+"p": "power",
+"danger": false
+},
+{
+"t": "engine cut off while i was going around a curve",
+"p": "power",
+"danger": true
+},
+{
+"t": "it lags when i press the gas after coasting",
+"p": "power",
+"danger": false
+},
+{
+"t": "the wheel got super heavy out of nowhere i could barely turn",
+"p": "steer",
+"danger": true
+},
+{
+"t": "i turned the wheel and nothing really happened",
+"p": "steer",
+"danger": true
+},
+{
+"t": "steering wheel spins way too far before the car does anything",
+"p": "steer",
+"danger": true
+},
+{
+"t": "one of my front wheels is pointing a different way than the other",
+"p": "steer",
+"danger": true
+},
+{
+"t": "after i hit the curb one tire is sideways looking",
+"p": "steer",
+"danger": true
+},
+{
+"t": "it suddenly takes both arms and all my strength to turn",
+"p": "steer",
+"danger": true
+},
+{
+"t": "felt a clunk and now the wheel is all floppy",
+"p": "steer",
+"danger": true
+},
+{
+"t": "the wheel locked up mid turn",
+"p": "steer",
+"danger": true
+},
+{
+"t": "car is going wherever it wants and im just suggesting",
+"p": "steer",
+"danger": true
+},
+{
+"t": "theres so much play in the wheel i can wiggle it and nothing changes",
+"p": "steer",
+"danger": true
+},
+{
+"t": "it drifts to the right if i let go",
+"p": "steer",
+"danger": false
+},
+{
+"t": "keeps wanting to go into the other lane a little",
+"p": "steer",
+"danger": false
+},
+{
+"t": "i gotta hold the wheel crooked to drive straight",
+"p": "steer",
+"danger": false
+},
+{
+"t": "wheel is off center since that giant pothole",
+"p": "steer",
+"danger": false
+},
+{
+"t": "it wanders on the highway n i keep correcting",
+"p": "steer",
+"danger": false
+},
+{
+"t": "hard to turn only when parking",
+"p": "steer",
+"danger": false
+},
+{
+"t": "kinda stiff on cold mornings then loosens up",
+"p": "steer",
+"danger": false
+},
+{
+"t": "the wheel doesnt come back to the middle by itself",
+"p": "steer",
+"danger": false
+},
+{
+"t": "pulls hard left when i let go",
+"p": "steer",
+"danger": false
+},
+{
+"t": "feels floaty at higher speeds",
+"p": "steer",
+"danger": false
+},
+{
+"t": "wheel went dead heavy while i was coming around a bend",
+"p": "steer",
+"danger": true
+},
+{
+"t": "the steering just quit responding for a second on the freeway",
+"p": "steer",
+"danger": true
+},
+{
+"t": "something snapped up front and now i cant control which way it goes",
+"p": "steer",
+"danger": true
+},
+{
+"t": "my steering wheel is wobbling loose like its about to come off",
+"p": "steer",
+"danger": true
+},
+{
+"t": "turning right suddenly does almost nothing",
+"p": "steer",
+"danger": true
+},
+{
+"t": "the car darts side to side on its own and i can barely keep it in my lane",
+"p": "steer",
+"danger": true
+},
+{
+"t": "steering feels a lil vague like a boat",
+"p": "steer",
+"danger": false
+},
+{
+"t": "it follows every groove in the road",
+"p": "steer",
+"danger": false
+},
+{
+"t": "turning one direction is way harder than the other",
+"p": "steer",
+"danger": false
+},
+{
+"t": "wheel vibrates in my hands around 65",
+"p": "steer",
+"danger": false
+},
+{
+"t": "went to turn into school and the wheel wouldnt budge",
+"p": "steer",
+"danger": true
+},
+{
+"t": "it got insanely hard to steer right after that squealing belt thing",
+"p": "steer",
+"danger": true
+},
+{
+"t": "the wheel tilt thing wont stay up",
+"p": "steer",
+"danger": false
+},
+{
+"t": "it tugs to one side when i speed up",
+"p": "steer",
+"danger": false
+},
+{
+"t": "feels twitchy lately, not scary just weird",
+"p": "steer",
+"danger": false
+},
+{
+"t": "need arm day to get out of parking spots",
+"p": "steer",
+"danger": false
+},
+{
+"t": "steering is jamming and catching while im driving",
+"p": "steer",
+"danger": true
+},
+{
+"t": "i heard a pop and now the wheel just spins loose",
+"p": "steer",
+"danger": true
+},
+{
+"t": "the front left wheel is tucked in at a weird angle and it wont roll straight",
+"p": "steer",
+"danger": true
+},
+{
+"t": "lost the power steering in the middle of traffic and almost hit a mailbox",
+"p": "steer",
+"danger": true
+},
+{
+"t": "it veered almost off the road and the wheel felt disconnected",
+"p": "steer",
+"danger": true
+},
+{
+"t": "alignment i think? goes slightly crooked",
+"p": "steer",
+"danger": false
+},
+{
+"t": "the steering wheel is sticky and hard to grip lol but it turns fine",
+"p": "steer",
+"danger": false
+},
+{
+"t": "whines and feels tight when i turn all the way",
+"p": "steer",
+"danger": false
+},
+{
+"t": "i cant turn it more than halfway before it stops like somethings jammed",
+"p": "steer",
+"danger": true
+},
+{
+"t": "cranking the wheel and the tires barely move",
+"p": "steer",
+"danger": true
+},
+{
+"t": "little pull toward the curb on my street",
+"p": "steer",
+"danger": false
+},
+{
+"t": "all of a sudden its like driving on ice, the wheel moves but car doesnt follow",
+"p": "steer",
+"danger": true
+},
+{
+"t": "takes more effort to turn than my moms car",
+"p": "steer",
+"danger": false
+},
+{
+"t": "wheel got heavy while i was going 50 and stayed that way",
+"p": "steer",
+"danger": true
+},
+{
+"t": "it zigzags a bit after bumps",
+"p": "steer",
+"danger": false
+},
+{
+"t": "coming off the exit the wheel froze for a sec and i almost went into the wall",
+"p": "steer",
+"danger": true
+},
+{
+"t": "my hands are tired from keeping it straight the whole drive",
+"p": "steer",
+"danger": false
+},
+{
+"t": "big clunk in the front and it wont steer right at all now",
+"p": "steer",
+"danger": true
+},
+{
+"t": "steering got a bit loose over the last few months",
+"p": "steer",
+"danger": false
+},
+{
+"t": "the wheel is shaking so violently i can barely hold on",
+"p": "steer",
+"danger": true
+},
+{
+"t": "sometimes theres a notchy feeling in the middle when i turn",
+"p": "steer",
+"danger": false
+},
+{
+"t": "turned the wheel and only one front tire moved",
+"p": "steer",
+"danger": true
+},
+{
+"t": "it leans and sways weird when i change lanes",
+"p": "steer",
+"danger": false
+},
+{
+"t": "one tire is completely pancaked",
+"p": "tire",
+"danger": true
+},
+{
+"t": "my back wheel is literally sitting on the metal",
+"p": "tire",
+"danger": true
+},
+{
+"t": "theres a giant bubble sticking out the side of my tire",
+"p": "tire",
+"danger": true
+},
+{
+"t": "tire exploded on the way home",
+"p": "tire",
+"danger": true
+},
+{
+"t": "big boom then flap flap flap and the car started shaking",
+"p": "tire",
+"danger": true
+},
+{
+"t": "the rubber is peeling off in chunks",
+"p": "tire",
+"danger": true
+},
+{
+"t": "theres a long slice in the sidewall from the curb",
+"p": "tire",
+"danger": true
+},
+{
+"t": "i can see wires poking out of the tire",
+"p": "tire",
+"danger": true
+},
+{
+"t": "came outside and its totally flat like zero air",
+"p": "tire",
+"danger": true
+},
+{
+"t": "tire has a weird lump like it swallowed a golf ball",
+"p": "tire",
+"danger": true
+},
+{
+"t": "one side of the car looks lower than the other",
+"p": "tire",
+"danger": false
+},
+{
+"t": "that lil horseshoe light with the ! came on",
+"p": "tire",
+"danger": false
+},
+{
+"t": "theres a screw stuck in my tire but it still looks full",
+"p": "tire",
+"danger": false
+},
+{
+"t": "found a nail in the back one, should i pull it",
+"p": "tire",
+"danger": false
+},
+{
+"t": "i keep having to add air every few days",
+"p": "tire",
+"danger": false
+},
+{
+"t": "looks kinda squishy on the bottom",
+"p": "tire",
+"danger": false
+},
+{
+"t": "front tire is a little low i think",
+"p": "tire",
+"danger": false
+},
+{
+"t": "the tread is basically smooth now",
+"p": "tire",
+"danger": false
+},
+{
+"t": "my dad says the tires are bald",
+"p": "tire",
+"danger": false
+},
+{
+"t": "its cold out and the tire light popped on",
+"p": "tire",
+"danger": false
+},
+{
+"t": "shredded tire on the highway, im on the shoulder",
+"p": "tire",
+"danger": true
+},
+{
+"t": "the whole tire came apart and theres rubber everywhere",
+"p": "tire",
+"danger": true
+},
+{
+"t": "tire is split open i can see inside it",
+"p": "tire",
+"danger": true
+},
+{
+"t": "somebody slashed my tire and its flat to the ground",
+"p": "tire",
+"danger": true
+},
+{
+"t": "the side of the tire is bulging out like its pregnant",
+"p": "tire",
+"danger": true
+},
+{
+"t": "hit a pothole and heard pssssss and now its flat",
+"p": "tire",
+"danger": true
+},
+{
+"t": "driving on it flat rn is that ok",
+"p": "tire",
+"danger": true
+},
+{
+"t": "rim is bent and the tire wont hold any air at all",
+"p": "tire",
+"danger": true
+},
+{
+"t": "cracks all over the side of the rubber like old skin",
+"p": "tire",
+"danger": false
+},
+{
+"t": "one tire wears way more on the inside edge",
+"p": "tire",
+"danger": false
+},
+{
+"t": "the spare in the trunk looks sad and flat too",
+"p": "tire",
+"danger": false
+},
+{
+"t": "how much air do these things even take",
+"p": "tire",
+"danger": false
+},
+{
+"t": "valve cap is missing is that bad",
+"p": "tire",
+"danger": false
+},
+{
+"t": "gas station air machine said 18 is that low",
+"p": "tire",
+"danger": false
+},
+{
+"t": "theres a little hissing by one wheel but it still looks ok",
+"p": "tire",
+"danger": false
+},
+{
+"t": "the hissing is loud and the tire is visibly going down while i watch",
+"p": "tire",
+"danger": true
+},
+{
+"t": "my tire blew and i barely got to the parking lot",
+"p": "tire",
+"danger": true
+},
+{
+"t": "my hubcap flew off somewhere",
+"p": "tire",
+"danger": false
+},
+{
+"t": "tire pressure light wont go away even after i filled them",
+"p": "tire",
+"danger": false
+},
+{
+"t": "i think one wheel has a different size tire than the others",
+"p": "tire",
+"danger": false
+},
+{
+"t": "theres a huge gash and you can see the threads",
+"p": "tire",
+"danger": true
+},
+{
+"t": "came out of the movies to a completely flat front tire",
+"p": "tire",
+"danger": true
+},
+{
+"t": "slow leak, its fine for like a week then low",
+"p": "tire",
+"danger": false
+},
+{
+"t": "a rock is stuck in the grooves",
+"p": "tire",
+"danger": false
+},
+{
+"t": "the front one is wobbling like crazy n the lug things look loose",
+"p": "tire",
+"danger": true
+},
+{
+"t": "thumping that goes with the wheel n one tire looks a bit odd",
+"p": "tire",
+"danger": false
+},
+{
+"t": "that thumping turned out to be a huge egg shaped bulge on the tire",
+"p": "tire",
+"danger": true
+},
+{
+"t": "do i need new tires or just these two",
+"p": "tire",
+"danger": false
+},
+{
+"t": "tire is torn up after i scraped that construction thing",
+"p": "tire",
+"danger": true
+},
+{
+"t": "wheel got scratched up from parallel parking",
+"p": "tire",
+"danger": false
+},
+{
+"t": "should the tire look this flat at the bottom when parked",
+"p": "tire",
+"danger": false
+},
+{
+"t": "went over glass and now the tire is flopping around",
+"p": "tire",
+"danger": true
+},
+{
+"t": "bought the car w mismatched tires lol",
+"p": "tire",
+"danger": false
+},
+{
+"t": "two of my tires are flat to the ground this morning",
+"p": "tire",
+"danger": true
+},
+{
+"t": "the penny trick says my tread is low",
+"p": "tire",
+"danger": false
+},
+{
+"t": "the tire pressure thing blinks then stays on",
+"p": "tire",
+"danger": false
+},
+{
+"t": "chunk missing out of the side of the tire, deep",
+"p": "tire",
+"danger": true
+},
+{
+"t": "my tire is basically off the rim",
+"p": "tire",
+"danger": true
+},
+{
+"t": "dont know how to change a tire but the back one looks low",
+"p": "tire",
+"danger": false
+},
+{
+"t": "lug nut fell off and the wheel is clunking around",
+"p": "tire",
+"danger": true
+},
+{
+"t": "the heater only blows cold and its literally freezing",
+"p": "ac",
+"danger": false
+},
+{
+"t": "ac is just blowing warm air im melting",
+"p": "ac",
+"danger": false
+},
+{
+"t": "windows fog up so bad i cant see till like 5 min in",
+"p": "ac",
+"danger": false
+},
+{
+"t": "smells like gym socks when i turn on the vents",
+"p": "ac",
+"danger": false
+},
+{
+"t": "nothing comes out of the vents at all",
+"p": "ac",
+"danger": false
+},
+{
+"t": "fan only works on the highest setting",
+"p": "ac",
+"danger": false
+},
+{
+"t": "it squeaks behind the dash when the fan is on",
+"p": "ac",
+"danger": false
+},
+{
+"t": "one side blows hot and the other side blows cold",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the knob broke off so its stuck on defrost",
+"p": "ac",
+"danger": false
+},
+{
+"t": "heat works when driving but goes cold at stoplights",
+"p": "ac",
+"danger": false
+},
+{
+"t": "ac worked last summer now its just air",
+"p": "ac",
+"danger": false
+},
+{
+"t": "vents smell musty like a wet towel",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the passenger floor gets wet when i run the ac",
+"p": "ac",
+"danger": false
+},
+{
+"t": "when i turn the heat on it smells like car exhaust and i get a headache",
+"p": "ac",
+"danger": true
+},
+{
+"t": "me and my friend got dizzy w the heater on and it reeks like fumes",
+"p": "ac",
+"danger": true
+},
+{
+"t": "white smoke started pouring out of the vents",
+"p": "ac",
+"danger": true
+},
+{
+"t": "leaves blow out of my vents sometimes",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the defroster doesnt clear the back window",
+"p": "ac",
+"danger": false
+},
+{
+"t": "takes forever to get warm in the morning",
+"p": "ac",
+"danger": false
+},
+{
+"t": "inside of the windshield has this greasy film that keeps coming back",
+"p": "ac",
+"danger": false
+},
+{
+"t": "heat smells sweet like syrup and the glass gets hazy",
+"p": "ac",
+"danger": false
+},
+{
+"t": "ac gets cold then warm then cold again",
+"p": "ac",
+"danger": false
+},
+{
+"t": "theres a rattle in the vent like something fell in",
+"p": "ac",
+"danger": false
+},
+{
+"t": "fan makes a chirping sound",
+"p": "ac",
+"danger": false
+},
+{
+"t": "air is super weak even on max",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the dial for hot and cold doesnt do anything",
+"p": "ac",
+"danger": false
+},
+{
+"t": "my feet freeze but my face is hot",
+"p": "ac",
+"danger": false
+},
+{
+"t": "vent flap stuck, air only comes out by the windshield",
+"p": "ac",
+"danger": false
+},
+{
+"t": "is it normal for water to drip under the car after using ac",
+"p": "ac",
+"danger": false
+},
+{
+"t": "it smells like burning dust the first time i turned the heat on this fall",
+"p": "ac",
+"danger": false
+},
+{
+"t": "ac button light wont turn on",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the recirculate button does nothing",
+"p": "ac",
+"danger": false
+},
+{
+"t": "heater is stuck on full blast n i cant turn it down",
+"p": "ac",
+"danger": false
+},
+{
+"t": "cold air takes like 20 minutes",
+"p": "ac",
+"danger": false
+},
+{
+"t": "windows freeze on the INSIDE",
+"p": "ac",
+"danger": false
+},
+{
+"t": "foggy windows every time it rains and i have to wipe w my sleeve",
+"p": "ac",
+"danger": false
+},
+{
+"t": "fan died",
+"p": "ac",
+"danger": false
+},
+{
+"t": "it only blows when i hit a bump",
+"p": "ac",
+"danger": false
+},
+{
+"t": "ac makes the car shake a little when its on",
+"p": "ac",
+"danger": false
+},
+{
+"t": "i turned on ac n heard a click then nothing",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the vent thingy snapped off",
+"p": "ac",
+"danger": false
+},
+{
+"t": "my hands are numb bc theres no heat",
+"p": "ac",
+"danger": false
+},
+{
+"t": "sweating through my shirt on the drive to work",
+"p": "ac",
+"danger": false
+},
+{
+"t": "defrost makes it worse somehow",
+"p": "ac",
+"danger": false
+},
+{
+"t": "vents blow out a weird white mist on humid days",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the heat quit halfway thru the drive",
+"p": "ac",
+"danger": false
+},
+{
+"t": "theres a mouse smell from the air thing",
+"p": "ac",
+"danger": false
+},
+{
+"t": "only the back seat gets warm air which is dumb",
+"p": "ac",
+"danger": false
+},
+{
+"t": "foam bits keep flying out the vents",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the fan speed knob skips settings",
+"p": "ac",
+"danger": false
+},
+{
+"t": "its hot as an oven in there and the ac does nothing",
+"p": "ac",
+"danger": false
+},
+{
+"t": "whistling noise from the vents",
+"p": "ac",
+"danger": false
+},
+{
+"t": "heater takes forever and then its barely lukewarm",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the ac smells like vinegar",
+"p": "ac",
+"danger": false
+},
+{
+"t": "my friend says the cabin filter is nasty",
+"p": "ac",
+"danger": false
+},
+{
+"t": "windshield keeps fogging and the defroster barely blows",
+"p": "ac",
+"danger": false
+},
+{
+"t": "ac stopped after we jumped the battery",
+"p": "ac",
+"danger": false
+},
+{
+"t": "if i turn the fan off it smells fine",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the air only comes from the floor",
+"p": "ac",
+"danger": false
+},
+{
+"t": "i put it in park and it still rolled down the driveway",
+"p": "gear",
+"danger": true
+},
+{
+"t": "it popped into neutral by itself on the road",
+"p": "gear",
+"danger": true
+},
+{
+"t": "i press gas and the engine just revs but i dont move",
+"p": "gear",
+"danger": true
+},
+{
+"t": "it slips so bad i have no power pulling out into traffic",
+"p": "gear",
+"danger": true
+},
+{
+"t": "parked on a hill and my car started creeping backwards in P",
+"p": "gear",
+"danger": true
+},
+{
+"t": "gear keeps jumping out while im driving",
+"p": "gear",
+"danger": true
+},
+{
+"t": "it wont go into any gear and im stuck in the middle of the lot entrance",
+"p": "gear",
+"danger": true
+},
+{
+"t": "suddenly went to neutral on the highway",
+"p": "gear",
+"danger": true
+},
+{
+"t": "loud grinding every time i try to shift and it barely goes",
+"p": "gear",
+"danger": true
+},
+{
+"t": "the shifter says park but it moves",
+"p": "gear",
+"danger": true
+},
+{
+"t": "the stick wont move out of park",
+"p": "gear",
+"danger": false
+},
+{
+"t": "its stuck in P and i have to be at work in 10",
+"p": "gear",
+"danger": false
+},
+{
+"t": "it takes a few seconds to go after i put it in drive",
+"p": "gear",
+"danger": false
+},
+{
+"t": "big jolt when i shift into reverse",
+"p": "gear",
+"danger": false
+},
+{
+"t": "slams between gears",
+"p": "gear",
+"danger": false
+},
+{
+"t": "reverse doesnt work but forward does",
+"p": "gear",
+"danger": false
+},
+{
+"t": "stuck in one gear and sounds like its yelling at 40",
+"p": "gear",
+"danger": false
+},
+{
+"t": "shifts late like it really doesnt wanna",
+"p": "gear",
+"danger": false
+},
+{
+"t": "the letters on the dash dont match where the lever is",
+"p": "gear",
+"danger": false
+},
+{
+"t": "theres red liquid where i park and it shifts weird",
+"p": "gear",
+"danger": false
+},
+{
+"t": "it revs high and doesnt catch, then bangs into gear hard while im moving",
+"p": "gear",
+"danger": true
+},
+{
+"t": "on the hill at the light it rolls back like its in nothing",
+"p": "gear",
+"danger": true
+},
+{
+"t": "my manual keeps popping out of 3rd and i lose all pull",
+"p": "gear",
+"danger": true
+},
+{
+"t": "the clutch pedal went to the floor and stayed there in traffic",
+"p": "gear",
+"danger": true
+},
+{
+"t": "drive does nothing now, i was at a green light and couldnt move",
+"p": "gear",
+"danger": true
+},
+{
+"t": "the clutch feels weird and high up",
+"p": "gear",
+"danger": false
+},
+{
+"t": "hard to get into first",
+"p": "gear",
+"danger": false
+},
+{
+"t": "i keep stalling bc idk how to drive stick (the car seems fine)",
+"p": "gear",
+"danger": false
+},
+{
+"t": "key wont come out when i park",
+"p": "gear",
+"danger": false
+},
+{
+"t": "the shifter is all loose and sloppy",
+"p": "gear",
+"danger": false
+},
+{
+"t": "the little button on the shifter is stuck",
+"p": "gear",
+"danger": false
+},
+{
+"t": "clunk when i put it in drive",
+"p": "gear",
+"danger": false
+},
+{
+"t": "it only goes into drive after i wiggle it",
+"p": "gear",
+"danger": false
+},
+{
+"t": "won't shift past 2nd",
+"p": "gear",
+"danger": false
+},
+{
+"t": "feels like it shifts twice",
+"p": "gear",
+"danger": false
+},
+{
+"t": "gears are slipping and i cant keep speed going uphill with cars behind me",
+"p": "gear",
+"danger": true
+},
+{
+"t": "it rolled into the neighbors fence while parked, i swear it was in park",
+"p": "gear",
+"danger": true
+},
+{
+"t": "shifting into nothing randomly, engine screams and car slows in traffic",
+"p": "gear",
+"danger": true
+},
+{
+"t": "rough shift when its cold out",
+"p": "gear",
+"danger": false
+},
+{
+"t": "whiny noise only in reverse",
+"p": "gear",
+"danger": false
+},
+{
+"t": "i have to press the brake really hard to get it outta park",
+"p": "gear",
+"danger": false
+},
+{
+"t": "car jumped forward when i had it in reverse",
+"p": "gear",
+"danger": true
+},
+{
+"t": "takes forever to engage reverse",
+"p": "gear",
+"danger": false
+},
+{
+"t": "it shudders when it changes gears",
+"p": "gear",
+"danger": false
+},
+{
+"t": "the gear stick came off in my hand while i was driving",
+"p": "gear",
+"danger": true
+},
+{
+"t": "the overdrive light is blinking n shifts feel weird",
+"p": "gear",
+"danger": false
+},
+{
+"t": "feels like it never gets to the highest gear",
+"p": "gear",
+"danger": false
+},
+{
+"t": "lurches when slowing to a stop",
+"p": "gear",
+"danger": false
+},
+{
+"t": "wont stay in park, it slides back to reverse",
+"p": "gear",
+"danger": true
+},
+{
+"t": "delay then a thud every time i back up",
+"p": "gear",
+"danger": false
+},
+{
+"t": "stuck in park and the brake lights dont come on either",
+"p": "gear",
+"danger": false
+},
+{
+"t": "the transmission is slipping so bad i can barely move off the line at lights",
+"p": "gear",
+"danger": true
+},
+{
+"t": "smells kinda weird and shifts mushy lately",
+"p": "gear",
+"danger": false
+},
+{
+"t": "the manual lever is notchy",
+"p": "gear",
+"danger": false
+},
+{
+"t": "pulled the handbrake n put it in park and it still crept",
+"p": "gear",
+"danger": true
+},
+{
+"t": "jerky going from 1 to 2",
+"p": "gear",
+"danger": false
+},
+{
+"t": "it wont let me put it in reverse sometimes",
+"p": "gear",
+"danger": false
+},
+{
+"t": "slipping in and out, i lose drive completely for a few seconds on the freeway",
+"p": "gear",
+"danger": true
+},
+{
+"t": "idk what neutral is for and i accidentally use it lol",
+"p": "gear",
+"danger": false
+},
+{
+"t": "shifter moves freely and doesnt do anything, car keeps rolling",
+"p": "gear",
+"danger": true
+},
+{
+"t": "battery is dead again for the third time this week",
+"p": "elec",
+"danger": false
+},
+{
+"t": "i needed a jump again this morning",
+"p": "elec",
+"danger": false
+},
+{
+"t": "if i dont drive it for 2 days it wont wake up",
+"p": "elec",
+"danger": false
+},
+{
+"t": "headlights look super dim lately",
+"p": "elec",
+"danger": false
+},
+{
+"t": "dash lights flicker when i idle",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the windows wont roll down",
+"p": "elec",
+"danger": false
+},
+{
+"t": "drivers window goes down but wont come back up",
+"p": "elec",
+"danger": false
+},
+{
+"t": "radio just went black",
+"p": "elec",
+"danger": false
+},
+{
+"t": "stereo resets every time i start it",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the lock button does nothing on one door",
+"p": "elec",
+"danger": false
+},
+{
+"t": "my key fob stopped working",
+"p": "elec",
+"danger": false
+},
+{
+"t": "one headlight is out",
+"p": "elec",
+"danger": false
+},
+{
+"t": "turn signal clicks really fast",
+"p": "elec",
+"danger": false
+},
+{
+"t": "interior light stays on forever",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the horn doesnt honk",
+"p": "elec",
+"danger": false
+},
+{
+"t": "wipers stopped moving",
+"p": "elec",
+"danger": false
+},
+{
+"t": "my phone charger port in the car is dead",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the lighter plug thing blew a fuse i think",
+"p": "elec",
+"danger": false
+},
+{
+"t": "theres sparks under the hood when i turn the key",
+"p": "elec",
+"danger": true
+},
+{
+"t": "smoke is coming from under the steering wheel",
+"p": "elec",
+"danger": true
+},
+{
+"t": "the wire by the battery is melting and too hot to touch",
+"p": "elec",
+"danger": true
+},
+{
+"t": "my battery looks all puffy and swollen",
+"p": "elec",
+"danger": true
+},
+{
+"t": "all my lights went out while driving at night",
+"p": "elec",
+"danger": true
+},
+{
+"t": "headlights and dash just shut off on a dark road",
+"p": "elec",
+"danger": true
+},
+{
+"t": "brake light on one side is out",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the clock forgets the time",
+"p": "elec",
+"danger": false
+},
+{
+"t": "speakers cut in and out",
+"p": "elec",
+"danger": false
+},
+{
+"t": "a battery shaped light came on",
+"p": "elec",
+"danger": false
+},
+{
+"t": "crusty green stuff on the battery thingy",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the seat adjust button quit",
+"p": "elec",
+"danger": false
+},
+{
+"t": "rear defroster lines dont work",
+"p": "elec",
+"danger": false
+},
+{
+"t": "alarm goes off by itself at 3am",
+"p": "elec",
+"danger": false
+},
+{
+"t": "trunk wont unlock w the button",
+"p": "elec",
+"danger": false
+},
+{
+"t": "lights dim when i turn up the bass",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the gauges randomly drop to zero then come back",
+"p": "elec",
+"danger": false
+},
+{
+"t": "left the dome light on all night oops",
+"p": "elec",
+"danger": false
+},
+{
+"t": "it just clicks and the dash is super faint",
+"p": "elec",
+"danger": false
+},
+{
+"t": "where even is the fuse box",
+"p": "elec",
+"danger": false
+},
+{
+"t": "same fuse keeps popping every time i replace it",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the fuse box smells melted and theres smoke",
+"p": "elec",
+"danger": true
+},
+{
+"t": "aftermarket stereo wires are sparking n smoking",
+"p": "elec",
+"danger": true
+},
+{
+"t": "windshield washer pump wont spray",
+"p": "elec",
+"danger": false
+},
+{
+"t": "blinker doesnt blink it just stays on",
+"p": "elec",
+"danger": false
+},
+{
+"t": "my backup camera is just static",
+"p": "elec",
+"danger": false
+},
+{
+"t": "heated seat doesnt heat",
+"p": "elec",
+"danger": false
+},
+{
+"t": "passenger window makes a grinding and stops halfway",
+"p": "elec",
+"danger": false
+},
+{
+"t": "dash is completely dark but the radio works",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the gas needle doesnt move anymore",
+"p": "elec",
+"danger": false
+},
+{
+"t": "doors lock and unlock by themselves",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the high beams are stuck on",
+"p": "elec",
+"danger": false
+},
+{
+"t": "jumper cables got crazy hot and the battery started hissing",
+"p": "elec",
+"danger": true
+},
+{
+"t": "headlights keep cutting completely out on the highway at night",
+"p": "elec",
+"danger": true
+},
+{
+"t": "the headlights are all yellow and foggy",
+"p": "elec",
+"danger": false
+},
+{
+"t": "a light stays on even with the key out",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the phone bluetooth wont connect anymore",
+"p": "elec",
+"danger": false
+},
+{
+"t": "wires under the dash are burnt and hot and it smells like melting plastic",
+"p": "elec",
+"danger": true
+},
+{
+"t": "usb only charges if i hold it sideways",
+"p": "elec",
+"danger": false
+},
+{
+"t": "my brights dont turn on",
+"p": "elec",
+"danger": false
+},
+{
+"t": "starter just goes click n the lights are fine",
+"p": "elec",
+"danger": false
+},
+{
+"t": "glovebox light is the only thing that works lol",
+"p": "elec",
+"danger": false
+},
+{
+"t": "theres a flashing light on the dash that says to close the door",
+"p": "light",
+"danger": false
+},
+{
+"t": "the brake light came on bc i forgot the parking brake was up lol",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "the seat is so hot from the sun i burned my legs",
+"p": "hot",
+"danger": false
+},
+{
+"t": "clear water dripping under it after using ac, not a leak leak right",
+"p": "leak",
+"danger": false
+},
+{
+"t": "my air freshener smells like a campfire and its kinda strong",
+"p": "smell",
+"danger": false
+},
+{
+"t": "my car starts faster than my brother gets up, fire",
+"p": "start",
+"danger": false
+},
+{
+"t": "this heater is fire ngl warms up in two minutes",
+"p": "ac",
+"danger": false
+},
+{
+"t": "hot air blows but the knob label wore off so idk which way is hot",
+"p": "ac",
+"danger": false
+},
+{
+"t": "left the ac on and now its freezing, how do i make it stop",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the vents smell like the smoke from my uncles cigars he rode w us",
+"p": "ac",
+"danger": false
+},
+{
+"t": "the windows fog up cuz we had hot fries and soup in here",
+"p": "ac",
+"danger": false
+},
+{
+"t": "whats the flashing snowflake button do",
+"p": "ac",
+"danger": false
+},
+{
+"t": "my heater smells a lil burny first cold day but goes away",
+"p": "ac",
+"danger": false
+},
+{
+"t": "my phone got so hot on the dash mount it stopped charging",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the hazard button got bumped and now everything is flashing",
+"p": "elec",
+"danger": false
+},
+{
+"t": "how do i stop the radio clock from flashing 12",
+"p": "elec",
+"danger": false
+},
+{
+"t": "my brother blasted the horn and i couldnt make him stop",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the car wash leaked a lil water into my door and now the window is slow",
+"p": "elec",
+"danger": false
+},
+{
+"t": "my aux cord is smoked, like it just doesnt work anymore",
+"p": "elec",
+"danger": false
+},
+{
+"t": "the alarm kept flashing and honking till i hit the button",
+"p": "elec",
+"danger": false
+},
+{
+"t": "want to add fire underglow lights, which fuse",
+"p": "elec",
+"danger": false
+},
+{
+"t": "how do i get it to stop rolling in neutral at the car wash, asking before i go",
+"p": "gear",
+"danger": false
+},
+{
+"t": "i stop and put it in park every time, is that bad for it",
+"p": "gear",
+"danger": false
+},
+{
+"t": "what does the L on the shifter do going down a hot summer hill",
+"p": "gear",
+"danger": false
+},
+{
+"t": "my friend drives stick and says my automatic is weak sauce",
+"p": "gear",
+"danger": false
+},
+{
+"t": "the gear shift knob gets burning hot in summer",
+"p": "gear",
+"danger": false
+},
+{
+"t": "should i shift to neutral at red lights to save gas",
+"p": "gear",
+"danger": false
+},
+{
+"t": "is it bad that i turn the car off at long train stops to save gas",
+"p": "power",
+"danger": false
+},
+{
+"t": "gas pedal has a sticker on it lol it says go crazy",
+"p": "power",
+"danger": false
+},
+{
+"t": "car is slow but its always been slow, its a 98, no smoke no nothing",
+"p": "power",
+"danger": false
+},
+{
+"t": "i almost ran outta gas but made it, needle was flashing",
+"p": "power",
+"danger": false
+},
+{
+"t": "my friends call it the fire truck bc its red but its so slow",
+"p": "power",
+"danger": false
+},
+{
+"t": "wheel is so hot from parking in the sun i cant touch it",
+"p": "steer",
+"danger": false
+},
+{
+"t": "can i put a flame steering wheel cover on it",
+"p": "steer",
+"danger": false
+},
+{
+"t": "the leather on the wheel is leaking some black stuff onto my hands, like dye",
+"p": "steer",
+"danger": false
+},
+{
+"t": "stopped at the store and the wheel locked, turned the key n it unlocked",
+"p": "steer",
+"danger": false
+},
+{
+"t": "my new tire shine smells like gas station is that fine",
+"p": "tire",
+"danger": false
+},
+{
+"t": "kid at school said he burned rubber in my car, tires look fine",
+"p": "tire",
+"danger": false
+},
+{
+"t": "how hot can tires get on a road trip, they were just warm",
+"p": "tire",
+"danger": false
+},
+{
+"t": "when should i stop at a gas station to check air",
+"p": "tire",
+"danger": false
+},
+{
+"t": "my rims are fire but one has a tiny scratch",
+"p": "tire",
+"danger": false
+},
+{
+"t": "exhaust popped once like fireworks then nothing all week",
+"p": "noise",
+"danger": false
+},
+{
+"t": "my brakes are fine but my cup holder rattles like crazy",
+"p": "noise",
+"danger": false
+},
+{
+"t": "hearing a ticking and its just my turn signal i left on",
+"p": "noise",
+"danger": false
+},
+{
+"t": "the fan makes a loud roar when its hot out then quiets down",
+"p": "noise",
+"danger": false
+},
+{
+"t": "theres a gas can rolling around in my trunk making noise, its empty",
+"p": "noise",
+"danger": false
+},
+{
+"t": "my subwoofer is smoking these other cars fr, makes my trunk buzz",
+"p": "noise",
+"danger": false
+},
+{
+"t": "the gas cap tether taps the side of the car when i drive",
+"p": "noise",
+"danger": false
+},
+{
+"t": "how often do i need brake checkups, nothing wrong rn",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "my foot keeps hitting the brake too hard bc im new, car stops fine",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "brakes squeak once after a rainy night then theyre good",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "what does the flashing abs sticker in the manual mean, no light on",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "i stopped fast for a squirrel and my gas station slushie spilled",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "theres brake dust on my wheels, looks like something burnt",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "its 100 degrees and my car is hot inside like an oven",
+"p": "hot",
+"danger": false
+},
+{
+"t": "the temp needle is in the middle, is that too hot",
+"p": "hot",
+"danger": false
+},
+{
+"t": "hood feels warm after driving home thats normal right",
+"p": "hot",
+"danger": false
+},
+{
+"t": "my gum melted all over the seat from the heat",
+"p": "hot",
+"danger": false
+},
+{
+"t": "i left a soda in there and it exploded from the hot sun",
+"p": "hot",
+"danger": false
+},
+{
+"t": "the seatbelt buckle is hot enough to brand me",
+"p": "hot",
+"danger": false
+},
+{
+"t": "check engine light came on after i left the gas cap loose",
+"p": "light",
+"danger": false
+},
+{
+"t": "whats the little flashing car with a key icon mean when its parked",
+"p": "light",
+"danger": false
+},
+{
+"t": "theres a light shaped like a lil fire or sun idk, turns off after start",
+"p": "light",
+"danger": false
+},
+{
+"t": "the maintenance light says oil change, not flashing or anything",
+"p": "light",
+"danger": false
+},
+{
+"t": "low gas light came on do i have to stop right now",
+"p": "light",
+"danger": false
+},
+{
+"t": "green light on the dash with a tree? idk it says eco",
+"p": "light",
+"danger": false
+},
+{
+"t": "car shakes when my friend blasts that fire song on the sub",
+"p": "shake",
+"danger": false
+},
+{
+"t": "the whole car rocks when trucks pass me at a stop",
+"p": "shake",
+"danger": false
+},
+{
+"t": "it shivers for a sec when its super cold then stops",
+"p": "shake",
+"danger": false
+},
+{
+"t": "my hands shake when i drive on the highway bc im nervous, cars fine",
+"p": "shake",
+"danger": false
+},
+{
+"t": "my water bottle leaked all over the back seat",
+"p": "leak",
+"danger": false
+},
+{
+"t": "sunroof leaked a lil in the storm, floor is damp",
+"p": "leak",
+"danger": false
+},
+{
+"t": "washer fluid spilled when i filled it, puddle under the car now",
+"p": "leak",
+"danger": false
+},
+{
+"t": "drops of water from the exhaust pipe on cold mornings",
+"p": "leak",
+"danger": false
+},
+{
+"t": "my drink leaked into the gear shift area and its sticky",
+"p": "leak",
+"danger": false
+},
+{
+"t": "smells like burning leaves outside is it my car or the neighborhood",
+"p": "smell",
+"danger": false
+},
+{
+"t": "my car smells like french fries and i cant stop it",
+"p": "smell",
+"danger": false
+},
+{
+"t": "hands smell like gas after pumping it, spilled a little",
+"p": "smell",
+"danger": false
+},
+{
+"t": "new car smell spray made it smell like burnt vanilla",
+"p": "smell",
+"danger": false
+},
+{
+"t": "smells like smoke bc i went to a bonfire and sat in my car after",
+"p": "smell",
+"danger": false
+},
+{
+"t": "my gym bag has been in the trunk a week, biohazard",
+"p": "smell",
+"danger": false
+},
+{
+"t": "how long should i let it warm up, dont wanna burn gas",
+"p": "start",
+"danger": false
+},
+{
+"t": "push button or key, mine flashes a key light then starts fine",
+"p": "start",
+"danger": false
+},
+{
+"t": "it wont start unless my foot is on the brake, is that normal",
+"p": "start",
+"danger": false
+},
+{
+"t": "car started fine but the radio was on so loud i thought it was on fire",
+"p": "start",
+"danger": false
+},
+{
+"t": "first try every time, this thing is a beast, smoked my friends car",
+"p": "start",
+"danger": false
+},
+{
+"t": "it wont come outta park unless i step on the brake thats normal right",
+"p": "gear",
+"danger": false
+},
+{
+"t": "my dash cam keeps flashing red is that the car or the cam",
+"p": "elec",
+"danger": false
+},
+{
+"t": "someone said my car is leaking but its just melted snow dripping off",
+"p": "leak",
+"danger": false
+},
+{
+"t": "the heated seat gets so hot i feel like im cooking, turns off fine",
+"p": "hot",
+"danger": false
+},
+{
+"t": "my blinker is flashing normal speed but i cant find how it shuts off",
+"p": "light",
+"danger": false
+},
+{
+"t": "the pine tree freshener leaked oil on my dash",
+"p": "smell",
+"danger": false
+},
+{
+"t": "can i get fire red paint on my brake calipers",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "feels like the wheel and the car are having a disagreement lately",
+"p": "steer",
+"danger": false
+},
+{
+"t": "car gets all steamy inside n i have to crack a window",
+"p": "ac",
+"danger": false
+},
+{
+"t": "my key got hot sitting on the dash, can the car still read it",
+"p": "start",
+"danger": false
+},
+{
+"t": "my whole seat buzzes when my brother plays that smoke song",
+"p": "shake",
+"danger": false
+},
+{
+"t": "slight shake when i stop at the gas station with the engine on, always has",
+"p": "shake",
+"danger": false
+},
+{
+"t": "the fire extinguisher my mom put in the car leaked a little powder",
+"p": "leak",
+"danger": false
+},
+{
+"t": "someone burnt popcorn smell from the snacks i left, not the car",
+"p": "smell",
+"danger": false
+},
+{
+"t": "i tap the brakes so my friend can see the lights flash, is that bad",
+"p": "brakes",
+"danger": false
+},
+{
+"t": "why does my dash flash all the lights for a sec then stop when i start it",
+"p": "light",
+"danger": false
+}
+]

@@ -4,3 +4,4 @@ handoff/
 dist/
 *.log
 tools/src-assets/
+tools/lang/

@@ -18,7 +18,7 @@ export const VIEW = {
   battery: V(28, 44, 1.45, 'hood'), engine: V(14, 48, 1.75, 'hood'), oilcap: V(24, 44, 1.05, 'hood'), dipstick: V(-6, 34, 1.05, 'hood'), coolant: V(-34, 48, 1.25, 'hood'), brakefluid: V(-22, 50, 1.05, 'hood'), washer: V(36, 48, 1.15, 'hood'), airfilter: V(-14, 48, 1.3, 'hood'), fusebox: V(26, 54, 1.2, 'hood'),
   radiator: V(30, 14, 2.1, 'xray'), fan: V(24, 12, 1.7, 'under'), belt: V(-58, 12, 1.6, 'under'), alternator: V(-46, 16, 1.5, 'under'), starter: V(58, 10, 1.9, 'under'), hood: V(32, 20, 4.4, 'hood'),
   exhaust: V(130, 12, 3.6, 'under'), catalytic: V(112, 14, 2.4, 'under'), fueltank: V(128, 14, 2.6, 'under'), gascap: V(118, 10, 1.7), transmission: V(58, 12, 1.9, 'under'), cvjoint: V(40, 10, 1.9, 'under'), suspension: V(46, 12, 2.0, 'under'), steering: V(26, 20, 2.0, 'under'),
-  dashboard: V(180, 13, 0.92, 'cabin'), steeringwheel: V(180, 34, 0.56, 'cabin'), startbutton: V(178, 16, 0.48, 'cabin'), brakepedal: V(178, 34, 0.62, 'cabin'), shifter: V(176, 44, 0.66, 'cabin'), parkingbrake: V(182, 68, 0.62, 'cabin'), obd: V(186, 8, 0.6, 'cabin'), cabinfilter: V(158, 24, 1.3, 'under'), trunk: V(152, 26, 3.4, 'trunk'),
+  dashboard: V(180, 13, 0.92, 'cabin'), steeringwheel: V(180, 34, 0.56, 'cabin'), startbutton: V(178, 16, 0.48, 'cabin'), brakepedal: V(150, 27, 0.8, 'foot'), shifter: V(176, 44, 0.66, 'cabin'), parkingbrake: V(182, 68, 0.62, 'cabin'), obd: V(186, 8, 0.6, 'cabin'), cabinfilter: V(158, 24, 1.3, 'under'), trunk: V(152, 26, 3.4, 'trunk'),
   tire: V(62, 7, 1.9), lugs: V(76, 4, 1.0), pads: V(72, 6, 1.3, 'wheel')
 }
 const SPOT = { dashboard: [0.72, 0.8, -0.12], suspension: [1.36, 0.42, 0.53], cvjoint: [1.37, 0.3, 0.45], exhaust: [-1.1, 0.32, 0.25], catalytic: [-0.08, 0.26, 0.26], engine: [1.55, 0.66, 0], hood: [0.9, 0.75, 0], trunk: [-1.7, 0.7, 0], steering: [1.17, 0.36, 0.1] }
@@ -68,7 +68,7 @@ export const createCar = async host => {
 
   // ---- the place: a real photo of an empty lot, turned to dusk, with the ground laid flat under the car
   const uSky = { uExp: { value: 1 }, uMood: { value: new T.Color(0, 0, 0) }, uSpin: { value: 0 } }
-  const lot = new T.GroundedSkybox(sky, 1.7, 17, 96); lot.position.y = 1.7; lot.rotation.y = 2.5; lot.renderOrder = -10; lot.material.fog = false
+  const lot = new T.GroundedSkybox(sky, 1.7, 13.5, 128); lot.position.y = 1.7; lot.rotation.y = 3.3; lot.renderOrder = -10; lot.material.fog = false
   lot.material.onBeforeCompile = s => {
     Object.assign(s.uniforms, uSky)
     s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vP;\nvoid main() {\nvP = position;')
@@ -78,7 +78,7 @@ export const createCar = async host => {
         c = pow(c, vec3(1.32)) * vec3(.150,.205,.345);
         float sky = smoothstep(.0,.05,up);
         c *= mix(1., mix(1.25,.34, smoothstep(.0,.62,up)), sky);
-        float glow = exp(-max(up,0.) * 7.5) * sky * pow(max(dot(normalize(d.xz), normalize(vec2(.55,-.84))), 0.), 2.2);
+        float glow = exp(-max(up,0.) * 7.5) * sky * pow(max(dot(normalize(d.xz), normalize(vec2(.985,-.19))), 0.), 2.2);
         c += vec3(1.,.36,.13) * glow * .42 + vec3(.55,.20,.32) * exp(-max(up,0.) * 4.) * sky * .07;
         float r = length(vP.xz); float flat_ = 1. - smoothstep(-1.70,-1.3,vP.y);
         c *= mix(1., mix(1.25,.30, smoothstep(1.5,17.,r)), flat_);
@@ -182,12 +182,18 @@ export const createCar = async host => {
   const HOME = () => ({ az: 33, el: 6.5, d: 6.0, t: new T.Vector3(0.05, 0.62, 0) })
   const ZERO = { hood: 0, trunk: 0, shell: 0, cabin: 0, inn: 0, rim: 0, dim: 0 }
   const state = { ...HOME(), ...ZERO }
-  let lampK = 1, from = null, to = null, t0 = 0, dur = 1, active = null, onPick = null, seen = true, raf = 0, w = 0, h = 0, userXray = false, hoodWanted = false, last = 0, pulse0 = 0, mood = 0, moodNow = 0, idleT = 0, held = false, inset = { right: 0, bottom: 0, left: 0 }, still = 3, power = 1
+  let foot = false, lampK = 1, from = null, to = null, t0 = 0, dur = 1, active = null, onPick = null, seen = true, raf = 0, w = 0, h = 0, userXray = false, hoodWanted = false, last = 0, pulse0 = 0, mood = 0, moodNow = 0, idleT = 0, held = false, inset = { right: 0, bottom: 0, left: 0 }, still = 3, power = 1
   const label = document.createElement('div'); label.className = 'pin'; label.hidden = true; host.prepend(cv); host.append(label)
   const center = new T.Vector3(), tmp = new T.Vector3()
   const box = new T.Box3()
   const spotOf = id => SPOT[id] ? new T.Vector3(...SPOT[id]) : ['tire', 'lugs', 'pads'].includes(id) ? wheels[1].getWorldPosition(new T.Vector3()).add(new T.Vector3(0, 0, id === 'pads' ? 0.04 : 0.1)) : box.setFromObject(groups[id].node).getCenter(new T.Vector3())
 
+  const topOf = id => { // where the label's stem should touch: the top edge of the part
+    if (['hood', 'trunk', 'dashboard'].includes(id)) return spotOf(id)
+    if (['tire', 'lugs', 'pads'].includes(id)) return spotOf(id).add(new T.Vector3(0, id === 'tire' ? 0.27 : id === 'pads' ? 0.15 : 0.07, 0))
+    box.setFromObject(groups[id].node); const c = SPOT[id] ? spotOf(id) : box.getCenter(new T.Vector3()); return new T.Vector3(c.x, SPOT[id] ? c.y + 0.05 : box.max.y, c.z)
+  }
+  let anchor = new T.Vector3()
   // moving parts, so a check shows what to do
   const turnAbout = (o, p, axis, a) => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.rotation[axis] = a; tmp.set(...p).applyEuler(o.rotation); o.position.set(p[0] - tmp.x, p[1] - tmp.y, p[2] - tmp.z) }
   const press = t => { const k = (t % 2.6) / 2.6; return k < 0.18 ? smooth(k / 0.18) : k < 0.62 ? 1 : k < 0.8 ? 1 - smooth((k - 0.62) / 0.18) : 0 }
@@ -214,7 +220,7 @@ export const createCar = async host => {
     G.hood.rotation.z = state.hood * HOOD_OPEN; G.trunklid.rotation.z = -state.trunk * 0.85
     const sh = state.shell; setDial('shell', sh); setDial('hood', Math.max(sh, 0)); setDial('trunklid', sh); setDial('baybits', Math.max(sh * 0.85, state.inn)); LAMPS.forEach(l => setDial(l, sh)); setDial('glass', Math.max(sh, state.cabin * 0.75)); setDial('interior', Math.max(state.inn, sh * 0.8))
     const mine = new Set(parts[active] || [])
-    for (const id of PARTS) setDial(id, mine.has(id) ? 0 : /_(FL|FR|RL|RR)$/.test(id) ? state.inn * 0.9 : state.inn)
+    for (const id of PARTS) setDial(id, mine.has(id) ? 0 : foot && id === 'steeringwheel' ? 0.93 * state.cabin : /_(FL|FR|RL|RR)$/.test(id) ? state.inn * 0.9 : state.inn)
     for (const t of WH) setDial(`rim_${t}`, mine.has(`tire_${t}`) ? 0 : Math.max(state.rim, state.inn * 0.9))
     uSky.uExp.value = 1 - 0.62 * state.dim; scene.environmentIntensity = 0.9 - 0.42 * state.dim; rim.intensity = 0.9 - 0.5 * state.dim; moon.intensity = 0.75 - 0.35 * state.dim
     power = 1 - 0.72 * state.dim; lampLight.intensity = state.dim * 2.4 * lampK
@@ -237,19 +243,19 @@ export const createCar = async host => {
     focus(id, name) {
       if (!parts[id] || !VIEW[id]) return api.reset()
       if (active && active !== id) { glow(active, 0); lift(active, false); settle(active) }
-      active = id; pulse0 = performance.now(); lift(id, !['hood', 'trunk'].includes(id))
-      const v = VIEW[id], m = v.mode, k = clamp(room(1), 1, 1.7)
+      active = id; pulse0 = performance.now(); anchor = topOf(id); lift(id, !['hood', 'trunk'].includes(id))
+      const v = VIEW[id], m = v.mode === 'foot' ? 'cabin' : v.mode, k = clamp(room(1), 1, m === 'cabin' ? 1.25 : 1.7); foot = v.mode === 'foot'
       go({ az: v.az, el: v.el, d: v.d * k, t: spotOf(id), hood: m === 'hood' ? 1 : 0, trunk: m === 'trunk' ? 1 : 0, shell: m === 'xray' || m === 'under' || (userXray && !['hood', 'cabin'].includes(m)) ? 1 : 0, cabin: m === 'cabin' ? 1 : 0, inn: m === 'under' ? 1 : 0, rim: m === 'wheel' ? 1 : 0, dim: ['hood', 'trunk'].includes(id) ? 0.3 : m === 'under' || m === 'xray' ? 1 : m === 'cabin' ? 0.55 : m === 'hood' ? 0.7 : 0.5 }); lampK = m === 'under' || m === 'xray' ? 1 : m === 'cabin' ? 1.15 : m === 'hood' ? 0.7 : ['hood', 'trunk'].includes(id) ? 0 : 0.28
       const b = document.createElement('b'); b.textContent = name || id; label.replaceChildren(b); label.hidden = false; kick()
     },
-    reset() { if (active) { glow(active, 0); lift(active, false); settle(active) } active = null; label.hidden = true; goHome(1300) },
+    reset() { if (active) { glow(active, 0); lift(active, false); settle(active) } active = null; foot = false; label.hidden = true; goHome(1300) },
     intro() { if (calm) return goHome(1); Object.assign(state, { az: 63, el: 2.2, d: 2.1, t: new T.Vector3(1.75, 0.5, 0.35), ...ZERO, dim: 0.25 }); go({ ...HOME(), d: room(HOME().d), ...ZERO }, 4600); to.slow = true },
     setXray(on) { userXray = on; const m = active && VIEW[active].mode; go({ shell: on || ['xray', 'under'].includes(m) ? 1 : 0 }, 700) },
     openHood(on) { hoodWanted = on; go({ hood: on ? 1 : 0 }, 900) }, isHoodOpen: () => (to || state).hood > 0.5,
     setPaint(n) { paints.forEach(m => m.color.set(PAINTS[n] ?? PAINTS.white)); still = 3; kick() },
     setMood(n) { mood = n; kick() }, // 0 calm, 1 careful, 2 stop
     setInset(next) { inset = { ...inset, ...next }; if (!w) return; frameUp(); if (!active) goHome(700); else api.focus(active, label.textContent) },
-    onPick(fn) { onPick = fn }, turn(deg) { go({ az: state.az + deg }, 500) }, zoom(k) { go({ d: clamp(state.d * k, 0.6, 13) }, 350) },
+    onPick(fn) { onPick = fn }, turn(deg) { go({ az: state.az + deg }, 500) }, zoom(k) { go({ d: clamp(state.d * k, 0.45, 10.5) }, 350) },
     stats: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, ratio }), still() { to && Object.assign(state, to); to = null; if (active) glow(active, 0.8); apply(); lamps(0.8, power); draw() }, state, view: VIEW
   }
 
@@ -273,7 +279,7 @@ export const createCar = async host => {
     apply(); lamps(hz, power)
     if (active) { const t = (now - pulse0) / 1000; glow(active, (['hood', 'trunk', 'tire', 'engine'].includes(active) ? 0.55 : 1) * (calm ? 0.7 : (0.62 + 0.3 * Math.sin(t * 3.2)) * clamp((t - 0.4) / 0.6))); if (!calm && t > 1.2) MOVES[active]?.(t - 1.2) }
     draw(); still--
-    if (active) { center.copy(state.t).project(cam); label.style.transform = `translate(${clamp((center.x + 1) / 2 * w, 80, w - 80)}px,${clamp((1 - center.y) / 2 * h, 70, h - 20)}px)` }
+    if (active) { center.copy(anchor).project(cam); label.style.transform = `translate(${clamp((center.x + 1) / 2 * w, 80, w - 80)}px,${clamp((1 - center.y) / 2 * h, 70, h - 20)}px)` }
     if (!calm || busy || still > 0) kick()
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame) }
@@ -285,10 +291,10 @@ export const createCar = async host => {
   cv.addEventListener('pointermove', e => {
     const p = pts.get(e.pointerId); if (!p) return
     const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy)
-    if (pts.size === 2) { const [a, b] = [...pts.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) state.d = clamp(state.d * gap / g, 0.6, 13); gap = g } else { state.az += dx * 0.32; if (e.pointerType === 'mouse') state.el = clamp(state.el + dy * 0.22, 1, 78) }
+    if (pts.size === 2) { const [a, b] = [...pts.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) state.d = clamp(state.d * gap / g, 0.45, 10.5); gap = g } else { state.az += dx * 0.32; if (e.pointerType === 'mouse') state.el = clamp(state.el + dy * 0.22, 1, 78) }
     still = 3; kick()
   })
-  cv.addEventListener('wheel', e => { if (!e.ctrlKey && Math.abs(e.deltaY) < 2) return; e.preventDefault(); to = null; state.d = clamp(state.d * Math.exp(e.deltaY * 0.0012), 0.6, 13); still = 3; kick() }, { passive: false })
+  cv.addEventListener('wheel', e => { if (!e.ctrlKey && Math.abs(e.deltaY) < 2) return; e.preventDefault(); to = null; state.d = clamp(state.d * Math.exp(e.deltaY * 0.0012), 0.45, 10.5); still = 3; kick() }, { passive: false })
   const up = e => {
     const tap = pts.size === 1 && moved < 8 && e.type === 'pointerup'; pts.delete(e.pointerId); gap = 0; held = pts.size > 0
     if (!tap || !onPick) return
