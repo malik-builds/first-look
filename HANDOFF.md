@@ -9,7 +9,7 @@ You are taking over a working web app. This page tells you what it is, how it wo
 3. Pick from "Best upgrades, ranked" to fit the judging points. Suggest the top 3 with a short reason each, then build.
 4. After each change run `npm test`. After changes to screens run the browser tests too.
 5. Keep the safety rules below. They matter more than any feature.
-6. Nothing goes public without the owner's yes: no public code page, no live link, no entry form.
+6. The code is public at github.com/malik-builds/first-look and the site is live at malik-builds.github.io/first-look (GitHub Pages, main branch). A push to main updates the live site, so run the tests first. Entry forms are still the owner's call.
 
 ## What it is
 

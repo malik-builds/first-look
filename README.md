@@ -92,6 +92,7 @@ On 190 real complaints that drivers filed with the government, it's right on the
 
 - **No mechanic has checked the advice.** Each safety fact links to where it came from, but a professional should read it.
 - **No real shop has used the shop page.** The other side has only been tested with a pretend shop.
+- **The mailbox isn't on the public link yet.** It runs with `npm start`. On the live site, **Try both sides** works on one screen, and for a real shop you text or call and tap in what they said.
 - **Listen hasn't been scored on real broken cars.** Only on noises made in code.
 - **It warns too often sometimes.** 22 of 141 harmless sentences got an extra warning. That was the choice: a false alarm costs a phone call.
 - **The shop list has no hours or reviews,** and places close. The app says to call first.
