@@ -55,14 +55,21 @@ const plate = map => {
   const t = new T.CanvasTexture(c); t.flipY = map.flipY; t.colorSpace = T.SRGBColorSpace; t.wrapS = map.wrapS; t.wrapT = map.wrapT; t.anisotropy = 8; return t
 }
 
+// Some school laptops and locked-down browsers have no graphics chip to use, so the processor has to draw every dot.
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|basic render|software/i, SLOW_MS = 180, STUCK = { frames: 3, ms: 1200 } // that many slow frames in a row, adding up to that long
+const drawsInSoftware = () => {
+  const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return false
+  const more = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(more ? more.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); gl.getExtension('WEBGL_lose_context')?.loseContext(); return SOFTWARE.test(name)
+}
+
 export const createCar = async host => {
-  let renderer
-  try { renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }) } catch { return null }
-  const small = matchMedia('(max-width:900px)').matches, calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+  let renderer; const soft = drawsInSoftware()
+  try { renderer = new T.WebGLRenderer({ antialias: !soft, powerPreference: 'high-performance' }) } catch { return null }
+  const small = matchMedia('(max-width:900px)').matches, plain = small || soft; let calm = soft || matchMedia('(prefers-reduced-motion:reduce)').matches // calm: drawn when something changes, not all the time
   const loader = new T.GLTFLoader(); loader.setMeshoptDecoder(T.MeshoptDecoder)
   const [gltf, sky, blob] = await Promise.all([loader.loadAsync('assets/car.glb'), image(small ? 'assets/lot-small.webp' : 'assets/lot.webp'), image('assets/shadow.webp')])
 
-  let ratio = Math.min(devicePixelRatio || 1, small ? 1.75 : 1.6)
+  let ratio = soft ? 0.6 : Math.min(devicePixelRatio || 1, small ? 1.75 : 1.6)
   renderer.setPixelRatio(ratio); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06
   const cv = renderer.domElement; cv.setAttribute('aria-hidden', 'true')
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.05, 90)
@@ -106,7 +113,7 @@ export const createCar = async host => {
   const flat = (w, h, mat, y, order) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), mat); m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = order; scene.add(m); return m }
   // rain earlier: the ground mirrors the car in patches
   let wet = null
-  if (!small) {
+  if (!plain) {
     wet = new T.Reflector(new T.PlaneGeometry(26, 26), { textureWidth: 960, textureHeight: 600, multisample: 0, clipBias: 0.002, shader: {
       name: 'wet', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null } },
       vertexShader: 'uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vW; void main(){ vUv = textureMatrix * vec4(position,1.); vW = (modelMatrix * vec4(position,1.)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
@@ -176,7 +183,7 @@ export const createCar = async host => {
 
   // ---- finishing: a little bloom on the lamps
   let composer = null
-  if (!small) {
+  if (!plain) {
     composer = new T.EffectComposer(renderer, new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 }))
     composer.addPass(new T.RenderPass(scene, cam)); composer.addPass(new T.UnrealBloomPass(new T.Vector2(256, 256), 0.36, 0.5, 1.0)); composer.addPass(new T.OutputPass())
   }
@@ -270,12 +277,16 @@ export const createCar = async host => {
 
   const MOOD = [new T.Color(0, 0, 0), new T.Color(0.9, 0.55, 0.05), new T.Color(1.6, 0.07, 0.03)]
   const draw = () => composer ? composer.render() : renderer.render(scene, cam)
-  let slow = 0
+  // A slow car must never hold up the words. Stop the constant motion and the extra shine, and keep the car.
+  const lighten = () => { calm = true; dur = 1; if (wet) { scene.remove(wet); wet = null } composer?.dispose(); composer = null; ratio = Math.min(ratio, 0.75); renderer.setPixelRatio(ratio); fit() }
+  let slow = 0, stuck = { frames: 0, ms: 0 }, chained = false
   const frame = now => {
     raf = 0; if (!seen || document.hidden || !w) return
-    const dt = Math.min(60, now - last); 
+    const dt = Math.min(60, now - last)
+    if (chained && !calm) { const took = now - last; stuck = took > SLOW_MS ? { frames: stuck.frames + 1, ms: stuck.ms + took } : { frames: 0, ms: 0 }; if (stuck.frames >= STUCK.frames && stuck.ms >= STUCK.ms) lighten() }
+    chained = false
     const busy = to || held || Math.abs(mood - moodNow) > 0.01
-    if (!busy && still <= 0 && dt < 30) return kick() // when nothing big is moving, 30 frames a second is plenty
+    if (!busy && still <= 0 && dt < 30) { chained = true; return kick() } // when nothing big is moving, 30 frames a second is plenty
     last = now
     if (to) {
       const k = clamp((now - t0) / dur), q = to.slow ? 1 - Math.pow(1 - k, 3) : k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2
@@ -289,7 +300,7 @@ export const createCar = async host => {
     if (active) { const t = (now - pulse0) / 1000; glow(active, (['hood', 'trunk', 'tire', 'engine'].includes(active) ? 0.55 : 1) * (calm ? 0.7 : (0.62 + 0.3 * Math.sin(t * 3.2)) * clamp((t - 0.4) / 0.6))); if (!calm && t > 1.2) MOVES[active]?.(t - 1.2) }
     draw(); still--
     if (active) { center.copy(anchor).project(cam); label.style.transform = `translate(${clamp((center.x + 1) / 2 * w, 80, w - 80)}px,${clamp((1 - center.y) / 2 * h, inset.top + 70, h - 20)}px)` }
-    if (!calm || busy || still > 0) kick()
+    if (!calm || busy || still > 0) { chained = true; kick() }
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame) }
   const fit = () => { const r = host.getBoundingClientRect(); if (!r.width || !r.height) return; w = r.width; h = r.height; renderer.setSize(w, h, false); composer?.setSize(w, h); frameUp(); still = 3; kick() }
