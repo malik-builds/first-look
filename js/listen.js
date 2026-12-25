@@ -25,25 +25,32 @@ const painter = canvas => {
     for (let y = 0; y < H; y += 3) { const f = 60 * Math.pow(7000 / 60, 1 - y / H), k = Math.round(f * 1024 / RATE), v = Math.min(1, Math.max(0, (Math.log10(spec[k] + 1e-9) + 3.6) / 5)); g.fillStyle = `rgb(${255 * Math.min(1, v * 1.7)},${210 * v ** 1.5},${40 * v ** 4 + 46 * v * (1 - v)})`; g.fillRect(c.width - w, y, w, 3) }
   }
 }
-export const listenToCar = async ({ seconds = 6, when, scope, onState, alive = () => true }) => {
+// Records for a few seconds and hands back the sound as plain numbers, 16,000 a second. Nothing is kept here.
+//   stop()      finish early with what's there
+//   stop(true)  throw it away
+export const capture = async ({ seconds, scope, alive = () => true, onStart = () => {} }) => {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
   if (!alive()) { stream.getTracks().forEach(t => t.stop()); return null } // they left while the permission box was up
-  wake()
   const ctx = new (self.AudioContext || self.webkitAudioContext)(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 2048; src.connect(an)
-  const chunks = [], step = ctx.sampleRate / RATE, buf = new Float32Array(an.fftSize), draw = painter(scope); let last = ctx.currentTime, raf = 0, over = false, timer = 0
-  onState({ state: 'on' })
+  const chunks = [], step = ctx.sampleRate / RATE, buf = new Float32Array(an.fftSize), draw = painter(scope); let last = ctx.currentTime, raf = 0, over = false, timer = 0, finish
+  const done = new Promise(ok => { finish = ok })
+  onStart()
   const tick = () => {
     if (over) return; const now = ctx.currentTime, fresh = Math.min(buf.length, Math.round((now - last) * ctx.sampleRate)); an.getFloatTimeDomainData(buf); last = now
     if (fresh > 0) chunks.push(buf.slice(buf.length - fresh)); const slow = new Float32Array(1024); for (let i = 0; i < 1024; i++) slow[i] = buf[Math.floor(buf.length - 1 - (1023 - i) * Math.min(step, (buf.length - 1) / 1023))] || 0; draw(frameOf(slow)); raf = requestAnimationFrame(tick)
   }
   tick()
-  const end = async cancel => {
-    if (over) return; over = true; clearTimeout(timer); cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); const rate = ctx.sampleRate; ctx.close().catch(() => {}); if (cancel) return onState({})
-    onState({ state: 'work', say: 'Working it out…' })
+  const stop = async cancel => {
+    if (over) return; over = true; clearTimeout(timer); cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); const rate = ctx.sampleRate; ctx.close().catch(() => {}); if (cancel) return finish(null)
     const all = new Float32Array(chunks.reduce((n, c) => n + c.length, 0)); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length }
     const off = new OfflineAudioContext(1, Math.max(RATE, Math.round(all.length / rate * RATE)), RATE), b = off.createBuffer(1, Math.max(1, all.length), rate); b.copyToChannel(all, 0); const s = off.createBufferSource(); s.buffer = b; s.connect(off.destination); s.start()
-    const x = (await off.startRendering()).getChannelData(0), { say, top } = await study(x, when); onState({ say, top })
+    finish((await off.startRendering()).getChannelData(0))
   }
-  timer = setTimeout(() => end(false), seconds * 1000)
-  return { stop: cancel => end(cancel) }
+  timer = setTimeout(() => stop(false), seconds * 1000)
+  return { stop, done }
+}
+export const listenToCar = async ({ seconds = 6, when, scope, onState, alive }) => {
+  const rec = await capture({ seconds, scope, alive, onStart: () => { wake(); onState({ state: 'on' }) } }); if (!rec) return null
+  rec.done.then(async x => { if (!x) return onState({}); onState({ state: 'work', say: 'Working it out…' }); const { say, top } = await study(x, when); onState({ say, top }) })
+  return { stop: rec.stop }
 }

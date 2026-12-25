@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { PROBLEMS, CHECKS, PARTS, LIGHTS, SOUNDS, EMERGENCIES } from '../js/know.js'
 import { DANGER } from '../js/words.js'
-import { match, dangerIn, nextQuestion, plan, mechanicNote, checkFor } from '../js/engine.js'
+import { match, dangerIn, nextQuestion, plan, mechanicNote, checkFor, answersIn, said } from '../js/engine.js'
 import { SOURCES } from '../js/sources.js'
 import { PICTURES } from '../js/art.js'
 
@@ -111,3 +111,21 @@ test('electric and hybrid owners get the orange cable warning, not gas car jump 
   assert.equal(checkFor('jump', 'gas'), CHECKS.jump)
 })
 test('an oily puddle under an electric car is not called harmless water', () => { for (const c of plan('leak', [{ q: 0, a: 2 }, { q: 1, a: 0 }], {}, { car: { power: 'ev' } }).causes) assert.notEqual(c.k, 'acw') })
+test('nothing is called less likely before a check rules it out, and nothing is most likely without a reason', () => {
+  for (const id of Object.keys(PROBLEMS)) for (const answers of paths(id)) for (const c of plan(id, answers).causes) {
+    const where = `${id} ${JSON.stringify(answers)} ${c.k}`
+    assert.notEqual(c.rank, 'less', where)
+    if (c.score <= 0) assert.equal(c.rank, 'maybe', where)
+  }
+  const cleared = plan('smell', [{ q: 0, a: 5 }], { cabin: 'ok' }).causes.find(c => c.k === 'cabin')
+  assert.ok(cleared.score < plan('smell', [{ q: 0, a: 5 }]).causes.find(c => c.k === 'cabin').score, 'a good check still counts against it')
+  assert.ok(Object.keys(PROBLEMS).some(id => paths(id).some(a => plan(id, a, Object.fromEntries(plan(id, a).steps.map(s => [s, 'ok']))).causes.some(c => c.rank === 'less'))), 'and it can still be ruled out')
+})
+test('typing that it smells like gas answers the question that gets skipped', () => {
+  const gas = dangerIn('my car smells like gas and i feel kinda sick'), fire = dangerIn('there is smoke coming out')
+  assert.deepEqual(said('smell', answersIn('smell', gas)), ['Gas'])
+  assert.equal(plan('smell', answersIn('smell', gas), {}, { danger: gas }).causes[0].k, 'fuelleak')
+  assert.equal(plan('leak', answersIn('leak', gas), {}, { danger: gas }).causes[0].k, 'fuelleak')
+  assert.deepEqual(said('smell', answersIn('smell', fire)), ['Something burning'])
+  assert.deepEqual(answersIn('start', gas), []); assert.deepEqual(answersIn('smell', null), []); assert.deepEqual(answersIn('smell', { id: 'hot' }), [])
+})

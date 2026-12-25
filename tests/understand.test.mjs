@@ -17,3 +17,9 @@ test('the model can add a warning but never remove one the rules raised', () => 
   setReader(read)
 })
 test('odd input never breaks it', () => { for (const t of ['', '   ', '🚗🔥', 'a'.repeat(5000), '<script>', null]) assert.ok(understand(t)); })
+test('naming your car never changes how serious it sounds, or what the problem is', () => {
+  const rows = ['./final.json', './drivers.json'].flatMap(load).filter(x => /\b(my|the) car\b/i.test(x.t)); assert.ok(rows.length > 40)
+  for (const x of rows) for (const name of ['my 2014 honda civic', 'my chevy malibu', "my '09 ford focus", 'my mazda3', 'my honda', 'my 2016 audi a4']) {
+    const plain = x.t.replace(/\b(my|the) car\b/i, 'my car'), named = x.t.replace(/\b(my|the) car\b/i, name); assert.deepEqual(dangerFor(named), dangerFor(plain), named); assert.equal(understand(named).ids[0], understand(plain).ids[0], named)
+  }
+})

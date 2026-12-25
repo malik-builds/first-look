@@ -1,6 +1,6 @@
 // Small pictures that show what "good" and "not good" look like, plus dashboard symbols and paper towel swatches.
 const K = '#17181a', W = '#fff', G = '#c9ccd0', D = '#3a3d42', R = '#c81e1e', Y = '#ffd21f', B = '#8d9299'
-const svg = (body, label) => `<svg viewBox="0 0 200 124" role="img" aria-label="${label}">${body}</svg>`
+const svg = (body, label) => `<svg viewBox="0 0 200 124" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body}</svg>`
 const rect = (x, y, w, h, f, r = 3, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${more}/>`
 const circ = (x, y, r, f, more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${more}/>`
 const path = (d, f = 'none', more = '') => `<path d="${d}" fill="${f}" ${more}/>`

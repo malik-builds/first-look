@@ -10,7 +10,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.nhtsa.gov https://vpic.nhtsa.dot.gov; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/shop.css">
 <link rel="modulepreload" href="js/app.js">
 </head>
 <body data-view="home">
@@ -25,7 +25,10 @@
 </header>
 <div id="app">
   <main id="panel" tabindex="-1"><div class="hero"><p class="kick">Your first car just did something weird.</p><h1>What's it doing?</h1></div></main>
+  <aside id="desk" tabindex="-1" aria-label="What the shop sees" hidden></aside>
 </div>
+<div id="news" hidden></div>
+<div id="flip" role="group" aria-label="Whose side to look at" hidden><button data-side="you" aria-pressed="true">You</button><button data-side="shop" aria-pressed="false">The shop</button></div>
 <div id="tools">
   <button id="xray" aria-pressed="false">X-ray</button><button id="hoodbtn" aria-pressed="false">Hood</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="whole">Whole car</button>
 </div>

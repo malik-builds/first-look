@@ -7,6 +7,7 @@ const lerp = (a, b, t) => a + (b - a) * t
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const smooth = t => t * t * (3 - 2 * t)
 const RAD = Math.PI / 180
+const CORNERS = { fl: 0, fr: 1, rl: 2, rr: 3 }, ON_WHEEL = ['tire', 'lugs', 'pads'] // same order as the wheels in the model
 const HOOD_OPEN = 0.98, HOT = new T.Color(0xffa416), AMBER = new T.Color(1, 0.30, 0.012)
 export const PAINTS = { white: 0xe9e6dc, black: 0x15171a, silver: 0x9fa6ad, gray: 0x4a4f55, blue: 0x1d4f8c, red: 0x9c1d1f, green: 0x1f5a4a, tan: 0xb39a72 }
 export const paintNames = Object.keys(PAINTS)
@@ -181,18 +182,19 @@ export const createCar = async host => {
   }
 
   // ---- camera and state
-  const HOME = () => ({ az: 33, el: 6.5, d: 6.0, t: new T.Vector3(0.05, 0.62, 0) })
+  const TURNED = -0.26 // front wheels a little turned, the way people park
+  const HOME = () => ({ az: 33, el: 6.5, d: 6.0, t: new T.Vector3(0.05, 0.62, 0), wheel: TURNED })
   const ZERO = { hood: 0, trunk: 0, shell: 0, cabin: 0, inn: 0, rim: 0, dim: 0 }
   const state = { ...HOME(), ...ZERO }
-  let foot = false, lampK = 1, from = null, to = null, t0 = 0, dur = 1, active = null, onPick = null, seen = true, raf = 0, w = 0, h = 0, userXray = false, hoodWanted = false, last = 0, pulse0 = 0, mood = 0, moodNow = 0, idleT = 0, held = false, inset = { right: 0, bottom: 0, left: 0 }, still = 3, power = 1
+  let foot = false, lampK = 1, from = null, to = null, t0 = 0, dur = 1, active = null, onPick = null, seen = true, raf = 0, w = 0, h = 0, userXray = false, hoodWanted = false, last = 0, pulse0 = 0, mood = 0, moodNow = 0, idleT = 0, held = false, inset = { top: 64, right: 0, bottom: 0, left: 0 }, still = 3, power = 1, corner = null
   const label = document.createElement('div'); label.className = 'pin'; label.hidden = true; host.prepend(cv); host.append(label)
   const center = new T.Vector3(), tmp = new T.Vector3()
   const box = new T.Box3()
-  const spotOf = id => SPOT[id] ? new T.Vector3(...SPOT[id]) : ['tire', 'lugs', 'pads'].includes(id) ? wheels[1].getWorldPosition(new T.Vector3()).add(new T.Vector3(0, 0, id === 'pads' ? 0.04 : 0.1)) : box.setFromObject(groups[id].node).getCenter(new T.Vector3())
+  const spotOf = id => SPOT[id] ? new T.Vector3(...SPOT[id]) : ON_WHEEL.includes(id) ? wheels[corner ?? 1].getWorldPosition(new T.Vector3()).add(new T.Vector3(0, 0, (id === 'pads' ? 0.04 : 0.1) * (corner === 0 || corner === 2 ? -1 : 1))) : box.setFromObject(groups[id].node).getCenter(new T.Vector3())
 
   const topOf = id => { // where the label's stem should touch: the top edge of the part
     if (['hood', 'trunk', 'dashboard'].includes(id)) return spotOf(id)
-    if (['tire', 'lugs', 'pads'].includes(id)) return spotOf(id).add(new T.Vector3(0, id === 'tire' ? 0.27 : id === 'pads' ? 0.15 : 0.07, 0))
+    if (ON_WHEEL.includes(id)) return spotOf(id).add(new T.Vector3(0, id === 'tire' ? 0.27 : id === 'pads' ? 0.15 : 0.07, 0))
     box.setFromObject(groups[id].node); const c = SPOT[id] ? spotOf(id) : box.getCenter(new T.Vector3()); return new T.Vector3(c.x, SPOT[id] ? c.y + 0.05 : box.max.y, c.z)
   }
   let anchor = new T.Vector3()
@@ -206,7 +208,7 @@ export const createCar = async host => {
     dipstick: t => { G.p_dipstick.position.y = 0.2 * press(t + 0.3) }, oilcap: t => turnAbout(G.p_oilcap, [1.6, 0.81, 0.135], 'y', press(t) * 1.6)
   }
   const rest = Object.fromEntries(['shell', 'hood', 'glass', 'interior', 'trunklid', 'baybits', ...LAMPS].filter(g => G[g]).map(g => [g, G[g].position.y]))
-  const settle = id => { if (['steeringwheel', 'steering'].includes(id)) { steer(-0.26); G.p_steering.position.z = 0 } if (id === 'suspension') for (const g in rest) G[g].position.y = rest[g]; if (['fan', 'brakepedal', 'dipstick', 'oilcap'].includes(id)) { G['p_' + id].position.set(0, 0, 0); G['p_' + id].rotation.set(0, 0, 0) } }
+  const settle = id => { if (['steeringwheel', 'steering'].includes(id)) { steer(state.wheel); G.p_steering.position.z = 0 } if (id === 'suspension') for (const g in rest) G[g].position.y = rest[g]; if (['fan', 'brakepedal', 'dipstick', 'oilcap'].includes(id)) { G['p_' + id].position.set(0, 0, 0); G['p_' + id].rotation.set(0, 0, 0) } }
 
   const setDial = (id, v) => {
     const g = groups[id]; if (!g || g.dial.value === v) return; g.dial.value = v; g.node.visible = v < 0.995 || g.kind !== 'inside' || !g.gone
@@ -214,11 +216,14 @@ export const createCar = async host => {
   }
   const PARTS = Object.keys(groups).filter(k => groups[k].kind === 'part')
   // the part being looked at is drawn last, so the glass in front never hides it
-  const glow = (id, k) => (parts[id] || []).forEach(g => { groups[g].hot.value = k })
+  const glow = (id, k) => (parts[id] || []).forEach((g, i) => { groups[g].hot.value = corner !== null && ON_WHEEL.includes(id) && i !== corner ? 0 : k })
+  // the same view from another corner: mirror it for the driver's side, turn it around for the back
+  const seenFrom = az => corner === null ? az : (corner % 2 ? 1 : -1) * (corner > 1 ? 180 - az : az)
   const lift = (id, on) => (parts[id] || []).forEach(g => { const q = groups[g]; q.up = on; q.meshes.forEach(m => { m.renderOrder = on ? 20 : 0 }); q.mats.forEach(m => { const t = on || m.userData.base.t; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true } m.depthWrite = on || m.userData.base.dw }) })
   const apply = () => {
     const a = state.az * RAD, e = state.el * RAD
     cam.position.set(state.t.x + state.d * Math.cos(e) * Math.cos(a), Math.max(0.09, state.t.y + state.d * Math.sin(e)), state.t.z + state.d * Math.cos(e) * Math.sin(a)); cam.lookAt(state.t)
+    if (!['steeringwheel', 'steering'].includes(active)) steer(state.wheel)
     G.hood.rotation.z = state.hood * HOOD_OPEN; G.trunklid.rotation.z = -state.trunk * 0.85
     const sh = state.shell; setDial('shell', sh); setDial('hood', Math.max(sh, 0)); setDial('trunklid', sh); setDial('baybits', Math.max(sh * 0.85, state.inn)); LAMPS.forEach(l => setDial(l, sh)); setDial('glass', Math.max(sh, state.cabin * 0.75)); setDial('interior', Math.max(state.inn, sh * 0.8))
     const mine = new Set(parts[active] || [])
@@ -232,7 +237,7 @@ export const createCar = async host => {
   }
   const frameUp = () => { // keep the car in the clear part of the screen, beside or above the panel
     const cw = Math.max(80, w - inset.right - inset.left), ch = Math.max(80, h - inset.bottom)
-    cam.aspect = w / h; cam.setViewOffset(w, h, (w - cw) / 2 - inset.left, (h - ch) / 2, w, h); cam.updateProjectionMatrix(); return { cw, ch }
+    cam.aspect = w / h; cam.setViewOffset(w, h, (w - cw) / 2 - inset.left, (h - ch) / 2 - (inset.top - 64) / 2, w, h); cam.updateProjectionMatrix(); return { cw, ch }
   }
   const room = d => { const { cw, ch } = { cw: Math.max(80, w - inset.right - inset.left), ch: Math.max(80, h - inset.bottom) }; return d * Math.max(h / ch * 0.92, (1.62 / (cw / h)) * 1, 1) }
   const go = (next, ms = 1500) => {
@@ -243,21 +248,22 @@ export const createCar = async host => {
 
   const api = {
     ids: Object.keys(VIEW),
-    focus(id, name) {
+    focus(id, name, at) { // at: which wheel (fl, fr, rl, rr), for parts that come in fours
       if (!parts[id] || !VIEW[id]) return api.reset()
-      if (active && active !== id) { glow(active, 0); lift(active, false); settle(active) }
-      active = id; pulse0 = performance.now(); anchor = topOf(id); lift(id, !['hood', 'trunk'].includes(id))
+      if (active) glow(active, 0)
+      if (active && active !== id) { lift(active, false); settle(active) }
+      corner = ON_WHEEL.includes(id) ? CORNERS[at] ?? null : null; active = id; pulse0 = performance.now(); anchor = topOf(id); lift(id, !['hood', 'trunk'].includes(id))
       const v = VIEW[id], m = v.mode === 'foot' ? 'cabin' : v.mode, k = clamp(room(1), 1, m === 'cabin' ? 1.25 : 1.7); foot = v.mode === 'foot'
-      go({ az: v.az, el: v.el, d: v.d * k, t: spotOf(id), hood: m === 'hood' ? 1 : 0, trunk: m === 'trunk' ? 1 : 0, shell: m === 'xray' || m === 'under' || (userXray && !['hood', 'cabin'].includes(m)) ? 1 : 0, cabin: m === 'cabin' ? 1 : 0, inn: m === 'under' ? 1 : 0, rim: m === 'wheel' ? 1 : 0, dim: ['hood', 'trunk'].includes(id) ? 0.3 : m === 'under' || m === 'xray' ? 1 : m === 'cabin' ? 0.55 : m === 'hood' ? 0.7 : 0.5 }); lampK = m === 'under' || m === 'xray' ? 1 : m === 'cabin' ? 1.15 : m === 'hood' ? 0.7 : ['hood', 'trunk'].includes(id) ? 0 : 0.28
+      go({ az: seenFrom(v.az), el: v.el, d: v.d * k, t: spotOf(id), hood: m === 'hood' ? 1 : 0, trunk: m === 'trunk' ? 1 : 0, shell: m === 'xray' || m === 'under' || (userXray && !['hood', 'cabin'].includes(m)) ? 1 : 0, cabin: m === 'cabin' ? 1 : 0, inn: m === 'under' ? 1 : 0, rim: m === 'wheel' ? 1 : 0, wheel: id === 'pads' ? 0 : TURNED, dim: ['hood', 'trunk'].includes(id) ? 0.3 : m === 'under' || m === 'xray' ? 1 : m === 'cabin' ? 0.55 : m === 'hood' ? 0.7 : 0.5 }); lampK = m === 'under' || m === 'xray' ? 1 : m === 'cabin' ? 1.15 : m === 'hood' ? 0.7 : ['hood', 'trunk'].includes(id) ? 0 : 0.28
       const b = document.createElement('b'); b.textContent = name || id; label.replaceChildren(b); label.hidden = false; kick()
     },
-    reset() { if (active) { glow(active, 0); lift(active, false); settle(active) } active = null; foot = false; label.hidden = true; goHome(1300) },
+    reset() { if (active) { glow(active, 0); lift(active, false); settle(active) } active = null; corner = null; foot = false; label.hidden = true; goHome(1300) },
     intro() { if (calm) return goHome(1); Object.assign(state, { az: 63, el: 2.2, d: 2.1, t: new T.Vector3(1.75, 0.5, 0.35), ...ZERO, dim: 0.25 }); go({ ...HOME(), d: room(HOME().d), ...ZERO }, 4600); to.slow = true },
     setXray(on) { userXray = on; const m = active && VIEW[active].mode; go({ shell: on || ['xray', 'under'].includes(m) ? 1 : 0 }, 700) },
     openHood(on) { hoodWanted = on; go({ hood: on ? 1 : 0 }, 900) }, isHoodOpen: () => (to || state).hood > 0.5,
     setPaint(n) { paints.forEach(m => m.color.set(PAINTS[n] ?? PAINTS.white)); still = 3; kick() },
     setMood(n) { mood = n; kick() }, // 0 calm, 1 careful, 2 stop
-    setInset(next) { inset = { ...inset, ...next }; if (!w) return; frameUp(); if (!active) goHome(700); else api.focus(active, label.textContent) },
+    setInset(next) { inset = { ...inset, ...next }; if (!w) return; frameUp(); if (!active) goHome(700); else api.focus(active, label.textContent, Object.keys(CORNERS)[corner]) },
     onPick(fn) { onPick = fn }, turn(deg) { go({ az: state.az + deg }, 500) }, zoom(k) { go({ d: clamp(state.d * k, 0.45, 10.5) }, 350) },
     stats: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, ratio }), still() { to && Object.assign(state, to); to = null; if (active) glow(active, 0.8); apply(); lamps(0.8, power); draw() }, state, view: VIEW
   }
@@ -273,7 +279,7 @@ export const createCar = async host => {
     last = now
     if (to) {
       const k = clamp((now - t0) / dur), q = to.slow ? 1 - Math.pow(1 - k, 3) : k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2
-      for (const f of ['az', 'el', 'd', 'hood', 'trunk', 'shell', 'cabin', 'inn', 'rim', 'dim']) state[f] = lerp(from[f], to[f], q)
+      for (const f of ['az', 'el', 'd', 'hood', 'trunk', 'shell', 'cabin', 'inn', 'rim', 'dim', 'wheel']) state[f] = lerp(from[f], to[f], q)
       state.t = from.t.clone().lerp(to.t, q); if (k >= 1) { to = null; still = 2 }
       if (!small || k > 0.2) { slow = dt > 34 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 14 && ratio > 1) { ratio = Math.max(1, ratio - 0.3); slow = 0; renderer.setPixelRatio(ratio); composer?.setPixelRatio(ratio); fit() } }
     } else if (!held && !calm && !active) { idleT += dt; state.az += Math.sin(idleT / 5200) * 0.012 }
@@ -282,7 +288,7 @@ export const createCar = async host => {
     apply(); lamps(hz, power)
     if (active) { const t = (now - pulse0) / 1000; glow(active, (['hood', 'trunk', 'tire', 'engine'].includes(active) ? 0.55 : 1) * (calm ? 0.7 : (0.62 + 0.3 * Math.sin(t * 3.2)) * clamp((t - 0.4) / 0.6))); if (!calm && t > 1.2) MOVES[active]?.(t - 1.2) }
     draw(); still--
-    if (active) { center.copy(anchor).project(cam); label.style.transform = `translate(${clamp((center.x + 1) / 2 * w, 80, w - 80)}px,${clamp((1 - center.y) / 2 * h, 126, h - 20)}px)` }
+    if (active) { center.copy(anchor).project(cam); label.style.transform = `translate(${clamp((center.x + 1) / 2 * w, 80, w - 80)}px,${clamp((1 - center.y) / 2 * h, inset.top + 70, h - 20)}px)` }
     if (!calm || busy || still > 0) kick()
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame) }
@@ -290,7 +296,7 @@ export const createCar = async host => {
 
   // ---- drag to spin, pinch or scroll to zoom, tap to pick
   const pts = new Map(); let moved = 0, gap = 0
-  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; held = true; if (to) { Object.assign(state, { hood: to.hood, trunk: to.trunk, shell: to.shell, cabin: to.cabin, inn: to.inn, rim: to.rim, dim: to.dim }); to = null } try { cv.setPointerCapture(e.pointerId) } catch { /* pointer already gone */ } })
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; held = true; if (to) { Object.assign(state, { hood: to.hood, trunk: to.trunk, shell: to.shell, cabin: to.cabin, inn: to.inn, rim: to.rim, dim: to.dim, wheel: to.wheel }); to = null } try { cv.setPointerCapture(e.pointerId) } catch { /* pointer already gone */ } })
   cv.addEventListener('pointermove', e => {
     const p = pts.get(e.pointerId); if (!p) return
     const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy)
@@ -311,7 +317,7 @@ export const createCar = async host => {
   }
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up)
 
-  steer(-0.26); fit(); Object.assign(state, { d: room(HOME().d) }); apply(); lamps(0.6, 1); draw()
+  steer(TURNED); fit(); Object.assign(state, { d: room(HOME().d) }); apply(); lamps(0.6, 1); draw()
   new ResizeObserver(() => { const before = room(1); fit(); const k = room(1) / before; if (!active) state.d *= k; if (to) { from.d *= k; to.d *= k } apply(); draw() }).observe(host)
   new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (seen) { still = 2; kick() } }).observe(host)
   document.addEventListener('visibilitychange', () => { still = 2; kick() })

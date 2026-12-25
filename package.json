@@ -5,12 +5,13 @@
   "description": "Helps people who know nothing about cars work out what is wrong and what to look at first.",
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 8655 --bind 127.0.0.1",
-    "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser/powers.cjs safety && node tests/browser/e2e.cjs chromium 390 844 && node tests/browser/regress.cjs chromium 1440 900 && node tests/browser/powers.cjs records && node tests/browser/powers.cjs listen && node tests/browser/powers.cjs offline && node tests/browser/powers.cjs axe",
+    "start": "node server/dev.mjs",
+    "test": "node --test --test-timeout=20000 \"tests/*.test.mjs\" \"tests/shop/*.test.mjs\"",
+    "test:browser": "node tests/browser/all.mjs",
     "handoff": "node tools/make-handoff.mjs",
     "score": "node tests/score.mjs",
-    "build": "node tools/make-sw.mjs"
+    "build": "node tools/make-sw.mjs",
+    "test:host": "deno test -A --unstable-kv tests/host.deno.mjs"
   },
   "devDependencies": {
     "@gltf-transform/cli": "latest",

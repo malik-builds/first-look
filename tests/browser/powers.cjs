@@ -1,10 +1,12 @@
-// The new powers, end to end. node tests/browser/powers.cjs <safety|records|listen|offline|axe> [width height]
+// The new powers, end to end. node tests/browser/powers.cjs <safety|records|live|listen|offline|axe> [width height]
 const pw = require('playwright'), fs = require('fs'), os = require('os'), path = require('path')
-const [, , part, W = 1280, H = 800] = process.argv, U = 'http://localhost:8655/index.html?debug'; let bad = 0
+const [, , part, W = 1280, H = 800] = process.argv, BASE = `http://localhost:${process.env.PORT || 8655}/index.html`, U = `${BASE}?debug`; let bad = 0
 const ok = (n, v, x = '') => { if (!v) { bad++; console.log(part, 'FAIL', n, x) } }
 const GPU = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'], size = { viewport: { width: +W, height: +H } }
 const watch = p => { const e = []; p.on('pageerror', x => e.push(x.message)); p.on('console', m => m.type() === 'error' && !/ERR_FAILED|ERR_INTERNET|car3d/.test(m.text()) && e.push(m.text())); return e }
 const noCar = c => c.route('**/car3d.js', r => r.abort())
+// Saved answers from the government site, so a slow day there isn't a failure here. The live part asks the real one.
+const GOV = require('./nhtsa.json'), savedGov = c => c.route(/nhtsa\.(dot\.)?gov\//, r => { const u = r.request().url(); return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: /DecodeVin/.test(u) ? GOV.vin : /recallsByVehicle/.test(u) ? GOV.recalls : GOV.complaints }) })
 
 const RUN = {
   async safety() { // the paths where a wrong turn could hurt someone
@@ -21,8 +23,13 @@ const RUN = {
     const b2 = await pw.chromium.launch(), c2 = await b2.newContext(size); await noCar(c2); const q = await c2.newPage(); await q.addInitScript(() => { window.stopped = 0; navigator.mediaDevices.getUserMedia = () => new Promise(r => { window.allow = () => r({ getTracks: () => [{ stop: () => { window.stopped++ } }] }) }) })
     await q.goto(U + '#sounds'); await q.locator('[data-act=hear]').click(); await q.evaluate(() => { location.hash = 'lights' }); await q.waitForTimeout(150); await q.evaluate(() => window.allow()); await q.waitForTimeout(150); ok('microphone let go after leaving', await q.evaluate(() => window.stopped) === 1); await b2.close()
   },
-  async records() { // real answers from the live government service, then the same screens when it is down
-    const b = await pw.chromium.launch(), c = await b.newContext(size); await noCar(c); const p = await c.newPage(), errs = watch(p); p.setDefaultTimeout(20000)
+  async live() { // the real government service, asked the way the app asks. Slow or down is reported, not hidden.
+    const { lookup, fromVin } = await import('../../js/records.js'), car = { year: '2003', make: 'Honda', model: 'Accord' }
+    const [r, v] = await Promise.all([lookup(car), fromVin('1HGCM82633A004352')].map(p => p.catch(e => ({ down: e.message })))); if (r.down || v.down || !r.recalls || !r.reports) return console.log('live SKIP the government site was too slow or down:', r.down || v.down || 'only half of it answered')
+    ok('recalls', r.recalls.length > 0); ok('owner reports', r.reports.total > 50, r.reports.total); ok('a VIN reads', v.make === 'Honda' && v.model === 'Accord' && v.year === '2003', JSON.stringify(v))
+  },
+  async records() { // what's on file for a car, then the same screens when half of it is missing and when it's all down
+    const b = await pw.chromium.launch(), c = await b.newContext(size); await noCar(c); await savedGov(c); const p = await c.newPage(), errs = watch(p); p.setDefaultTimeout(20000)
     await p.goto(U + '#car'); await p.fill('#vin', '1HGCM82633A00435O'); await p.locator('#vinform button').click(); ok('bad VIN explained', /never has I, O or Q/.test(await p.locator('#vinsay').innerText()))
     await p.fill('#vin', '1HGCM82633A004352'); await p.locator('#vinform button').click(); await p.waitForFunction(() => /2003 Honda Accord/i.test(document.querySelector('#vinsay').textContent)); ok('VIN fills the car', await p.inputValue('#c-model') === 'Accord')
     await p.locator('.recs').waitFor(); const n = +(await p.locator('.stat b').first().innerText()); ok('owner reports', n > 50, n); ok('recalls', await p.locator('.rec').count() > 0)
@@ -32,6 +39,7 @@ const RUN = {
     await c.grantPermissions(['clipboard-read', 'clipboard-write']); await p.locator('.pick button').nth(1).click(); await p.locator('[data-act=share]').click(); const url = await p.evaluate(() => navigator.clipboard.readText()); ok('link made', /#plan=/.test(url) && url.length < 1800, url.length)
     const c2 = await b.newContext(size); await noCar(c2); const q = await c2.newPage(), e2 = watch(q); await q.goto(url); await q.locator('.verdict').waitFor(); ok('link opens the same plan', await q.locator('.verdict h2').innerText() === await p.locator('.verdict h2').innerText() && await q.locator('.dots .bad').count() === 1)
     await q.goto(U.replace('?debug', '?x') + '#plan=eyJ2IjoxfQ'); await q.locator('#words').waitFor(); ok('broken link is harmless', true)
+    await c.route('**/recalls/**', r => r.abort()); await p.goto(U + '&1#car'); await p.waitForTimeout(200); const again = p.locator('[data-act=records]'); if (await again.count()) await again.click(); await p.getByText("Couldn't load the recalls just now").waitFor(); ok('says so when only the recalls are missing', await p.locator('.stat').count() === 1)
     await c.route('**/*nhtsa*/**', r => r.abort()); await p.goto(U + '&2#car'); await p.waitForTimeout(200); const go = p.locator('[data-act=records]'); if (await go.count()) await go.click(); await p.getByText("Couldn't reach the government records").waitFor(); ok('says so when it is down', true)
     ok('console clean', !errs.length && !e2.length, [...errs, ...e2].join(' | ')); await b.close()
   },
@@ -47,9 +55,11 @@ const RUN = {
     const b3 = await pw.chromium.launch({ args: ['--deny-permission-prompts'] }), c3 = await b3.newContext(size); await noCar(c3); const q = await c3.newPage(); await q.goto(U + '#sounds'); await q.locator('[data-act=hear]').click(); await q.getByText(/microphone is off|Couldn't use a microphone/).waitFor(); ok('no microphone is explained', true); await b3.close()
   },
   async offline() { // open it once, lose the signal, open it again
-    const b = await pw.chromium.launch({ args: GPU }), c = await b.newContext(size), p = await c.newPage(); p.setDefaultTimeout(25000); await p.goto('http://localhost:8655/index.html?debug&offline'); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller)
+    const b = await pw.chromium.launch({ args: GPU }), c = await b.newContext(size), p = await c.newPage(); p.setDefaultTimeout(25000); await p.goto(`${BASE}?debug&offline`); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller)
     await c.setOffline(true); await p.reload(); const errs = watch(p); await p.locator('#words').waitFor(); await p.waitForFunction(() => window.firstLook?.car, null, { timeout: 20000 }); ok('3D car with no signal', true)
-    await p.fill('#words', 'the thing i press to stop feels squishy'); await p.press('#words', 'Enter'); await p.locator('.stopbar,.v2').first().waitFor(); ok('understands with no signal', /brake/i.test(await p.locator('#panel').innerText())); ok('console clean', !errs.length, errs.join(' | ')); await b.close()
+    await p.fill('#words', 'the thing i press to stop feels squishy'); await p.press('#words', 'Enter'); await p.locator('.stopbar,.v2').first().waitFor(); ok('understands with no signal', /brake/i.test(await p.locator('#panel').innerText()))
+    for (let i = 0; i < 6 && !await p.locator('.verdict').count(); i++) { await p.locator('.opt').first().click(); await p.waitForTimeout(80) } await p.locator('[data-act=toshop]').click(); await p.fill('#carsay', '2014 honda civic'); await p.press('#carsay', 'Enter'); for (let i = 0; i < 5 && !await p.locator('#zipform').count(); i++) { await p.locator('.move [data-act=fact]').first().click(); await p.waitForTimeout(80) }
+    await p.fill('#zip', '43215'); await p.press('#zip', 'Enter'); await p.getByText("I couldn't open the shop list").waitFor(); await p.locator('.move [data-act=own]').click(); await p.fill('#own-name', 'Test Garage'); await p.fill('#own-phone', '6145550142'); await p.locator('#ownform .dark').click(); await p.locator('[data-act=callit]').click(); await p.locator('.script').waitFor(); ok('writes it up for a shop you know with no signal', true); ok('console clean', !errs.length, errs.join(' | ')); await b.close()
   },
   async axe() {
     const b = await pw.chromium.launch(), c = await b.newContext({ ...size, reducedMotion: 'reduce' }); await noCar(c); const p = await c.newPage(); await p.goto(U); await p.waitForTimeout(400)

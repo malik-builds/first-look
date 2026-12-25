@@ -1,6 +1,7 @@
 // Reads messy sentences on the device. No server, no key, works offline.
 // Two small models trained for this app (see tools/train_words.py): which problem it is, and whether it sounds dangerous.
 import { match, dangerIn as rules } from './engine.js'
+import { withoutCar } from './shop/car.js'
 
 const TABLE = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0 })
 const crc = s => { let c = 0xffffffff; for (const b of new TextEncoder().encode(s)) c = TABLE[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0 }
@@ -39,8 +40,9 @@ export const ready = (ms = 2500) => read ? Promise.resolve() : Promise.race([war
 
 const SURE = 0.34, WORDS_HELP = 0.22, RISKY = 0.5
 // Best problems first. sure is false when it's a toss-up, so the app can ask instead of guessing.
-export const understand = text => {
-  const words = match(text); if (!read) return words.length ? { ids: words, sure: true } : null
+// Which car it is says nothing about what's wrong with it, so its name is taken out before anything reads the sentence.
+export const understand = said => {
+  const text = withoutCar(said), words = match(text); if (!read) return words.length ? { ids: words, sure: true } : null
   const { p } = read(text), score = { ...p }; if (words[0]) score[words[0]] += WORDS_HELP
   const ids = Object.keys(score).sort((a, b) => score[b] - score[a])
   return { ids, sure: score[ids[0]] >= SURE && score[ids[0]] - score[ids[1]] > 0.06 }
@@ -50,8 +52,8 @@ const MAYBE = {
   power: 'Losing power in traffic is dangerous. Get somewhere safe and stop.', steer: "Steering trouble can get worse fast. Don't drive it until this is sorted out.", tire: "That tire may not hold. Don't drive on it.", gear: "It could roll or lose power when you need it. Don't drive it until this is sorted out.", light: "Some lights mean stop right now. Pull over somewhere safe while you check which one it is."
 }
 // The fixed rules go first and always win. The trained model can only add a warning, never take one away.
-export const dangerFor = text => {
-  const rule = rules(text); if (rule || !read) return rule
+export const dangerFor = said => {
+  const text = withoutCar(said), rule = rules(said) || rules(text); if (rule || !read) return rule
   const r = read(text); if (r.danger < RISKY) return null
   const id = understand(text).ids[0]
   return { id: 'maybe', text: MAYBE[id] || "This sounds like it could be dangerous. Stop somewhere safe and don't drive it until you've gone through this." }

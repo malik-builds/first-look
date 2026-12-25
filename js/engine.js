@@ -38,7 +38,11 @@ export const nextQuestion = (id, answers) => {
 
 const UNUSUAL = { k: 'other', text: 'Not one of the usual causes. A shop should take a look', part: null, found: false, score: 1 }
 
-export const plan = (id, answers = [], results = {}, { car, danger } = {}) => {
+// "Less likely" needs a check that came back fine, and "most likely" needs something that points at it.
+const rankOf = (c, i) => c.found ? 'found' : c.score > 0 ? i === 0 ? 'top' : 'maybe' : c.ruled ? 'less' : 'maybe'
+
+// level: what a shop, or the driver talking to one, has already said about driving it. It can only raise the answer.
+export const plan = (id, answers = [], results = {}, { car, danger, level = 0 } = {}) => {
   const p = PROBLEMS[id], ev = isElectric(car), tags = tagsOf(p, answers), known = tags.length > 0
   const sevs = answers.map(({ q, a }) => a < 0 ? p.unsure : p.q[q].o[a].sev), base = sevs.length ? Math.max(...sevs) : p.unsure
   // Nobody knows what is wrong and it may be serious: leave out anything that needs the engine running.
@@ -47,22 +51,27 @@ export const plan = (id, answers = [], results = {}, { car, danger } = {}) => {
   const wanted = p.s.map(parseStep).filter(s => !(ev && CHECKS[s.id].gas) && !(careful && ENGINE_ON.includes(s.id)) && (!s.when || !known || s.when.some(t => tags.includes(t))))
   const steps = guard(wanted.map(s => s.id), risk).map(x => ({ id: x }))
   const boost = answers.reduce((m, { q, a }) => a < 0 ? m : Object.entries(p.q[q].o[a].up).reduce((n, [k, v]) => ({ ...n, [k]: (n[k] || 0) + v }), m), {})
-  const found = k => steps.some(s => results[s.id] === 'bad' && (CHECKS[s.id].up || []).includes(k))
-  const cleared = k => steps.filter(s => results[s.id] === 'ok' && (CHECKS[s.id].up || []).includes(k)).reduce((n, s) => n + (CHECKS[s.id].clear || 3), 0)
+  const seen = r => Object.keys(results).filter(k => results[k] === r && Object.hasOwn(CHECKS, k)) // everything they looked at counts, even a check a shop asked for that isn't on this list
+  const found = k => seen('bad').some(c => (CHECKS[c].up || []).includes(k))
+  const cleared = k => seen('ok').filter(c => (CHECKS[c].up || []).includes(k)).reduce((n, c) => n + (CHECKS[c].clear || 3), 0)
   const causes = p.c.filter(([, , , , gasOnly]) => !(ev && gasOnly))
-    .map(([k, text, part, base = 0]) => ({ k, text, part, found: found(k), score: base + (boost[k] || 0) + (found(k) ? 20 : 0) - cleared(k) }))
+    .map(([k, text, part, base = 0]) => ({ k, text, part, found: found(k), ruled: cleared(k) > 0, score: base + (boost[k] || 0) + (found(k) ? 20 : 0) - cleared(k) }))
   const likely = causes.some(c => boost[c.k] > 0 && c.score > 0)
   const fits = !known || causes.some(c => boost[c.k] > 0)
   const top = (fits ? causes : [UNUSUAL]).filter(c => !likely || boost[c.k] > 0 || c.found).filter(c => c.k !== 'acw' || !known || tags.includes('acw')).sort((a, b) => b.score - a.score).slice(0, 4)
-    .map((c, i) => ({ ...c, rank: c.found ? 'found' : c.score <= 0 ? 'less' : i === 0 ? 'top' : 'maybe' }))
+    .map((c, i) => ({ ...c, rank: rankOf(c, i) }))
   // "Not sure" on every question takes the careful answer. A found hazard or a danger word can only raise the level.
-  const sev = Math.max(base, danger ? 2 : 0, ...steps.filter(s => results[s.id] === 'bad').map(s => CHECKS[s.id].badSev || 0))
+  const sev = Math.max(base, danger ? 2 : 0, level, ...seen('bad').map(c => CHECKS[c].badSev || 0))
   const ids = steps.map(s => s.id)
   const withTow = sev === 2 && !ids.includes('tow') && !ids.includes('spare') ? [...ids, 'tow'] : ids
   const withStop = sev === 2 && danger && !withTow.some(x => CHECKS[x].lvl === 0) ? ['stop', ...withTow] : withTow
   const ordered = [...withStop].sort((a, b) => CHECKS[a].lvl - CHECKS[b].lvl)
   return { problem: id, sev, causes: top, steps: ordered, shop: p.shop, done: ordered.filter(x => results[x]).length }
 }
+
+// Words that mean "get out" skip the questions. What was typed already answers the first one, so it counts as the answer.
+const TYPED = { gas: { smell: 0, leak: 5 }, fire: { smell: 1 } }
+export const answersIn = (id, danger) => { const a = TYPED[danger?.id]?.[id]; return a == null ? [] : [{ q: 0, a }] }
 
 export const said = (id, answers) => answers.filter(x => x.a >= 0).map(({ q, a }) => PROBLEMS[id].q[q].o[a].label)
 

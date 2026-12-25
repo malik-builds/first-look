@@ -9,7 +9,8 @@ const newest = cases => [...cases].sort((a, b) => b.at - a.at).slice(0, MAX)
 const asDoc = c => ({ kind: 'case', json: JSON.stringify(c), at: c.at })
 const writeLocal = d => { try { localStorage.setItem(KEY, JSON.stringify(d)) } catch { /* private mode: keep it in memory */ } }
 
-export const createStore = onChange => {
+// onChange: the person's own space loaded. onOther: another tab of this page saved something.
+export const createStore = (onChange, onOther = () => {}) => {
   let data = readLocal(), col = null, chain = Promise.resolve()
   const timers = new Map()
   const push = (id, value) => { // one write at a time, waits for a pause in the tapping
@@ -18,6 +19,7 @@ export const createStore = onChange => {
     timers.set(id, setTimeout(() => { chain = chain.then(() => value() && col.doc(id).set(value())).catch(e => console.warn('First Look could not save:', e?.code || e)) }, 700))
   }
   const set = next => { data = next; writeLocal(data) }
+  globalThis.addEventListener?.('storage', e => { if (e.key === KEY && e.newValue) { data = readLocal(); onOther() } })
   return {
     get: () => data,
     setCar(next) { set({ ...data, car: { ...next, at: Date.now() } }); push('car', () => ({ kind: 'car', ...data.car })) },

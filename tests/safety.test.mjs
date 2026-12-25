@@ -33,3 +33,7 @@ test('prices, percentages and unsafe jobs are cut from anything the agent writes
   assert.equal(cut('It is probably the belt. I am 90% sure it is safe. It costs $300. Ask the shop.'), 'It is probably the belt. Ask the shop.')
   assert.equal(cut('Open the radiator cap now. Never open the radiator cap when it is hot.'), 'Never open the radiator cap when it is hot.'); assert.equal(readReply(P({ why: 'Fine $400 job' })).why, '')
 })
+test('grinding when you stop is a brake warning, with or without the word brake', () => {
+  for (const t of ['it grinds when i stop', 'my car grinds when i stop', 'my 2014 honda civic grinds when i stop', 'grinding noise when i slow down', 'when i stop i hear grinding', 'there is a grinding sound every time i come to a stop', 'loud grinding while stopping']) assert.equal(dangerIn(t)?.id, 'brakes', t)
+  for (const t of ['it grinds when i turn the key then stops', "it won't stop grinding when i start it", 'the grinding stopped', 'gears grind when i shift', 'it grinds for a second and then it stops']) assert.equal(dangerIn(t), null, t)
+})

@@ -28,6 +28,6 @@ const speechOut = () => {
     stop: () => s.cancel()
   }
 }
-const saver = () => ({ save: async ({ filename, data }) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([data], { type: 'text/plain' })), download: filename }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) } })
+const saver = () => ({ save: async ({ filename, data, type = 'text/plain' }) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([data], { type })), download: filename }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) } })
 const MAKE = { dictation: speechIn, tts: speechOut, downloads: saver }
 export const use = name => self.claude?.use ? self.claude.use(name).catch(() => null) : Promise.resolve(MAKE[name]?.() ?? null)

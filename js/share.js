@@ -1,8 +1,8 @@
 import { dangerById } from './words.js'
 // A plan that fits in a link. Nothing is uploaded: the whole thing lives after the # in the address.
-const KEYS = { p: 'problem', w: 'words', a: 'answers', r: 'results', d: 'danger' }
-export const pack = S => {
-  const o = { v: 1, p: S.problem, w: S.words.slice(0, 200), a: S.answers.map(x => [x.q, x.a]), r: S.results, d: S.danger?.id || '' }
+// Short names keep the link short: p problem, w words, a answers, r results, d danger, s how serious it was by then.
+export const pack = (S, sev = 0) => {
+  const o = { v: 1, s: sev, p: S.problem, w: S.words.slice(0, 200), a: S.answers.map(x => [x.q, x.a]), r: S.results, d: S.danger?.id || '' }
   return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
 export const unpack = (code, { problems, checks, danger }) => {
@@ -16,7 +16,9 @@ export const unpack = (code, { problems, checks, danger }) => {
     // The sender's warning comes along by name, so shortened words can't lose it. The worst of the two wins.
     const sent = o.d ? dangerById(o.d) || { id: 'maybe', text: "The person who sent this was told not to drive it. Treat it as dangerous until it's checked." } : null, read = danger(words)
     const rank = d => !d ? 0 : ['gas', 'fire'].includes(d.id) ? 4 : d.id === 'battery' ? 3 : d.id === 'maybe' ? 1 : 2
-    return { problem: o.p, words, answers, results, danger: rank(read) > rank(sent) ? read : sent }
+    return { problem: o.p, words, answers, results, level: [1, 2].includes(o.s) ? o.s : 0, theirs: Object.keys(results), danger: rank(read) > rank(sent) ? read : sent }
   } catch { return null }
 }
-export { KEYS }
+// What this person checked. The sender's checks can turn a plan red, but a shop never hears them as yours until you've
+// tapped them too: anyone can make a link.
+export const mine = ({ results = {}, theirs = [] }) => Object.fromEntries(Object.entries(results).filter(([k]) => !theirs.includes(k)))

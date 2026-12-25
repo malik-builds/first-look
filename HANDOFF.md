@@ -4,17 +4,20 @@ You are taking over a working web app. This page tells you what it is, how it wo
 
 ## Start here (instructions for the next chat)
 
-1. Ask which hackathon this is for: its theme, deadline, judging points, team and age rules, and **whether projects started before the event are allowed**. First Look was started on December 23, 2026, and AI wrote most of the code. If the rules want new work or AI use disclosed, say so before building anything.
+1. This is being made for **Cosmo Hacks 2026**, Middle/High School division, solo. It has not been submitted. Everything is due **January 18, 2027 at 4 PM Central (5 PM Eastern)**. It was started on December 23, 2026, inside the building window, and Claude Code wrote most of the code. The rules want AI use disclosed, and the README does that.
 2. Run it and click through one problem before you change anything (see "Run it").
 3. Pick from "Best upgrades, ranked" to fit the judging points. Suggest the top 3 with a short reason each, then build.
 4. After each change run `npm test`. After changes to screens run the browser tests too.
 5. Keep the safety rules below. They matter more than any feature.
+6. Nothing goes public without the owner's yes: no public code page, no live link, no entry form.
 
 ## What it is
 
 Someone who knows nothing about cars types what is happening in their own words ("it squeaks when I stop at a light"). First Look asks a few easy questions, says whether it is OK to drive, then walks them through what to look at first: free one-minute looks, then small jobs, then the mechanic. A 3D car flies to each part and lights it up.
 
-**The one-line pitch:** a calm friend who knows cars, for people who don't.
+**The one-line pitch:** a service writer that works for you, not the shop.
+
+At a repair shop, a service writer listens to the customer and writes it down for the mechanic. First Look gives a new driver one of their own. It tells the shop before you get there and brings the answer back in plain words.
 
 **What it has**
 - 14 kinds of problem, 35 checks, most with a good vs bad picture
@@ -23,30 +26,38 @@ Someone who knows nothing about cars types what is happening in their own words 
 - A dashboard with 12 warning lights, and 12 car noises made in code to match yours against
 - An Emergency screen with 8 roadside cards and a 911 button
 - My car: make, model, gas / hybrid / electric, paint color, past checks you can reopen
-- A note for the mechanic that lists what was already checked
+- **The shop agent.** It asks the few things shops always ask, finds places nearby that fit the problem, writes it up in shop words, and waits for the answer. It has twelve moves, and *send* isn't one of them. You tap send
+- **The shop's side.** One link, no app, no login. A shop can say bring it in, tow it in, look at something, let me hear it, a question, a price to look at it, or no. When it asks for a look, the driver's 3D car flies to that part with a good and a bad picture
+- **Try both sides.** A pretend shop on the same screen, always labeled, so anyone can play the mechanic
+- 143,940 US repair shops, tire shops, dealers and tow trucks stored with the app. Your ZIP never leaves the phone
 - A small AI model of its own that reads messy sentences on the device, with no server and no key
 - Listen: records 6 seconds and shows the closest noises. Nothing is uploaded
-- Real recalls and complaints for the exact car from the US government, and a VIN reader
-- Works with no signal after the first visit, and a link that sends the whole plan to someone
+- Real recalls and complaints for the year, make and model from the US government. A VIN fills those in
+- The car checks work with no signal after the first visit, on https (or with `?offline` in the address). A message to a shop waits and goes out when it can
+- A link that sends the whole plan to someone
 - Only on claude.ai: a Claude agent on the same screens: asks its own questions, reads a photo, answers follow-ups, updates the plan, looks up recalls with links
 - Talk instead of typing, and read-aloud for when your hands are busy
 - A Sources page. 29 facts, each with links to where they were checked
 
 ## Run it
 
-It is plain HTML, CSS and JavaScript modules. No build step and nothing to install.
+It is plain HTML, CSS and JavaScript modules. No build step and nothing to install. You need Node 22 or newer.
 
 ```bash
 npm start
 ```
 
-Then open http://localhost:8655. Opening `index.html` straight from the folder will not work, because browsers block modules there. You need internet for the 3D library and the font; without them the app still works, just with no car.
+Then open the address it prints, usually http://localhost:8655. The mailbox runs with it. To see the shop's page in its own tab, send one to the demo shop and tap **Open on another screen**. Texts to real shops only carry a link on https, because nobody else can open a localhost address. Add `?debug` to test that part. Opening `index.html` straight from the folder will not work, because browsers block modules there.
 
 ```bash
 npm test
 ```
 
-Browser tests need Playwright (`npm i -D playwright && npx playwright install chromium`) and the server running:
+The browser tests start their own copy of the site:
+
+```bash
+npm install && npx playwright install chromium webkit
+```
 
 ```bash
 npm run test:browser
@@ -54,7 +65,7 @@ npm run test:browser
 
 ## What needs claude.ai and what doesn't
 
-On a normal web link everything works on the device: the sentence reader, Listen, talking, read-aloud, government records, saving and sharing. No server and no keys. `js/device.js` picks the browser's own version of each feature.
+On a normal web link everything about the car works on the device: the sentence reader, Listen, talking, read-aloud, government records, saving and sharing. No keys. Only one thing needs a server: getting a shop's answer back by itself. That is the small mailbox in `server/`, and it only ever holds locked text. Without it the app still writes the message and hands it to your texting app, and you tap in what the shop says. `js/device.js` picks the browser's own version of each feature.
 
 Opened as a claude.ai artifact, `window.claude.use(name)` also gives it the Claude agent, photo reading and web search. Those buttons hide themselves anywhere else. To run the agent on your own site, add a `sample` entry to `MAKE` in `js/device.js`.
 
@@ -69,6 +80,10 @@ Return an object with the same shape for each name, or `null` to hide that featu
 | `downloads` | `save({ filename, data })` | make a Blob link |
 
 Add rate limits to that server function, or strangers can spend your credits.
+
+### The claude.ai copy
+
+The private phone version is a claude.ai page made from these same files. `node tools/make-artifact.mjs <empty folder>` builds it. Three things differ there: government records are hidden (claude.ai blocks calls to other sites), the share link is hidden (the page has no link of its own to send), and Listen uses its own measurements without YAMNet (claude.ai does not take that file type). Its shop list is cut into bigger map squares, because a page there holds 256 files. There is no mailbox there either, so live answers from a second phone need the normal web version. `onClaude` in `js/app.js` switches the first two.
 
 ## How it fits together
 
@@ -93,23 +108,39 @@ Add rate limits to that server function, or strangers can spend your credits.
 | `js/sounds.js` | car noises made with Web Audio. No sound files |
 | `js/store.js` | saving, in the browser and in the private database when there is one |
 | `js/sources.js` | the facts and their links |
+| `js/html.js` | makes any typed, sent or AI-written text safe to show |
+| `js/shop/writer.js` | the agent: looks at where things stand and picks the next move |
+| `js/shop/control.js` | connects the agent to the page: searches, opens mail, moves the car |
+| `js/shop/find.js` | shop search. The list is `assets/shops/`, built by `tools/make_shops.py` |
+| `js/shop/ticket.js`, `lingo.js`, `sheet.js` | the write-up: what goes in it, the shop words, how it looks |
+| `js/shop/talk.js`, `pad.js` | what each side can say, and how it reads to the other side |
+| `js/shop/driver-view.js`, `desk-view.js`, `desk.js` | the driver's screen, the shop's screen, and the page a shop opens (`shop.html`) |
+| `js/shop/box.js`, `mail.js`, `outbox.js`, `code.js` | locking messages, carrying them, keeping one safe until it gets through, and packing them into a link |
+| `js/shop/clip.js` | six seconds of the noise, made small enough to send |
+| `server/` | the mailbox and the site: `dev.mjs` runs it on a laptop, `deploy.mjs` on Deno Deploy |
+
+What the agent must do and must never do, and the test for each line, is in `docs/shop-agent.md`.
 
 **One problem, start to finish:** the sentence goes to the fixed danger rules first, on the page, before any AI. The trained model may add a warning but never remove one (`dangerFor()`). Then Claude gets it, or `understand()` picks a problem and `nextQuestion()` asks. `plan()` returns the drive level, causes and ordered checks. Each "Looks good" or "Found something" runs `plan()` again, so causes move up or down and the answer can turn red.
 
 **The agent does not write the checks.** It picks ids from the same checked list, plus at most 2 extra steps of its own. `readReply()` throws away ids that don't exist, sorts easiest first, and can only raise the danger level. If Claude is slow, busy or answers badly, the built-in questions take over.
+
+**Sending it ahead:** `decide()` in `writer.js` reads the state and names one move. When the write-up is ready the driver reads it and taps send. The key to the conversation sits after the # in the link, which a browser never sends to a server. Every answer from a shop goes through `talk.js`, which drops anything it doesn't know and anything unsafe, and says it in plain words.
 
 To add a check: add it to `CHECKS`, name it in a problem's `s` list, and add a source if it is a safety claim. The tests catch wrong ids, missing pictures and bad order.
 
 ## Do not break these
 
 1. **Danger words are checked on the page, before any AI.** Never let a model decide this alone.
-2. **The drive answer only goes up.** An AI answer or a good check result can never lower it.
+2. **The drive answer only goes up.** An AI answer, a shop or a good check result can never lower it. The one exception is the driver taking back or changing their own answer.
 3. **Gas smell or fire means get out and get a tow.** No other steps, whoever wrote the plan.
 4. **Not sure plus serious is treated as serious**, and never asks for a running engine.
 5. **Electric and hybrid cars** always get the orange cable warning, and never gas-car jump steps.
 6. **Never** tell a beginner to open a hot cooling system, get under a jacked car, or take apart brakes, fuel, airbags or high voltage parts.
 7. No made-up percentages or prices. Causes say "Most likely" or "Possible".
-8. Anything typed by a person or written by Claude goes through `E()` or `textContent`. Links must be http or https.
+8. **Sending is never the agent's move.** Only a person's tap sends, and a real shop is never shown saying something it didn't say.
+9. **A shop can't make it look safer,** and a check that isn't safe right now is not passed along, even if a shop asks.
+10. Anything typed by a person, sent by a shop or written by Claude goes through `E()` or `textContent`. Links must be http or https.
 
 ## Look and voice
 
@@ -123,8 +154,9 @@ To add a check: add it to `CHECKS`, name it in a problem's `s` list, and add a s
 
 Last run December 24, 2026. The scores are in `tests/SCORE.md`.
 
-- **Logic tests** (`npm test`) walk every answer path for gas and electric cars, plus dangerous and harmless sentences.
-- **Browser tests** (`npm run test:browser`, with the site running) go through all 14 problems, 12 lights, 12 sounds, the emergency cards, keyboard only, saving, live government records, the VIN reader, share links, listening through a pretend microphone, no signal, and accessibility rules. Sizes 320 to 1440 px in Chrome's engine and 390 px in Safari's.
+- **Logic tests** (`npm test`, over 320 of them) walk every answer path for gas and electric cars, plus dangerous and harmless sentences, the agent, the translator, the shop search, the locked messages and the mailbox.
+- **Browser tests** (`npm run test:browser`, 24 groups) go through all 14 problems, 12 lights, 12 sounds, the emergency cards, keyboard only, saving, government records, the VIN reader, share links, listening through a pretend microphone, no signal, accessibility rules, and a driver and a shop talking to each other in two windows. Sizes 320 to 1440 px in Chrome's engine and 390 px in Safari's.
+- **Host tests** (`npm run test:host`, needs Deno) run the site and mailbox the way a web host would.
 - **Smooth:** 60 frames a second on a Mac with 8 GB.
 
 **Not tested for real**
@@ -132,6 +164,8 @@ Last run December 24, 2026. The scores are in `tests/SCORE.md`.
 - Talking to it with a real voice, and Listen next to a real broken car.
 - A real phone. Phone sizes were tested in browsers on a Mac.
 - Nobody who fixes cars for a living has read the advice.
+- No real shop has opened the shop page. It has only been used with the pretend shop and a made-up number.
+- The mailbox has run on this Mac and in Deno here, not on a public host yet.
 
 ## What already went wrong, so you don't repeat it
 
@@ -145,7 +179,8 @@ Last run December 24, 2026. The scores are in `tests/SCORE.md`.
 - The seats hid the shifter and start button, so those views are see-through. Look at a part from the real camera after moving anything.
 - At some window sizes the car's nose was cut off, because the camera was placed before the panel had its real size. `refit()` in `car3d.js` keeps the framing now.
 - The car area stayed blank when the page opened in a background tab, because browsers stop animation frames there. `refit()` draws a still picture right away.
-- `node --test tests/` fails on newer Node. Use `node --test tests/*.test.mjs`.
+- `node --test tests/` fails on newer Node. Use `npm test`.
+- ntfy.sh looked like a free way to carry the messages. It turned the app away, and its terms don't allow working around that. That's why there is a small mailbox of our own.
 
 ## Limits to be honest about
 
@@ -156,19 +191,22 @@ Last run December 24, 2026. The scores are in `tests/SCORE.md`.
 
 ## Best upgrades, ranked
 
-1. **A real mechanic checks it.** One hour with one person, then put their name (with permission) and what they changed on the Sources page. *Small.*
-2. **Try it with 5 students.** Write down where they got stuck and fix it. *Small.*
-3. **Record real car noises** and score Listen on them. *Medium.*
-4. **Spanish.** All the words live in `know.js` and `views.js`. Have a fluent person check the safety lines. *Medium.*
-5. **Point the camera at the engine** and light up the same part on the 3D car. *Large.*
+1. **Put it online with the mailbox,** so a judge can open the driver's side on one phone and the shop's side on another. `server/deploy.mjs` is ready for Deno Deploy, which is free to start. *Small, needs the owner's sign-in.*
+2. **A real mechanic checks it.** One hour with one person, then put their name (with permission) and what they changed on the Sources page. *Small.*
+3. **Try it with 5 students.** Write down where they got stuck and fix it. *Small.*
+4. **Record real car noises** and score Listen on them. *Medium.*
+5. **Spanish.** All the words live in `know.js` and `views.js`. Have a fluent person check the safety lines. *Medium.*
+6. **Point the camera at the engine** and light up the same part on the 3D car. *Large.*
 
-**Leave out:** accounts, price estimates, booking mechanics, and a chat window as the main screen. They add clutter and weaken the one thing it does well.
+**Leave out:** accounts, price estimates, shop reviews, and a chat window as the main screen. They add clutter and weaken the one thing it does well.
 
-## A 90 second demo that works
+## A 90 second live demo that works
 
-1. **0:00** "My car is making a noise and I know nothing about cars." Type it badly, on purpose.
-2. **0:15** One easy question. Answer it.
-3. **0:25** The plan. The car spins and lights up the brake pads. Show the good vs bad picture.
-4. **0:45** Tap "Found something". The answer turns red in front of them.
-5. **1:00** Start over with "wont start and i smell gas". It drops everything: get out, get a tow. Say that this check runs before the AI and the AI can't undo it.
-6. **1:15** Show the mechanic note. "Now I can't get talked into something I don't need."
+The finished 2:51 demo video is separate. This is for showing it to someone in person.
+
+1. **0:00** "My car won't start and I know nothing about cars." Type *"my 2014 civic goes ruh ruh ruh and never turns on"*.
+2. **0:15** One easy question. Then the road sign, and the car flies to the first thing to look at.
+3. **0:30** Tap **Send it ahead**, answer two questions, tap **Try both sides**, tap send. The paper flies to the shop.
+4. **0:50** Hand them the mouse. "Now you're the mechanic." They tap **Have them look at something**, and the car flies there on the driver's side.
+5. **1:05** Start over with "it smells like gas in here". It drops everything: get out, get a tow. Say that this check runs before the AI and the AI can't undo it.
+6. **1:15** "Shops have a service writer. Now I have one too."

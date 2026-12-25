@@ -1,7 +1,8 @@
 // Real records for a real car, straight from the US government (NHTSA). Public, free, and no key needed.
 const API = 'https://api.nhtsa.gov', VIN = 'https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'
-const get = async (url, ms = 12000) => { const r = await fetch(url, { signal: AbortSignal.timeout(ms) }); if (!r.ok) throw new Error(`NHTSA said ${r.status}`); return r.json() }
-const ask = c => new URLSearchParams({ make: c.make.trim(), model: c.model.trim(), modelYear: String(c.year).trim() })
+const WAIT_MS = 30000 // on a bad day the government site takes 20 seconds to answer, and it is worth the wait
+const get = async (url, ms = WAIT_MS) => { const r = await fetch(url, { signal: AbortSignal.timeout(ms) }); if (!r.ok) throw new Error(`NHTSA said ${r.status}`); return r.json() }
+const ask = (c, model) => new URLSearchParams({ make: c.make.trim(), model, modelYear: String(c.year).trim() })
 export const known = c => Boolean(c?.make?.trim() && c?.model?.trim() && /^(19|20)\d\d$/.test(String(c?.year).trim()))
 
 // Their categories in plain words, and which of our problems each one belongs to.
@@ -21,10 +22,19 @@ export const shapeReports = d => {
   return { total: (d.results || []).length, top: Object.entries(n).sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ name, count })) }
 }
 export const forProblem = (reports, problem) => reports.top.filter(t => KIND.find(k => k[1] === t.name)?.[2].includes(problem)).reduce((s, t) => s + t.count, 0)
-export const lookup = async car => {
-  const q = ask(car), [a, b] = await Promise.allSettled([get(`${API}/recalls/recallsByVehicle?${q}`), get(`${API}/complaints/complaintsByVehicle?${q}`)])
+// The list spells some names its own way: MAZDA3, ES350, but IS 250. Other ways to say the same name, likeliest first.
+export const spellings = ({ make, model }) => {
+  const m = tidy(model), bare = m.replace(/\s+/g, ''), apart = m.replace(/^([a-z]+)(\d)/i, '$1 $2')
+  return [...new Set([...(/^mazda$/i.test(tidy(make)) && /^\d$/.test(m) ? [`mazda${m}`] : []), m, ...(/^[a-z]+\s?\d+$/i.test(m) ? [bare, apart] : [])])].slice(0, 3)
+}
+const records = async (car, model) => {
+  const q = ask(car, model), [a, b] = await Promise.allSettled([get(`${API}/recalls/recallsByVehicle?${q}`), get(`${API}/complaints/complaintsByVehicle?${q}`)])
   if (a.status === 'rejected' && b.status === 'rejected') throw a.reason
   return { car: [car.year, car.make, car.model].map(tidy).join(' '), recalls: a.status === 'fulfilled' ? shapeRecalls(a.value) : null, reports: b.status === 'fulfilled' ? shapeReports(b.value) : null }
+}
+export const lookup = async car => {
+  let found; for (const model of spellings(car)) { found = await records(car, model); if (found.recalls?.length || found.reports?.total) break }
+  return found
 }
 export const goodVin = v => /^[A-HJ-NPR-Z0-9]{17}$/i.test(String(v).trim())
 export const fromVin = async vin => {

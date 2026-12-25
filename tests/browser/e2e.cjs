@@ -1,6 +1,6 @@
 // Start the site first (npm start). node tests/browser/e2e.cjs <chromium|webkit> <width> <height>
 const pw=require('playwright');const [,,B,W,H]=process.argv,T=`${B}-${W}`;
-const U='http://localhost:8655/index.html?debug';let bad=0;const ok=(n,v,x='')=>{if(!v){bad++;console.log(T,'FAIL',n,x)}};
+const U=`http://localhost:${process.env.PORT||8655}/index.html?debug`;let bad=0;const ok=(n,v,x='')=>{if(!v){bad++;console.log(T,'FAIL',n,x)}};
 (async()=>{const b=await pw[B].launch(B==='chromium'?{args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']}:{});
 const errs=[];const open=async(o={},init)=>{const c=await b.newContext({viewport:{width:+W,height:+H},hasTouch:+W<700,...o});if(init)await c.addInitScript(init);if(process.env.NOCAR)await c.route('**/car3d.js',r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(25000);p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&!(process.env.NOCAR&&/ERR_FAILED|car3d|Failed to load/.test(m.text()))&&errs.push(m.text()));await p.goto(U,{waitUntil:'commit'});await p.waitForSelector('#words');await p.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(11, 14, 20)');return p};
 const wide=async(p,n)=>{const r=await p.evaluate(()=>{const w=innerWidth,out=[];if(document.documentElement.scrollWidth>w)out.push('page '+document.documentElement.scrollWidth);const pn=document.getElementById('panel');if(pn.scrollWidth>pn.clientWidth+1)out.push('panel '+pn.scrollWidth+'>'+pn.clientWidth);
