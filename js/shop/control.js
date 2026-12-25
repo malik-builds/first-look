@@ -39,7 +39,8 @@ export const createShop = app => {
   const link = a => !a.key || !a.pick ? '' : app.can().mail ? shopLink(document.baseURI, a.key) : code.text ? shopLink(document.baseURI, a.key, code.text) : ''
   const textLink = a => !a.pick?.demo && reachable() ? link(a) : ''
 
-  const update = (a, more = {}) => { app.set({ shop: a, ...more }); app.save(); app.draw(); app.aim(); settle() }
+  // top: you moved to a new step, so start at its top. An answer that lands while you read never moves the page.
+  const update = (a, more = {}, { top = false } = {}) => { app.set({ shop: a, ...more }); app.save(); app.draw({ top }); app.aim(); settle() }
   const fresh = next => { ui = { ...next } }
   const redraw = () => { app.draw(); app.aim() }
 
@@ -153,7 +154,7 @@ export const createShop = app => {
     toshop() { if (!app.state().shop) app.set({ shop: { ...W.NEW, no: newId(), made: Date.now() } }); app.save(); fresh({}); was = null; app.go('shop') }, toplan: () => app.go('home'),
     fact: b => { const a = W.answerFact(agent(), b.dataset.q, b.dataset.a); fresh({}); update(a) }, skipfact: b => update(W.skipFact(agent(), b.dataset.q)),
     locate, replace: () => { fresh({}); leave(); update(W.startOver(agent())) }, own() { const on = !ui.own; fresh({ own: on }); leave(); update(W.startOver(agent())) },
-    demo: () => take(DEMO), pickshop: b => take(now().move.shops[+b.dataset.i]), relist: () => { fresh({}); leave(); update(W.backToList(agent())) },
+    demo: () => take(DEMO), pickshop: b => take(now().move.shops[+b.dataset.i]), relist: () => { fresh({}); leave(); update(W.backToList(agent()), {}, { top: true }) },
     nextshop: () => take(now().move.shop, W.moveOn), another: () => acts.relist(),
     textit() { const a = send('text'), { id } = app.state(); app.set({ shop: a }); app.save(); if (textLink(a)) { connect(); postTicket(a) } setTimeout(() => { if (isOpen(id)) { redraw(); settle() } }, 400) }, // saved before the messages app takes over the screen, redrawn after
     callit: () => update(send('call')), async copytext(b) { const x = now(), text = textMessage(x.ticket, { link: textLink(x.a) }); try { await navigator.clipboard.writeText(text) } catch { const n = panel.querySelector('.move .note'); n.closest('details').open = true; getSelection().selectAllChildren(n); b.textContent = 'Selected. Now copy it'; return } const a = send('copy'); if (textLink(a)) { connect(); postTicket(a) } app.tell('Copied'); update(a) },
@@ -165,7 +166,7 @@ export const createShop = app => {
     term: b => { ui = { ...ui, term: b.dataset.id }; redraw(); if (app.phone()) scrollTo({ top: 0, behavior: 'smooth' }) },
     async calendar(b) { const { a, move, ticket } = now(); try { await app.api().downloads.save({ filename: 'car-appointment.ics', type: 'text/calendar', data: calendarFile(move.msg, a.pick, ticket.title) }); b.textContent = 'Saved. Open it to add it' } catch (e) { if (e?.code !== 'declined') b.textContent = "Couldn't save it here" } }
   }
-  const take = (shop, how = W.pickShop) => { fresh({}); leave(); was = null; code = { for: '', text: '' }; update({ ...how(agent(), shop), key: shop && canLink() ? newKey() : '' }) }
+  const take = (shop, how = W.pickShop) => { fresh({}); leave(); was = null; code = { for: '', text: '' }; update({ ...how(agent(), shop), key: shop && canLink() ? newKey() : '' }, {}, { top: true }) }
 
   const submit = f => {
     if (f.id === 'carform') { const text = f.elements.carsay.value.trim(), found = readCar(text); if (!found?.model) { fresh({ car: text, oops: text ? "I couldn't find a model in that. Try it like: 2014 Honda Civic" : 'Type what it is, or tap Not sure.' }); return redraw() } fresh({}); app.setCar(found); update(agent()) }

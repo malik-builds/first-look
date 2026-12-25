@@ -5,7 +5,7 @@ import { startSite } from '../../server/dev.mjs'
 
 const AT_ONCE = 4, LIMIT_MS = 170000, here = new URL('./', import.meta.url), only = process.argv.slice(2)
 const JOBS = [
-  ['shop.cjs', 'loop'], ['careful.cjs'], ['lost.cjs'], ['shop.cjs', 'demo'], ['shop.cjs', 'hear'], ['shop.cjs', 'list'], ['shop.cjs', 'static'], ['shop.cjs', 'signal'], ['shop.cjs', 'keys'], ['shop.cjs', 'sizes', '320,768'], ['shop.cjs', 'sizes', '390,1440'], ['shop.cjs', 'sizes', '1024'],
+  ['shop.cjs', 'loop'], ['careful.cjs'], ['lost.cjs'], ['shop.cjs', 'demo'], ['shop.cjs', 'hear'], ['shop.cjs', 'list'], ['shop.cjs', 'top'], ['shop.cjs', 'static'], ['shop.cjs', 'signal'], ['shop.cjs', 'keys'], ['shop.cjs', 'sizes', '320,768'], ['shop.cjs', 'sizes', '390,1440'], ['shop.cjs', 'sizes', '1024'],
   ['powers.cjs', 'safety'], ['powers.cjs', 'records'], ['powers.cjs', 'live'], ['powers.cjs', 'listen'], ['powers.cjs', 'offline'], ['powers.cjs', 'axe'], ['regress.cjs', 'chromium', '390', '844'], ['regress.cjs', 'webkit', '1280', '800'],
   ['e2e.cjs', 'chromium', '390', '844'], ['e2e.cjs', 'chromium', '1440', '900'], ['e2e.cjs', 'webkit', '390', '844', { NOCAR: '1' }], ['e2e.cjs', 'chromium', '320', '640', { NOCAR: '1' }]
 ].filter(job => !only.length || only.some(w => job.includes(w) || job[0].startsWith(w)))

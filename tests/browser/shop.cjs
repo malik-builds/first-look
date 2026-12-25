@@ -1,4 +1,4 @@
-// The mechanic agent, end to end, on its own copy of the site. node tests/browser/shop.cjs <loop|demo|hear|list|static|signal|keys|sizes|all>
+// The mechanic agent, end to end, on its own copy of the site. node tests/browser/shop.cjs <loop|demo|hear|list|top|static|signal|keys|sizes|all>
 const { pw, fs, phone, desktop, device, watch, url, toPlace, ownShop, see, micFile, runAll, site } = require('./kit.cjs')
 const wide = async (p, name, ok) => {
   const out = await p.evaluate(() => {
@@ -68,6 +68,16 @@ const RUN = {
     await d.locator('[data-act=pickshop]').first().click(); await see(d, `Here's what ${names[0]} will get.`); ok('it opens a text to them, and does not send it', /^sms:\+1\d{10}[?&]/.test(await d.locator('[data-act=textit]').getAttribute('href')))
     await d.locator('[data-act=copytext]').click(); await d.locator('[data-act=sent]').click(); await d.getByText('They called or texted me back').click(); await d.locator('main .k-no').click(); await see(d, /They can't take it\. .+ is next/); await d.locator('[data-act=nextshop]').click(); await see(d, /^Here's what .+ will get/)
     ok('the next one is a different shop', !(await d.locator('.agent').innerText()).includes(names[0])); ok('the ZIP is not kept', !/43215|"lat"/.test(await d.evaluate(() => JSON.stringify(localStorage)))); ok('nothing left for another site', !out.filter(u => !/nhtsa/.test(u)).length, out.join(' ')); ok('console clean', !errs.length, errs.join(' | '))
+  },
+  async top(b, ok) { // picking a shop from low on the list opens the next step at its top, where the send button is
+    const errs = [], walk = async (size, name) => {
+      const d = await device(b, size, errs), atTop = async what => ok(`${name}: ${what}`, await d.evaluate(() => document.getElementById('panel').scrollTop + scrollY) === 0 && await d.locator('.move').evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight }))
+      await toPlace(d); await d.fill('#zip', '43215'); await d.locator('#zipform .dark').click(); await d.locator('.places').first().waitFor()
+      await d.locator('[data-act=demo]').scrollIntoViewIfNeeded(); await d.locator('[data-act=demo]').click(); await d.locator('[data-act=senddemo]').waitFor(); await atTop('the demo shop opens at the top')
+      await d.locator('[data-act=relist]').scrollIntoViewIfNeeded(); await d.locator('[data-act=relist]').click(); await d.locator('.places').first().waitFor(); await atTop('so does going back to the list')
+      await d.locator('[data-act=pickshop]').last().scrollIntoViewIfNeeded(); await d.locator('[data-act=pickshop]').last().click(); await d.locator('[data-act=textit]').waitFor(); await atTop('so does a real shop'); await d.context().close()
+    }
+    await Promise.all([walk({ viewport: { width: 1280, height: 640 } }, 'computer'), walk(phone, 'phone')]); ok('console clean', !errs.length, errs.join(' | '))
   },
   async static(b, ok) { // a copy of the site with no mailbox: a plain text goes out, and you pass along what they said
     const errs = [], d = await device(b, phone, errs, { permissions: ['clipboard-read', 'clipboard-write'] }); await d.context().route('**/api/**', r => r.fulfill({ status: 404, body: 'no' })); await toPlace(d); await ownShop(d)
