@@ -78,14 +78,15 @@ const refocus = (place, sel) => {
   if (sel != null) try { el.setSelectionRange(sel, sel) } catch { /* not a text field */ }
 }
 let scopeWas = null, drawnFor = null
+const BOXES = ['zip', 'carsay', 'own-name', 'own-phone', 'f-name', 'f-phone'], halfTyped = () => BOXES.map(id => $(id)).filter(i => i && i.value !== i.defaultValue).map(i => [i.id, i.value])
 const draw = ({ top = false, focus = false } = {}) => {
-  const was = document.activeElement, inside = was !== panel && panel.contains(was), place = placeOf(was), sel = inside ? was.selectionStart : null, y = panel.scrollTop, typed = drawnFor === S.id ? ['note', 'back', 'cost'].map(id => [id, $(id)?.value]).filter(([, v]) => v) : []; drawnFor = S.id // words typed for one shop never show up in front of another
+  const was = document.activeElement, inside = was !== panel && panel.contains(was), place = placeOf(was), sel = inside ? was.selectionStart : null, y = panel.scrollTop, typed = drawnFor === S.id ? ['note', 'back', 'cost'].map(id => [id, $(id)?.value]).filter(([, v]) => v) : [], half = drawnFor === S.id ? halfTyped() : []; drawnFor = S.id // words typed for one shop never show up in front of another
   panel.className = S.view === 'emergency' ? 'sosv' : ''
   try { panel.innerHTML = screen() } catch (e) { console.warn('First Look could not show that:', e?.message); set(FRESH); panel.innerHTML = V.home(S, can, store.get()) }
   if (scopeWas && S.hear.state !== 'on' && $('scope') && !$('scope').hidden) $('scope').replaceWith(scopeWas) // keep the picture of the sound after the recording ends
   document.body.classList.toggle('nocar', !WITH_CAR.includes(S.view) || carFailed || (S.view === 'shop' && !shop.needsCar()))
   document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === `#${S.view}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
-  $('mic')?.classList.toggle('on', listening); for (const [id, v] of typed) if ($(id) && !$(id).value) $(id).value = v // an answer landing mid-sentence doesn't wipe it
+  $('mic')?.classList.toggle('on', listening); for (const [id, v] of typed) if ($(id) && !$(id).value) $(id).value = v; for (const [id, v] of half) if ($(id)) $(id).value = v // an answer landing mid-sentence doesn't wipe it
   shop.showDesk(); showNews()
   layout(); if (top) toTop(); else panel.scrollTop = y
   if (focus) panel.focus({ preventScroll: true }); else if (inside) refocus(place, sel)

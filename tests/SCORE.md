@@ -21,7 +21,7 @@ Scored on December 24, 2026 with `node tests/score.mjs`.
 What to know about these numbers:
 - After the sealed test was scored, fixed rules were added for some of the dangerous sentences it missed. Running the script again gives a higher danger number. The table keeps the first run, because that is the honest one.
 - It now warns too often sometimes. That was the choice: a false alarm costs a phone call.
-- Nine dangerous sentences got past the reader. That is why every plan still asks questions, and "not sure" is treated as serious.
+- Nine dangerous sentences got past the reader. That is why every plan still asks questions, and why "not sure" never gets the green sign.
 - An outside review then found more gaps, like "my engine won't stop smoking". Each one is fixed and has its own test in `safety.test.mjs`.
 - Both test sets are in English and the sealed one was written by an AI, not by drivers.
 

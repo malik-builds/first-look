@@ -113,6 +113,14 @@ const RUN = {
     await p.locator('#desk .k-no').click(); await see(p, /can't take it/i, '#panel'); ok('console clean', !errs.length, errs.join(' | '))
     const q = await device(b, phone, errs); await toPlace(q); await q.locator('[data-act=demo]').click(); await q.locator('[data-act=senddemo]').click(); await q.locator('#desk .paper').waitFor(); ok('a phone flips to the shop side', !await q.locator('#panel').isVisible())
     await q.locator('#desk .k-tow').click().catch(() => {}); await q.locator('#flip [data-side=you]').click(); ok('and back', await q.locator('#panel').isVisible() && !await q.locator('#desk').isVisible())
+  },
+  async typing(b, ok) { // the government answers while someone is halfway through a box: nothing they typed may vanish
+    const errs = [], d = await device(b, phone, errs); let held = 0, go; const gate = new Promise(r => { go = r })
+    await d.route('**/*nhtsa*/**', async r => { held++; await gate; await r.fulfill({ contentType: 'application/json', body: '{"Count":0,"count":0,"results":[],"Results":[]}' }) })
+    await toPlace(d); await d.locator('#zip').click(); await d.keyboard.type('441'); ok('the lookup is still out', held > 0)
+    await d.evaluate(() => { document.getElementById('zip').dataset.old = '1' }); go(); await d.waitForFunction(() => { const z = document.getElementById('zip'); return z && !z.dataset.old })
+    ok('a half typed ZIP survives an answer landing', await d.inputValue('#zip') === '441', await d.inputValue('#zip')); await d.keyboard.type('39'); ok('and you can keep typing', await d.inputValue('#zip') === '44139', await d.inputValue('#zip'))
+    await d.locator('#zipform .dark').click(); await d.locator('.places').first().waitFor(); ok('console clean', !errs.length, errs.join(' | '))
   }
 }
 
