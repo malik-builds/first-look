@@ -8,7 +8,7 @@ First Look tells a new driver two things: is it safe to drive, and what do I loo
 
 ![The driver's side and the shop's side of the same problem](shots/both-sides.jpg)
 
-Made for Cosmo Hacks 2026, Middle/High School division.
+Made by Malik Carey, a high school senior, for Cosmo Hacks 2026, Middle/High School division.
 
 **[Try it live](https://malik-builds.github.io/first-look/)**
 
@@ -151,9 +151,11 @@ Plain HTML, CSS and JavaScript, with three.js for the car. No framework and no b
 | 3D scene | `js/car3d.js`, car built by `tools/build_car.py` in Blender |
 | Government records | `js/records.js` |
 
-## How AI was used
+## Who did what
 
-First Look was started on December 23, 2026, during the hackathon. The quick first version from that day is still here as `index-v1.html`. Claude Code wrote most of the code, the tests and the training sentences. The idea, the direction and the calls about what to keep came from me.
+My idea was a site for people who know nothing about cars, that tells you what to look at first and goes from simple to more complex. I set the direction and decided what to keep. Claude Code wrote most of the code, the tests and the training sentences.
+
+It was started on December 23, 2026, during the hackathon. The quick first version from that day is still here as `index-v1.html`.
 
 Inside the app, the sentence reader and the sound matcher are small AI models that run on your device. The public version doesn't call any AI service. The voice in the demo video is an AI voice.
 
