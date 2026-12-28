@@ -12,7 +12,7 @@ Made by Malik Carey, a high school senior, for Cosmo Hacks 2026, Middle/High Sch
 
 **[Try it live](https://malik-builds.github.io/first-look/)**
 
-<!-- demo video link goes here -->
+**[Watch the demo video, 2:34](https://youtu.be/sKcaRv4MuaM)**
 
 | Say what it's doing | See what to look at first | Look inside with X-ray |
 |---|---|---|
