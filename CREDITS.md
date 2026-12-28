@@ -21,7 +21,7 @@ The car noises, the good and bad pictures, the dashboard symbols and the road si
 
 | What | Who made it | License |
 |---|---|---|
-| The voice (an AI voice, "Michael") | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
+| The voice | Malik Carey | Recorded for this video |
 | Remotion (turns code into video) | [Remotion](https://www.remotion.dev) | Free for one person or a small team |
 
 The screens are the real app, filmed from a browser. The music and the sound effects are made in code. The car, the lot and the typeface are the ones above.

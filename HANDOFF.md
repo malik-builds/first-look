@@ -202,7 +202,7 @@ Last run December 24, 2026. The scores are in `tests/SCORE.md`.
 
 ## A 90 second live demo that works
 
-The finished 2:51 demo video is separate. This is for showing it to someone in person.
+The finished 2:34 demo video, with Malik's own voice, is separate. This is for showing it to someone in person.
 
 1. **0:00** "My car won't start and I know nothing about cars." Type *"my 2014 civic goes ruh ruh ruh and never turns on"*.
 2. **0:15** One easy question. Then the road sign, and the car flies to the first thing to look at.

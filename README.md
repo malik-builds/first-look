@@ -157,7 +157,7 @@ My idea was a site for people who know nothing about cars, that tells you what t
 
 It was started on December 23, 2026, during the hackathon. The quick first version from that day is still here as `index-v1.html`.
 
-Inside the app, the sentence reader and the sound matcher are small AI models that run on your device. The public version doesn't call any AI service. The voice in the demo video is an AI voice.
+Inside the app, the sentence reader and the sound matcher are small AI models that run on your device. The public version doesn't call any AI service. The voice in the demo video is mine. I recorded it on my phone.
 
 Everything borrowed is in [CREDITS.md](CREDITS.md).
 
