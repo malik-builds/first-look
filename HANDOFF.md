@@ -4,7 +4,7 @@ You are taking over a working web app. This page tells you what it is, how it wo
 
 ## Start here (instructions for the next chat)
 
-1. This is being made for **Cosmo Hacks 2026**, Middle/High School division, solo. It has not been submitted. Everything is due **January 18, 2027 at 4 PM Central (5 PM Eastern)**. It was started on December 23, 2026, inside the building window, and Claude Code wrote most of the code. The rules want AI use disclosed, and the README does that.
+1. This is being made for **Cosmo Hacks 2026**, Middle/High School division, solo. It was submitted on December 29, 2026 (https://devpost.com/software/first-look-zgkar9) and can still be edited until the deadline. Everything is due **January 18, 2027 at 4 PM Central (5 PM Eastern)**. It was started on December 23, 2026, inside the building window, and Claude Code wrote most of the code. The rules want AI use disclosed, and the README does that.
 2. Run it and click through one problem before you change anything (see "Run it").
 3. Pick from "Best upgrades, ranked" to fit the judging points. Suggest the top 3 with a short reason each, then build.
 4. After each change run `npm test`. After changes to screens run the browser tests too.
